@@ -56,7 +56,7 @@ function ensureRoom(p) {
   const saved=Number(state.drafts[sessionQuestionKey()]);
   const question=nums.includes(linkedQuestion)?linkedQuestion:nums.includes(saved)?saved:nums[0]||0;
   linkedQuestion=0;
-  room={signature,question,mode:'question',full:false};
+  room={signature,question,mode:route==='reading'&&question>=36&&location.search?.includes('view=parallel')?'parallel':'question',full:false};
   paperShowAnswers=false;
   const map=locationMap(p);
   paperIndex=map.q?.[question]?.[0]??map.sections?.[route]?.[0]??0;
