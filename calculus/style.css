@@ -3,3 +3,41 @@
 @media(max-width:890px){.layout{display:block}aside{position:static}.side{background:transparent;border:0;box-shadow:none;padding:0}.chs{display:flex;overflow:auto;scrollbar-width:none;gap:7px;padding:0 0 15px}.chs button{flex:none;background:white;border:1px solid var(--line);min-height:39px;padding:8px 13px}.chs button.chosen{border-color:#b6ceff}.sq,.side h3,.tip{display:none}.hero{padding:24px 25px;margin:20px 0}.hero:after{background-size:70% auto;right:-55px;background-position:right center}.bar{height:66px}.brand{font-size:18px}nav button{font-size:14px}nav{gap:16px}#log{padding:7px}.settings{margin-left:auto}.progress .track{width:130px}}
 @media(max-width:680px){.wrap{width:calc(100% - 30px)}.bar{height:auto;flex-wrap:wrap;padding-top:13px}.brand img{width:32px;height:32px}.brand{gap:8px}.bar nav{order:3;width:100%;height:50px;justify-content:space-around;gap:6px;margin-top:4px}nav button{gap:5px}.hero{padding:19px 18px;border-radius:15px;margin:15px 0}.hero:after{right:-23%;background-size:auto 102%;opacity:.86;mask-image:linear-gradient(90deg,transparent 43%,#000 68%)}h1{font-size:26px;margin:8px 0 12px}.eyebrow{font-size:12px;gap:7px}.eyebrow i{width:15px}.progress{font-size:12px;gap:9px}.progress .track{width:62px}.progress span b{font-size:14px}.tools{flex-wrap:wrap;gap:7px;margin-bottom:11px}.tabs{justify-content:space-between;width:100%}.tabs button{font-size:14px;flex:auto;padding:6px 7px;min-height:36px}.settings{width:100%;justify-content:space-between}.settings button,select{min-height:34px;padding:5px 9px;font-size:13px;background:transparent;border:0}.settings button{margin-left:auto}.sel{max-width:58%}select{padding-right:24px}.chs{padding-bottom:10px}.task,.exam,.missed,dialog{padding:17px 15px;border-radius:14px}.tag{font-size:12px;padding:4px 8px}.star,.num{font-size:12px;gap:4px}.line{gap:6px}.statement{font-size:17px;margin:15px 0 18px;line-height:1.9}.options{grid-template-columns:1fr;gap:10px}.options button{padding:10px 12px;min-height:59px;gap:12px;font-size:15px}.options button>b{width:27px;height:27px;font-size:13px}.origin{font-size:12px;margin:18px 0 13px}.controls{margin-top:14px;padding-top:16px;gap:6px}.primary,.outline{padding:9px 11px;min-height:42px;font-size:13px;gap:4px}.controls .line button{padding:9px 10px}.controls .line svg{display:none}.point{font-size:12px;flex-wrap:wrap}.solution,.notes{padding:14px 12px}.solution li{font-size:14px}.answer{font-size:16px}.rating span{width:100%}.rating{gap:5px}.rating button{padding:5px 8px}.item{gap:6px;flex-wrap:wrap}.item button:first-child{min-width:100%}.item button:last-child{margin-left:auto}.stat b{font-size:17px}.stat span{font-size:12px}.missed h3{font-size:15px}.chapterstat{gap:4px}.exam .controls button{padding:9px 6px}footer.wrap{margin-top:22px;flex-direction:column;font-size:12px}#log{font-size:13px;padding:6px 10px}.mathbar{gap:5px}.mathbar button{width:31px}.hero:after{background-size:auto 100%;background-position:120% 50%}.sel select{max-width:100%}.hero{isolation:isolate}}
 @media(max-width:380px){.controls>.primary{width:100%}.controls .line{width:100%}.controls .line button{flex:1}.progress .track{width:40px}.sq,nav button svg{display:none}.rating span{font-size:13px}}.resume{margin:0 0 20px;padding:12px 18px}.options button>span{min-width:0}.options .math{padding:7px 2px}.options button{padding-block:9px}.options .katex{font-size:1.15em}.options .math,.statement .math{overflow-y:hidden}.options button span:not(.katex *){line-height:1.6}.options button>span{overflow:auto}.solution .math{padding:3px 1px}.task .num{font-variant-numeric:tabular-nums}#log:disabled{cursor:not-allowed}@media(max-width:680px){.options button{min-height:62px;padding:7px 11px}.statement{line-height:1.75}.hero:after{background-position:100% 50%}.num svg{margin-left:2px}.hero{background-color:#eaf1ff}.row .muted{font-size:12px}.controls .line{margin-left:auto}}
+
+.given{margin-top:7px}
+.math .msupsub:has(.mfrac){position:relative;top:-.21em}
+.math .mop+.msupsub:has(.mfrac){top:0}
+.math .katex .mfrac .frac-line{min-height:0}
+.math .katex .msupsub .mfrac .frac-line{min-height:0}
+.solution .answer .math{padding-inline:.18em}
+.solution .worked li{overflow-wrap:normal}
+/* Keep display fractions clear of the neighbouring rows. */
+.math,.solution .math,.options .math{max-width:100%;padding:.38em .14em;vertical-align:middle;overflow-x:auto;overflow-y:hidden}
+.math .katex{font-size:1.2em;line-height:1.25}
+.math .katex-html{white-space:normal;overflow-wrap:normal}
+.math .katex-html>.base{margin-block:.14em}
+.math .katex .frac-line{min-height:0}
+.statement .katex,.options .katex{font-size:1.2em}
+.statement{line-height:1.85}
+.solution{background:#f7faff;border-color:#dce8fc;padding:20px 24px}
+.solution .answer{font-size:16px;overflow:visible;padding:0}
+.solution .answer>div{font-size:17px;color:#153f9b}
+.solution .answer h4{margin:0 0 5px}
+.solution.worked .answer{border-top:1px dashed #cdddf7;margin-top:16px;padding-top:15px}
+.solution.worked ol{padding-left:13px;border-left:2px solid #c9dbfc}
+.solution.worked li{padding:0;margin:0;font-size:16px;line-height:1.85;color:#172749}
+.solution.worked li+li{margin-top:4px}
+.solution.worked li:before{display:none}
+.solution.worked li>.math:only-child{display:block;max-width:100%;width:fit-content}
+.solution.worked h4{font-size:15px;font-weight:650}
+.solution.worked .math{padding:.32em .1em}
+.solution .meta{font-size:13px;line-height:1.85}
+@media(max-width:680px){
+.solution{padding:16px 11px}
+.solution.worked ol{padding-left:7px}
+.solution.worked li,.solution .answer>div{font-size:15px}
+.statement .katex,.options .katex,.solution .katex{font-size:1.19em}
+.solution.worked li+li{margin-top:5px}
+.math .katex-html>.base{margin-block:.24em}
+dialog .solution{padding-inline:9px}
+}

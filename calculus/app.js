@@ -7,7 +7,19 @@ const icons={book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',layers:'M1
 function ic(i,s=18){return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[i]}"/></svg>`}
 const esc=t=>String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const tex=x=>katex.renderToString(x,{strict:false,throwOnError:false,trust:false});
-const fmt=(x,large=false)=>x.split('$').map((s,i)=>i%2?`<span class="math">${tex(large===true?'\\displaystyle '+s:s)}</span>`:esc(s)).join('');
+const formula=s=>'<span class="math">'+tex('\\displaystyle '+s)+'</span>';
+function typeset(s){
+ if(!s.includes(',\\quad')||s.includes('\\begin{'))return formula(s)
+ const terms=s.split(/,\\quad\s*/)
+ return terms.map((t,i)=>formula(t+(i===terms.length-1?'':','))).join('<wbr> ')
+}
+const fmt=x=>x.split('$').map((s,i)=>i%2?typeset(s):esc(s)).join('');
+function questionText(x){
+ const m=x.match(/^([^$]+)\$([^$]+)\$。$/)
+ if(m&&/^(?:\\lim|\\int)/.test(m[2]))return esc(m[1])+'<div class="given">'+formula(m[2])+'</div>';
+ return fmt(x.replace(/\$。$/,'$'))
+}
+
 const by=Object.fromEntries(bank.map(q=>[q.id,q])),letters='ABCD',pct=(n,t)=>t?Math.round(100*n/t):0;
 const percentage=(n,t)=>n&&n<t&&pct(n,t)===0?'<1':n<t&&pct(n,t)===100?'>99':pct(n,t);
 const titleOf=n=>n>13?'综合练习'+(n-13):'作业'+n;
@@ -65,7 +77,13 @@ function notes(q){
  let c=card(q);return `<section class="notes"><h4>${ic('edit',16)}错因笔记 <small>自动保存</small></h4><div class="chips">${reasons.map((r,i)=>bt('why:'+i,r,c.reason===r?'on':'')).join('')}</div><textarea id="note" rows="2" placeholder="哪里卡住了？下次要留意什么？" aria-label="我的错因">${esc(c.note)}</textarea></section>`
 }
 function solution(q){
- return `<div class="solution"><h4>参考答案</h4><div class="answer">${q.opts?'<b>'+q.a+'</b>　'+fmt(q.opts[letters.indexOf(q.a)],true):q.a.split(/,\\(?:quad| )/).map(a=>tex('\\displaystyle '+a)).join('，<wbr> ')}</div><h4>解题步骤</h4><ol>${q.steps.map(s=>`<li>${fmt(s)}</li>`).join('')}</ol><div class="meta">考点　${q.point}<br>出处　${source(q)} · ${q.set>13?names[q.ch]:topics[q.set-1]}</div></div>`
+ const answer=q.opts?'<b>'+q.a+'</b>　'+fmt(q.opts[letters.indexOf(q.a)]):q.a.split(/,\\(?:quad| )/).map(formula).join('，<wbr> ');
+ const choice=q.type===0,fill=q.type===1;
+ const lines=q.steps.map(s=>'<li>'+fmt(s)+'</li>').join('');
+ const steps='<h4>'+(choice?'选项解析':fill?'填空推导':'解答过程')+'</h4><ol>'+lines+'</ol>';
+ const result='<div class="answer"><h4>'+(fill?'依次填入':'参考答案')+'</h4><div>'+answer+'</div></div>';
+ return '<div class="solution '+(choice?'choice':'worked')+'">'+(choice?result+steps:steps+(fill?result:''))+
+ '<div class="meta">考点　'+esc(q.point)+'<br>出处　'+source(q)+' · '+(q.set>13?names[q.ch]:topics[q.set-1])+'</div></div>'
 }
 function answerUI(q,val,show,exam){
  if(q.opts)return `<div class="options">${q.opts.map((opt,i)=>{let a=letters[i];return bt('choose:'+a,`<b>${a}</b><span>${fmt(opt,true)}</span>`,(a===val?'selected ':'')+(show?(q.a===a?'right':a===val?'wrong':''):''),'aria-pressed="'+(val===a)+'" '+(show?'disabled':''))}).join('')}</div>`
@@ -88,7 +106,7 @@ function grid(arr){
 function task(arr){
  let q=arr[index()],c=card(q),val=active?db.exam.vals[q.id]||'':c.val||'',show=!active&&open;
  return `<article class="panel task" id="task"><div class="row"><div class="line"><span class="tag">${types[q.type]}</span>${bt('grid',`<strong>${index()+1}</strong> / ${arr.length} ${ic('grid',16)}`,'num','title="打开题号导航"')}</div>${active?'<span class="muted">交卷后查看答案</span>':starButton(q)}</div>
- ${gridOpen?grid(arr):''}<div class="statement">${fmt(q.q,true)}</div>
+ ${gridOpen?grid(arr):''}<div class="statement">${questionText(q.q)}</div>
  ${answerUI(q,val,show,active)}
  ${active?'':`<div class="origin">${ic('book',16)}<span>${source(q)}</span></div>`}
  <div class="controls">${active?bt('submit','交卷','primary'):bt('reveal',ic('eye')+(show?'收起解析':q.opts&&val?'提交并查看解析':'查看答案与解析'),'primary')}<div class="line">${bt('prev',ic('prev',15)+'上一题','outline',index()===0?'disabled':'')}${index()===arr.length-1?bt(active?'submit':'finish',active?'完成答卷':'本组小结','outline'):bt('next','下一题'+ic('next',15),'outline')}</div></div>
@@ -119,7 +137,7 @@ function examDraw(){
  nav();let e=db.exam,arr=questions(),filled=arr.filter(q=>e.vals[q.id]?.trim()).length
  if(e.stage==='rate'){
  let q=arr[e.i]
- main.innerHTML=`<section class="panel exam"><div class="row"><h2>对照解析自评</h2>待评 ${arr.filter(x=>e.marks[x.id]==null).length} 题</div><p>选择题和答案完全匹配的填空已计分。其余题请对照步骤判断，每题等分。</p><div class="statement">${fmt(q.q)}</div><h4>我的作答</h4><div class="response">${esc(e.vals[q.id]||'未填写')}</div>${solution(q)}<div class="controls">${[0,.5,1].map((v,i)=>bt('mark:'+v,['错误 · 0%','部分正确 · 50%','正确 · 100%'][i],i===2?'primary':'outline')).join('')}</div></section>`
+ main.innerHTML=`<section class="panel exam"><div class="row"><h2>对照解析自评</h2>待评 ${arr.filter(x=>e.marks[x.id]==null).length} 题</div><p>选择题和答案完全匹配的填空已计分。其余题请对照步骤判断，每题等分。</p><div class="statement">${questionText(q.q)}</div><h4>我的作答</h4><div class="response">${esc(e.vals[q.id]||'未填写')}</div>${solution(q)}<div class="controls">${[0,.5,1].map((v,i)=>bt('mark:'+v,['错误 · 0%','部分正确 · 50%','正确 · 100%'][i],i===2?'primary':'outline')).join('')}</div></section>`
  }else{
  main.innerHTML=`<section class="exhead"><div class="row"><h2>错题回顾考试</h2>${bt('pause','暂存退出','outline')}</div><div class="row"><span>已答 ${filled} / ${arr.length} 题 · 满分 100 分</span><span id="clock"></span></div></section>${task(arr)}`;tick()
  }
@@ -136,7 +154,7 @@ function nextMark(){
 }
 function showHistory(i){
  let h=db.history[i],m=h.ids.filter(id=>h.marks[id]===1).length
- modal('错题回顾成绩',`<div class="stat"><span><b>${h.score} 分</b>总分 100</span><span><b>${m} / ${h.ids.length}</b>完全正确</span><span><b>${percentage(m,h.ids.length)}%</b>本卷掌握率</span></div><p>作答用时 ${Math.floor(h.elapsed/60000)} 分 ${Math.floor(h.elapsed/1000)%60} 秒 · 每题等分，部分正确得半分</p>${h.ids.map((id,j)=>{let q=by[id];return `<details><summary>${j+1}. ${q.point} · ${['错误','部分正确','正确'][h.marks[id]*2]}</summary><div class="statement">${fmt(q.q)}</div>${q.opts?answerUI(q,h.vals[id],true,true):''}<div class="response">我的答案　${esc(h.vals[id]||'未作答')}</div>${solution(q)}</details>`}).join('')}<div class="line">${bt('close','完成','primary')}${bt('log','全部记录','outline')}</div>`)
+ modal('错题回顾成绩',`<div class="stat"><span><b>${h.score} 分</b>总分 100</span><span><b>${m} / ${h.ids.length}</b>完全正确</span><span><b>${percentage(m,h.ids.length)}%</b>本卷掌握率</span></div><p>作答用时 ${Math.floor(h.elapsed/60000)} 分 ${Math.floor(h.elapsed/1000)%60} 秒 · 每题等分，部分正确得半分</p>${h.ids.map((id,j)=>{let q=by[id];return `<details><summary>${j+1}. ${q.point} · ${['错误','部分正确','正确'][h.marks[id]*2]}</summary><div class="statement">${questionText(q.q)}</div>${q.opts?answerUI(q,h.vals[id],true,true):''}<div class="response">我的答案　${esc(h.vals[id]||'未作答')}</div>${solution(q)}</details>`}).join('')}<div class="line">${bt('close','完成','primary')}${bt('log','全部记录','outline')}</div>`)
 }
 function start(){
  let arr=questions()

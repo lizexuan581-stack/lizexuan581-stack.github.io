@@ -9,8 +9,8 @@ const bank=[
   "q": "拆分复合函数 $y=(3-2x)^{20}$。",
   "a": "u=3-2x,\\quad y=u^{20}",
   "steps": [
-   "先计算括号里的线性式，再对整体取二十次幂。",
-   "代回 $u$，检查指数作用于整个括号。"
+   "$\\text{令 }u=3-2x$",
+   "$y=u^{20}$"
   ],
   "type": 2,
   "opts": null
@@ -23,10 +23,10 @@ const bank=[
   "part": "第 2 题",
   "point": "三角函数的复合",
   "q": "拆分复合函数 $y=\\sin\\frac{x}{2}$。",
-  "a": "u=x/2,\\quad y=\\sin u",
+  "a": "u=\\frac{x}{2},\\quad y=\\sin u",
   "steps": [
-   "先将自变量减半，再取正弦。",
-   "注意 $\\sin(x/2)$ 与 $(\\sin x)/2$ 的运算次序不同。"
+   "$\\text{令 }u=\\frac{x}{2}$",
+   "$y=\\sin u$"
   ],
   "type": 2,
   "opts": null
@@ -41,8 +41,8 @@ const bank=[
   "q": "拆分复合函数 $y=\\ln(1-3x)$。",
   "a": "u=1-3x,\\quad y=\\ln u",
   "steps": [
-   "把真数整体记为 $u$，最外层是自然对数。",
-   "真数为正要求 $x<1/3$。"
+   "$\\text{令 }u=1-3x\\quad(x<\\frac13)$",
+   "$y=\\ln u$"
   ],
   "type": 2,
   "opts": null
@@ -55,10 +55,10 @@ const bank=[
   "part": "第 4 题",
   "point": "指数函数的复合",
   "q": "拆分复合函数 $Q=\\frac1{e^p}$。",
-  "a": "u=e^p,\\quad Q=1/u",
+  "a": "u=e^p,\\quad Q=\\frac{1}{u}",
   "steps": [
-   "先求 $e^p$，再取倒数。",
-   "也可先令 $u=-p$，再写成 $Q=e^u$。"
+   "$\\text{令 }u=e^p$",
+   "$Q=\\frac1u$"
   ],
   "type": 2,
   "opts": null
@@ -73,8 +73,8 @@ const bank=[
   "q": "拆分复合函数 $y=\\tan(2-x)$。",
   "a": "u=2-x,\\quad y=\\tan u",
   "steps": [
-   "正切作用于整个 $2-x$。",
-   "先求差，再取正切，检查代回后与原式相同。"
+   "$\\text{令 }u=2-x$",
+   "$y=\\tan u$"
   ],
   "type": 2,
   "opts": null
@@ -89,8 +89,8 @@ const bank=[
   "q": "拆分复合函数 $y=\\sqrt{1+4\\sin x}$。",
   "a": "v=\\sin x,\\ u=1+4v,\\ y=\\sqrt u",
   "steps": [
-   "由外向内识别平方根、线性式和正弦。",
-   "由内向外依次代入，注意 $1+4\\sin x\\ge0$。"
+   "$\\text{令 }v=\\sin x,\\quad u=1+4v$",
+   "$y=\\sqrt u$"
   ],
   "type": 2,
   "opts": null
@@ -105,8 +105,8 @@ const bank=[
   "q": "拆分复合函数 $y=\\cos^2(3x+1)$。",
   "a": "v=3x+1,\\ u=\\cos v,\\ y=u^2",
   "steps": [
-   "先求角度，再取余弦。",
-   "平方作用于余弦值，不作用于角度。"
+   "$\\text{令 }v=3x+1,\\quad u=\\cos v$",
+   "$y=u^2$"
   ],
   "type": 2,
   "opts": null
@@ -121,8 +121,8 @@ const bank=[
   "q": "拆分复合函数 $y=[\\ln(1-3x)]^5$。",
   "a": "v=1-3x,\\ u=\\ln v,\\ y=u^5",
   "steps": [
-   "先求真数，再取对数，最后取五次幂。",
-   "把 $v$ 和 $u$ 依次代回即可验证。"
+   "$\\text{令 }v=1-3x,\\quad u=\\ln v$",
+   "$y=u^5$"
   ],
   "type": 2,
   "opts": null
@@ -134,11 +134,12 @@ const bank=[
   "page": "2",
   "part": "第 1 题",
   "point": "左右极限",
-  "q": "设 $f(x)=\\begin{cases}e^x&x<0\\\\1+x&x\\ge0\\end{cases}$，判断 $x\\to0$ 时极限是否存在。",
+  "q": "设 $f(x)=\\begin{cases}e^x&x<0\\\\1+x&x>0\\end{cases}$，判断 $x\\to0$ 时极限是否存在，并说明理由。",
   "a": "1",
   "steps": [
-   "左侧代入指数式得 $e^0=1$。",
-   "右侧代入线性式得 $1+0=1$，两侧相等，极限存在。"
+   "$\\lim_{x\\to0^-}f(x)=e^0=1$",
+   "$\\lim_{x\\to0^+}f(x)=1+0=1$",
+   "左右极限相等，故 $\\lim_{x\\to0}f(x)=1$。"
   ],
   "type": 2,
   "opts": null
@@ -150,11 +151,12 @@ const bank=[
   "page": "2",
   "part": "第 2 题",
   "point": "分段函数的极限",
-  "q": "设 $f(x)=\\begin{cases}x&x<1\\\\2&x=1\\\\\\ln x&x>1\\end{cases}$，判断 $x\\to1$ 时极限是否存在。",
+  "q": "设 $f(x)=\\begin{cases}x&x<1\\\\2&x=1\\\\\\ln x&x>1\\end{cases}$，判断 $x\\to1$ 时极限是否存在，并说明理由。",
   "a": "\\text{不存在}",
   "steps": [
-   "左极限为 $1$，右极限为 $\\ln 1=0$。",
-   "两侧不同，单点函数值 $2$ 不能改变极限。"
+   "$\\lim_{x\\to1^-}f(x)=\\lim_{x\\to1^-}x=1$",
+   "$\\lim_{x\\to1^+}f(x)=\\ln1=0$",
+   "左右极限不相等，故 $\\lim_{x\\to1}f(x)$ 不存在。"
   ],
   "type": 2,
   "opts": null
@@ -169,8 +171,8 @@ const bank=[
   "q": "设 $f(x)=\\begin{cases}2+x&x<0\\\\a+e^x&x\\ge0\\end{cases}$，若 $x\\to0$ 时极限存在，求 $a$。",
   "a": "a=1",
   "steps": [
-   "左极限是 $2$，右极限是 $a+1$。",
-   "令 $a+1=2$，解得 $a=1$。"
+   "$\\lim_{x\\to0^-}f(x)=2,\\quad \\lim_{x\\to0^+}f(x)=a+1$",
+   "由极限存在得 $a+1=2$，解得 $a=1$。"
   ],
   "type": 2,
   "opts": null
@@ -185,8 +187,10 @@ const bank=[
   "q": "判断 $e^x$ 与 $e^{-x^2}$ 在 $x\\to\\infty$ 时是否存在极限（考虑正负两个方向）。",
   "a": "e^x:\\text{不存在},\\quad e^{-x^2}\\to0",
   "steps": [
-   "指数函数在正无穷处趋向正无穷，在负无穷处趋向零。",
-   "无论从哪个方向，$-x^2\\to-\\infty$，故第二式趋向零。"
+   "$\\lim_{x\\to+\\infty}e^x=+\\infty,\\quad\\lim_{x\\to-\\infty}e^x=0$",
+   "两方向极限不同，故 $e^x$ 的双向极限不存在。",
+   "$x\\to\\pm\\infty\\Rightarrow -x^2\\to-\\infty$",
+   "$\\therefore\\ \\lim_{x\\to\\infty}e^{-x^2}=0$"
   ],
   "type": 2,
   "opts": null
@@ -198,11 +202,11 @@ const bank=[
   "page": "1",
   "part": "极限的计算 · 第 1 题",
   "point": "因式分解消去零因子",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 2}\\frac{x^2-4}{x-2}$。",
+  "q": "写出计算过程，求极限 $\\lim_{x\\to 2}\\frac{x^2-4}{x-2}$。",
   "a": "4",
   "steps": [
-   "直接代入为 $0/0$，先用平方差公式分解。",
-   "在 $x\\ne2$ 时约去 $x-2$，余下 $x+2\\to4$。"
+   "$x^2-4=(x-2)(x+2)$",
+   "$\\text{原式}=\\lim_{x\\to2}(x+2)=4$"
   ],
   "type": 2,
   "opts": null
@@ -214,11 +218,11 @@ const bank=[
   "page": "1",
   "part": "极限的计算 · 第 2 题",
   "point": "分母有理式分解",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 5}\\frac{x-5}{x^2-25}$。",
+  "q": "写出计算过程，求极限 $\\lim_{x\\to 5}\\frac{x-5}{x^2-25}$。",
   "a": "\\frac1{10}",
   "steps": [
-   "分母写成 $(x-5)(x+5)$。",
-   "约分后取极限 $1/(5+5)=1/10$。"
+   "$x^2-25=(x-5)(x+5)$",
+   "$\\text{原式}=\\lim_{x\\to5}\\frac1{x+5}=\\frac1{10}$"
   ],
   "type": 2,
   "opts": null
@@ -230,11 +234,11 @@ const bank=[
   "page": "1",
   "part": "极限的计算 · 第 3 题",
   "point": "平方差公式",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 8}\\frac{x-8}{x^2-64}$。",
+  "q": "写出计算过程，求极限 $\\lim_{x\\to 8}\\frac{x-8}{x^2-64}$。",
   "a": "\\frac1{16}",
   "steps": [
-   "由 $x^2-64=(x-8)(x+8)$ 消去公因子。",
-   "令 $x\\to8$，得到 $1/(8+8)$。"
+   "$x^2-64=(x-8)(x+8)$",
+   "$\\text{原式}=\\lim_{x\\to8}\\frac1{x+8}=\\frac1{16}$"
   ],
   "type": 2,
   "opts": null
@@ -246,11 +250,11 @@ const bank=[
   "page": "1",
   "part": "极限的计算 · 第 4 题",
   "point": "无穷大量之差",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 2}\\left(\\frac1{x-2}-\\frac4{x^2-4}\\right)$。",
+  "q": "写出计算过程，求极限 $\\lim_{x\\to 2}\\left(\\frac1{x-2}-\\frac4{x^2-4}\\right)$。",
   "a": "\\frac14",
   "steps": [
-   "通分后分子为 $x+2-4=x-2$。",
-   "约去公因子得 $1/(x+2)$，再代入 $2$。"
+   "$\\text{原式}=\\lim_{x\\to2}\\frac{x+2-4}{(x-2)(x+2)}$",
+   "$=\\lim_{x\\to2}\\frac1{x+2}=\\frac14$"
   ],
   "type": 2,
   "opts": null
@@ -262,11 +266,11 @@ const bank=[
   "page": "1",
   "part": "第一极限 · 第 1 题",
   "point": "第一个重要极限",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 0}\\frac{\\sin5x}{x}$。",
+  "q": "求极限 $\\lim_{x\\to 0}\\frac{\\sin5x}{x}$。",
   "a": "5",
   "steps": [
-   "令 $u=5x$，则 $u\\to0$。",
-   "原式为 $5\\lim_{u\\to0}\\sin u/u=5$。"
+   "$\\text{令 }t=5x,\\quad x\\to0\\Rightarrow t\\to0$",
+   "$\\text{原式}=5\\lim_{t\\to0}\\frac{\\sin t}t=5$"
   ],
   "type": 2,
   "opts": null
@@ -278,11 +282,11 @@ const bank=[
   "page": "1",
   "part": "第一极限 · 第 2 题",
   "point": "第一个重要极限",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 0}\\frac{3x}{\\sin2x}$。",
+  "q": "求极限 $\\lim_{x\\to 0}\\frac{3x}{\\sin2x}$。",
   "a": "\\frac32",
   "steps": [
-   "分子凑出 $2x$，提出常数 $3/2$。",
-   "由 $2x/\\sin2x\\to1$ 得结果。"
+   "$\\text{原式}=\\frac32\\lim_{x\\to0}\\frac{2x}{\\sin2x}$",
+   "$=\\frac32\\cdot1=\\frac32$"
   ],
   "type": 2,
   "opts": null
@@ -294,11 +298,11 @@ const bank=[
   "page": "1",
   "part": "第一极限 · 第 3 题",
   "point": "正切的等价无穷小",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 0}\\frac{\\tan3x}{x}$。",
+  "q": "求极限 $\\lim_{x\\to 0}\\frac{\\tan3x}{x}$。",
   "a": "3",
   "steps": [
-   "写成 $3\\cdot\\frac{\\sin3x}{3x}\\cdot\\frac1{\\cos3x}$。",
-   "后两个因子都趋于 $1$。"
+   "$\\text{原式}=3\\lim_{x\\to0}\\frac{\\sin3x}{3x}\\cdot\\frac1{\\cos3x}$",
+   "$=3\\cdot1\\cdot1=3$"
   ],
   "type": 2,
   "opts": null
@@ -310,11 +314,11 @@ const bank=[
   "page": "1",
   "part": "第一极限 · 第 4 题",
   "point": "无穷远处换元",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to \\infty}x^2\\sin\\frac4{x^2}$。",
+  "q": "求极限 $\\lim_{x\\to \\infty}x^2\\sin\\frac4{x^2}$。",
   "a": "4",
   "steps": [
-   "令 $u=4/x^2$，则 $u\\to0$。",
-   "代回得到 $4\\sin u/u\\to4$。"
+   "$\\text{令 }t=\\frac4{x^2},\\quad x\\to\\infty\\Rightarrow t\\to0^+$",
+   "$\\text{原式}=4\\lim_{t\\to0^+}\\frac{\\sin t}t=4$"
   ],
   "type": 2,
   "opts": null
@@ -326,11 +330,12 @@ const bank=[
   "page": "2",
   "part": "一 · 第 1 题",
   "point": "第二个重要极限",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to \\infty}\\left(1-\\frac2x\\right)^{x/4-1}$。",
-  "a": "e^{-1/2}",
+  "q": "求极限 $\\lim_{x\\to \\infty}\\left(1-\\frac2x\\right)^{\\normalsize\\textstyle \\frac{x}{4}-1}$。",
+  "a": "e^{\\normalsize\\textstyle -\\frac{1}{2}}",
   "steps": [
-   "识别 $1^\\infty$ 型，计算增量与指数的乘积。",
-   "$(-2/x)(x/4-1)\\to-1/2$，再取指数。"
+   "设 $y$ 为极限号内的式子。$\\ln y=\\left(\\frac x4-1\\right)\\ln\\left(1-\\frac2x\\right)$",
+   "$\\sim\\left(\\frac x4-1\\right)\\left(-\\frac2x\\right)\\to-\\frac12$",
+   "$\\therefore\\ \\lim_{x\\to\\infty}y=e^{\\normalsize\\textstyle -\\frac12}$"
   ],
   "type": 2,
   "opts": null
@@ -342,11 +347,12 @@ const bank=[
   "page": "2",
   "part": "一 · 第 2 题",
   "point": "第二个重要极限",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 0}(1+2x)^{1/x+3}$。",
+  "q": "求极限 $\\lim_{x\\to 0}(1+2x)^{\\normalsize\\textstyle \\frac{1}{x}+3}$。",
   "a": "e^2",
   "steps": [
-   "底数增量为 $2x$，趋向于零。",
-   "用 $2x(1/x+3)\\to2$ 得原式趋向 $e^2$。"
+   "设 $y$ 为极限号内的式子。$\\ln y=\\left(\\frac1x+3\\right)\\ln(1+2x)$",
+   "$\\sim\\left(\\frac1x+3\\right)2x\\to2$",
+   "$\\therefore\\ \\lim_{x\\to0}y=e^2$"
   ],
   "type": 2,
   "opts": null
@@ -358,11 +364,12 @@ const bank=[
   "page": "2",
   "part": "一 · 第 3 题",
   "point": "分式底数的幂极限",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to \\infty}\\left(\\frac{x+2}{x-1}\\right)^x$。",
+  "q": "求极限 $\\lim_{x\\to \\infty}\\left(\\frac{x+2}{x-1}\\right)^x$。",
   "a": "e^3",
   "steps": [
-   "底数改写为 $1+3/(x-1)$。",
-   "指数乘以增量得 $3x/(x-1)\\to3$。"
+   "设 $y$ 为极限号内的式子。$\\ln y=x\\ln\\left(1+\\frac3{x-1}\\right)$",
+   "$\\sim\\frac{3x}{x-1}\\to3$",
+   "$\\therefore\\ \\lim_{x\\to\\infty}y=e^3$"
   ],
   "type": 2,
   "opts": null
@@ -374,11 +381,12 @@ const bank=[
   "page": "2",
   "part": "一 · 第 4 题",
   "point": "分式底数的幂极限",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to \\infty}\\left(\\frac{2x+1}{2x+3}\\right)^x$。",
+  "q": "求极限 $\\lim_{x\\to \\infty}\\left(\\frac{2x+1}{2x+3}\\right)^x$。",
   "a": "e^{-1}",
   "steps": [
-   "将底数写成 $1-2/(2x+3)$。",
-   "因 $-2x/(2x+3)\\to-1$，取指数得 $e^{-1}$。"
+   "设 $y$ 为极限号内的式子。$\\ln y=x\\ln\\left(1-\\frac2{2x+3}\\right)$",
+   "$\\sim-\\frac{2x}{2x+3}\\to-1$",
+   "$\\therefore\\ \\lim_{x\\to\\infty}y=e^{-1}$"
   ],
   "type": 2,
   "opts": null
@@ -390,11 +398,12 @@ const bank=[
   "page": "2",
   "part": "一 · 第 5 题",
   "point": "第二个重要极限",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 0}\\left(\\frac{1+2x}{1-2x}\\right)^{1/x}$。",
+  "q": "求极限 $\\lim_{x\\to 0}\\left(\\frac{1+2x}{1-2x}\\right)^{\\normalsize\\textstyle \\frac{1}{x}}$。",
   "a": "e^4",
   "steps": [
-   "底数减一得 $4x/(1-2x)$。",
-   "乘以 $1/x$ 后趋于 $4$，故结果是 $e^4$。"
+   "设 $y$ 为极限号内的式子。$\\ln y=\\frac1x\\ln\\left(1+\\frac{4x}{1-2x}\\right)$",
+   "$\\sim\\frac{4}{1-2x}\\to4$",
+   "$\\therefore\\ \\lim_{x\\to0}y=e^4$"
   ],
   "type": 2,
   "opts": null
@@ -406,11 +415,12 @@ const bank=[
   "page": "2",
   "part": "一 · 第 6 题",
   "point": "第二个重要极限",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 0}\\left(\\frac{2+x}{2-x}\\right)^{1/x}$。",
+  "q": "求极限 $\\lim_{x\\to 0}\\left(\\frac{2+x}{2-x}\\right)^{\\normalsize\\textstyle \\frac{1}{x}}$。",
   "a": "e",
   "steps": [
-   "分子与分母相差 $2x$。",
-   "底数增量乘指数为 $2/(2-x)\\to1$。"
+   "设 $y$ 为极限号内的式子。$\\ln y=\\frac1x\\ln\\left(1+\\frac{2x}{2-x}\\right)$",
+   "$\\sim\\frac2{2-x}\\to1$",
+   "$\\therefore\\ \\lim_{x\\to0}y=e$"
   ],
   "type": 2,
   "opts": null
@@ -422,11 +432,12 @@ const bank=[
   "page": "2",
   "part": "第二大题",
   "point": "幂极限反求参数",
-  "q": "已知 $\\lim_{x\\to0}(1+kx)^{3/x}=e^{-6}$，求 $k$。",
+  "q": "已知 $\\lim_{x\\to0}(1+kx)^{\\normalsize\\textstyle \\frac{3}{x}}=e^{-6}$，求 $k$。",
   "a": "k=-2",
   "steps": [
-   "当 $x\\to0$ 时，增量与指数之积为 $3k$。",
-   "由 $e^{3k}=e^{-6}$ 得 $3k=-6$。"
+   "等式两边取对数，得 $\\lim_{x\\to0}\\frac{3\\ln(1+kx)}x=-6$。",
+   "$\\lim_{x\\to0}\\frac{3\\ln(1+kx)}x\\overset{\\text{洛}}{=}\\lim_{x\\to0}\\frac{3k}{1+kx}=3k$",
+   "$3k=-6\\Rightarrow k=-2$"
   ],
   "type": 2,
   "opts": null
@@ -438,11 +449,11 @@ const bank=[
   "page": "1",
   "part": "第 1 题",
   "point": "对数与正弦的等价替换",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 0}\\frac{\\ln(1+x^2)}{x\\sin2x}$。",
+  "q": "用等价无穷小代换求极限 $\\lim_{x\\to 0}\\frac{\\ln(1+x^2)}{x\\sin2x}$。",
   "a": "\\frac12",
   "steps": [
-   "分子等价于 $x^2$，分母中 $\\sin2x\\sim2x$。",
-   "相除得到 $x^2/(2x^2)=1/2$。"
+   "$\\ln(1+x^2)\\sim x^2,\\quad\\sin2x\\sim2x$",
+   "$\\text{原式}=\\lim_{x\\to0}\\frac{x^2}{2x^2}=\\frac12$"
   ],
   "type": 2,
   "opts": null
@@ -454,11 +465,11 @@ const bank=[
   "page": "1",
   "part": "第 2 题",
   "point": "指数与正切的等价替换",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 0}\\frac{1-e^{x^2}}{x\\tan3x}$。",
+  "q": "用等价无穷小代换求极限 $\\lim_{x\\to 0}\\frac{1-e^{x^2}}{x\\tan3x}$。",
   "a": "-\\frac13",
   "steps": [
-   "利用 $e^u-1\\sim u$，分子等价于 $-x^2$。",
-   "分母等价于 $3x^2$，注意负号。"
+   "$1-e^{x^2}\\sim-x^2,\\quad\\tan3x\\sim3x$",
+   "$\\text{原式}=\\lim_{x\\to0}\\frac{-x^2}{3x^2}=-\\frac13$"
   ],
   "type": 2,
   "opts": null
@@ -470,11 +481,11 @@ const bank=[
   "page": "1",
   "part": "第 3 题",
   "point": "余弦差的等价替换",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 0}\\frac{x\\ln(1-5x)}{1-\\cos x}$。",
+  "q": "用等价无穷小代换求极限 $\\lim_{x\\to 0}\\frac{x\\ln(1-5x)}{1-\\cos x}$。",
   "a": "-10",
   "steps": [
-   "利用 $\\ln(1-5x)\\sim-5x$。",
-   "分母 $1-\\cos x\\sim x^2/2$，两式相除得 $-10$。"
+   "$\\ln(1-5x)\\sim-5x,\\quad1-\\cos x\\sim\\frac{x^2}2$",
+   "$\\text{原式}=\\lim_{x\\to0}\\frac{-5x^2}{\\frac12x^2}=-10$"
   ],
   "type": 2,
   "opts": null
@@ -486,11 +497,11 @@ const bank=[
   "page": "1",
   "part": "第 4 题",
   "point": "正弦的小量替换",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to \\infty}x^2\\sin\\frac3{x^3}$。",
+  "q": "用等价无穷小代换求极限 $\\lim_{x\\to \\infty}x^2\\sin\\frac3{x^3}$。",
   "a": "0",
   "steps": [
-   "因 $3/x^3\\to0$，可将正弦换为其自变量。",
-   "化为 $3/x\\to0$。"
+   "$x\\to\\infty,\\quad \\sin\\frac3{x^3}\\sim\\frac3{x^3}$",
+   "$\\text{原式}=\\lim_{x\\to\\infty}\\frac3x=0$"
   ],
   "type": 2,
   "opts": null
@@ -502,11 +513,11 @@ const bank=[
   "page": "1",
   "part": "第 5 题",
   "point": "非零点的等价替换",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 5}\\frac{x-5}{\\sin(x^2-25)}$。",
+  "q": "用等价无穷小代换求极限 $\\lim_{x\\to 5}\\frac{x-5}{\\sin(x^2-25)}$。",
   "a": "\\frac1{10}",
   "steps": [
-   "当 $x\\to5$，正弦的自变量趋零。",
-   "用 $(x-5)(x+5)$ 替换分母后约分。"
+   "$\\sin(x^2-25)\\sim(x-5)(x+5)$",
+   "$\\text{原式}=\\lim_{x\\to5}\\frac1{x+5}=\\frac1{10}$"
   ],
   "type": 2,
   "opts": null
@@ -518,11 +529,11 @@ const bank=[
   "page": "2",
   "part": "第 1 题",
   "point": "可去间断点",
-  "q": "设 $f(x)=\\begin{cases}(x^2-4)/(x-2)&x\\ne2\\\\3&x=2\\end{cases}$，讨论在 $x=2$ 处的连续性。",
+  "q": "设 $f(x)=\\begin{cases}\\dfrac{x^2-4}{x-2}&x\\ne2\\\\3&x=2\\end{cases}$，讨论在 $x=2$ 处的连续性。",
   "a": "\\text{可去间断点}",
   "steps": [
-   "约分得极限为 $\\lim_{x\\to2}(x+2)=4$。",
-   "函数值为 $3$，与极限不同。把该值改为 $4$ 即可连续。"
+   "$\\lim_{x\\to2}f(x)=\\lim_{x\\to2}(x+2)=4$",
+   "因 $4\\ne f(2)=3$，故 $x=2$ 是可去间断点。"
   ],
   "type": 2,
   "opts": null
@@ -537,8 +548,8 @@ const bank=[
   "q": "设 $x\\ne0$ 时 $f(x)=\\frac{\\sin3x}{x}$，且 $f(0)=a$。求使其在零点连续的 $a$。",
   "a": "a=3",
   "steps": [
-   "凑出 $\\sin3x/(3x)$，得到极限为 $3$。",
-   "连续要求点值等于极限，故 $a=3$。"
+   "$\\lim_{x\\to0}f(x)=3\\lim_{x\\to0}\\frac{\\sin3x}{3x}=3$",
+   "连续当且仅当 $a=f(0)=3$。"
   ],
   "type": 2,
   "opts": null
@@ -553,8 +564,9 @@ const bank=[
   "q": "若 $f(x)=\\begin{cases}1+a&x<0\\\\b-2&x=0\\\\3x+2&x>0\\end{cases}$ 在实数轴上连续，求 $a,b$。",
   "a": "a=1,\\ b=4",
   "steps": [
-   "各段内均连续，只需检查零点。",
-   "左极限、点值、右极限满足 $1+a=b-2=2$，分别解出参数。"
+   "$f(0^-)=1+a,\\quad f(0^+)=2$",
+   "零点处连续要求 $1+a=b-2=2$。",
+   "$\\therefore\\ a=1,\\quad b=4$"
   ],
   "type": 2,
   "opts": null
@@ -566,11 +578,12 @@ const bank=[
   "page": "2",
   "part": "第 4 题",
   "point": "左右极限与连续性",
-  "q": "设 $f(x)=\\begin{cases}\\sin x/x+b&x<0\\\\a&x=0\\\\\\tan x/x&x>0\\end{cases}$，求零点左右极限和连续条件。",
+  "q": "设 $f(x)=\\begin{cases}\\dfrac{\\sin x}x+b&x<0\\\\a&x=0\\\\\\dfrac{\\tan x}x&x>0\\end{cases}$，求零点左右极限和连续条件。",
   "a": "f(0^-)=1+b,\\ f(0^+)=1;\\quad a=1,\\ b=0",
   "steps": [
-   "正弦和正切都与 $x$ 等价，因此两侧分别趋于 $1+b$ 和 $1$。",
-   "令两者与点值 $a$ 相等即可。"
+   "$f(0^-)=\\lim_{x\\to0^-}\\frac{\\sin x}{x}+b=1+b$",
+   "$f(0^+)=\\lim_{x\\to0^+}\\frac{\\sin x}{x\\cos x}=1$",
+   "连续要求 $1+b=a=1$，故 $a=1,\\ b=0$。"
   ],
   "type": 2,
   "opts": null
@@ -585,8 +598,8 @@ const bank=[
   "q": "已知 $f'(2)$ 存在，求 $\\lim_{x\\to2}\\frac{f(x)-f(2)}{x-2}$。",
   "a": "f'(2)",
   "steps": [
-   "分子是函数增量，分母是自变量增量。",
-   "取基点 $2$，差商极限就是该点导数。"
+   "$h=x-2,\\quad x\\to2\\Rightarrow h\\to0$",
+   "$\\text{原式}=\\lim_{h\\to0}\\frac{f(2+h)-f(2)}h=f'(2)$"
   ],
   "type": 2,
   "opts": null
@@ -601,8 +614,8 @@ const bank=[
   "q": "已知 $f'(x_0)$ 存在，求 $\\lim_{x\\to x_0}\\frac{f(x)-f(x_0)}{2(x-x_0)}$。",
   "a": "\\frac12 f'(x_0)",
   "steps": [
-   "将分母中的 $2$ 以倒数形式提出。",
-   "剩余差商极限等于 $f'(x_0)$。"
+   "$\\text{原式}=\\frac12\\lim_{x\\to x_0}\\frac{f(x)-f(x_0)}{x-x_0}$",
+   "$=\\frac12f'(x_0)$"
   ],
   "type": 2,
   "opts": null
@@ -617,8 +630,8 @@ const bank=[
   "q": "已知 $f'(x_0)$ 存在，求 $\\lim_{h\\to0}\\frac{f(x_0+2h)-f(x_0)}h$。",
   "a": "2f'(x_0)",
   "steps": [
-   "实际增量是 $2h$，令 $u=2h$。",
-   "分母换成 $u/2$，差商外要乘 $2$。"
+   "$\\text{令 }t=2h,\\quad h=\\frac t2$",
+   "$\\text{原式}=2\\lim_{t\\to0}\\frac{f(x_0+t)-f(x_0)}t=2f'(x_0)$"
   ],
   "type": 2,
   "opts": null
@@ -633,8 +646,8 @@ const bank=[
   "q": "已知 $f'(x_0)$ 存在，求 $\\lim_{h\\to0}\\frac{f(x_0)-f(x_0-3h)}h$。",
   "a": "3f'(x_0)",
   "steps": [
-   "调换分子相减次序，引入负号。",
-   "以 $-3h$ 为增量，两个负号抵消，得到三倍导数。"
+   "$\\text{令 }t=-3h,\\quad h=-\\frac t3$",
+   "$\\text{原式}=3\\lim_{t\\to0}\\frac{f(x_0+t)-f(x_0)}t=3f'(x_0)$"
   ],
   "type": 2,
   "opts": null
@@ -649,8 +662,8 @@ const bank=[
   "q": "已知 $f'(x)$ 存在，求 $\\lim_{h\\to0}\\frac{f(x)-f(x+h)}{3h}$。",
   "a": "-\\frac13f'(x)",
   "steps": [
-   "分子是标准函数增量的相反数。",
-   "提出 $-1/3$ 后应用导数定义。"
+   "$\\text{原式}=-\\frac13\\lim_{h\\to0}\\frac{f(x+h)-f(x)}h$",
+   "$=-\\frac13f'(x)$"
   ],
   "type": 2,
   "opts": null
@@ -665,8 +678,8 @@ const bank=[
   "q": "求函数 $y=\\sin x+e^x-x^4$ 的导数。",
   "a": "\\cos x+e^x-4x^3",
   "steps": [
-   "逐项求导，正弦变余弦，指数函数保持不变。",
-   "幂函数指数降一，保留原来的减号。"
+   "$y'=(\\sin x)'+(e^x)'-(x^4)'$",
+   "$=\\cos x+e^x-4x^3$"
   ],
   "type": 2,
   "opts": null
@@ -681,8 +694,8 @@ const bank=[
   "q": "求函数 $y=5+3x^4-\\frac1x$ 的导数。",
   "a": "12x^3+\\frac1{x^2}",
   "steps": [
-   "常数导数为零，把最后一项改写成 $-x^{-1}$。",
-   "用幂法则得 $-(-1)x^{-2}=x^{-2}$。"
+   "$y'=(5+3x^4-x^{-1})'$",
+   "$=12x^3+x^{-2}=12x^3+\\frac1{x^2}$"
   ],
   "type": 2,
   "opts": null
@@ -697,8 +710,8 @@ const bank=[
   "q": "求函数 $y=(x^4+5)e^x$ 的导数。",
   "a": "(4x^3+x^4+5)e^x",
   "steps": [
-   "用 $(uv)'=u'v+uv'$。",
-   "两项分别为 $4x^3e^x$ 和 $(x^4+5)e^x$，提出公因子。"
+   "$y'=4x^3e^x+(x^4+5)e^x$",
+   "$=(4x^3+x^4+5)e^x$"
   ],
   "type": 2,
   "opts": null
@@ -713,8 +726,9 @@ const bank=[
   "q": "求函数 $y=x^2\\ln x\\cos x$ 的导数。",
   "a": "(2x\\ln x+x)\\cos x-x^2\\ln x\\sin x",
   "steps": [
-   "先求 $(x^2\\ln x)'=2x\\ln x+x$。",
-   "再与余弦使用乘积法则，注意余弦导数为负正弦。"
+   "$(x^2\\ln x)'=2x\\ln x+x$",
+   "$y'=(x^2\\ln x)'\\cos x-x^2\\ln x\\sin x$",
+   "$=(2x\\ln x+x)\\cos x-x^2\\ln x\\sin x$"
   ],
   "type": 2,
   "opts": null
@@ -729,8 +743,8 @@ const bank=[
   "q": "求函数 $y=\\frac{\\ln x}{x}$ 的导数。",
   "a": "\\frac{1-\\ln x}{x^2}",
   "steps": [
-   "分子为 $(1/x)x-\\ln x$。",
-   "分母是原分母的平方 $x^2$。"
+   "$y'=\\frac{\\frac1x\\cdot x-\\ln x}{x^2}$",
+   "$=\\frac{1-\\ln x}{x^2}$"
   ],
   "type": 2,
   "opts": null
@@ -745,8 +759,8 @@ const bank=[
   "q": "求函数 $y=\\frac{e^x}{2x+1}$ 的导数。",
   "a": "\\frac{(2x-1)e^x}{(2x+1)^2}",
   "steps": [
-   "分子求导乘分母，减去分子乘分母导数。",
-   "分子化为 $e^x(2x+1)-2e^x$，再合并。"
+   "$y'=\\frac{e^x(2x+1)-2e^x}{(2x+1)^2}$",
+   "$=\\frac{(2x-1)e^x}{(2x+1)^2}$"
   ],
   "type": 2,
   "opts": null
@@ -761,8 +775,8 @@ const bank=[
   "q": "求函数 $y=\\frac{1+\\ln x}{x^2}$ 的导数。",
   "a": "-\\frac{1+2\\ln x}{x^3}",
   "steps": [
-   "商法则给出分子 $x-2x(1+\\ln x)$。",
-   "除以 $x^4$，约去 $x$ 并整理。"
+   "$y'=\\frac{x^2\\cdot\\frac1x-2x(1+\\ln x)}{x^4}$",
+   "$=\\frac{-x-2x\\ln x}{x^4}=-\\frac{1+2\\ln x}{x^3}$"
   ],
   "type": 2,
   "opts": null
@@ -777,8 +791,8 @@ const bank=[
   "q": "求函数 $y=\\frac{\\cos x}{1+x^2}$ 的导数。",
   "a": "\\frac{-(1+x^2)\\sin x-2x\\cos x}{(1+x^2)^2}",
   "steps": [
-   "分子导数为 $-\\sin x$，分母导数为 $2x$。",
-   "按上导下减上下导的次序相减，再除以分母平方。"
+   "$y'=\\frac{(\\cos x)'(1+x^2)-\\cos x\\,(1+x^2)'}{(1+x^2)^2}$",
+   "$=\\frac{-(1+x^2)\\sin x-2x\\cos x}{(1+x^2)^2}$"
   ],
   "type": 2,
   "opts": null
@@ -793,8 +807,8 @@ const bank=[
   "q": "求函数 $y=\\ln^3 x$ 的导数。",
   "a": "\\frac{3\\ln^2x}{x}",
   "steps": [
-   "将 $\\ln x$ 看作整体，先对立方求导。",
-   "再乘内层导数 $1/x$。"
+   "$y'=3(\\ln x)^2(\\ln x)'$",
+   "$=\\frac{3\\ln^2x}{x}$"
   ],
   "type": 2,
   "opts": null
@@ -809,8 +823,8 @@ const bank=[
   "q": "求函数 $y=(2x+1)^5$ 的导数。",
   "a": "10(2x+1)^4",
   "steps": [
-   "对外层幂求导得 $5(2x+1)^4$。",
-   "再乘 $2x+1$ 的导数 $2$。"
+   "$y'=5(2x+1)^4\\cdot2$",
+   "$=10(2x+1)^4$"
   ],
   "type": 2,
   "opts": null
@@ -825,8 +839,8 @@ const bank=[
   "q": "求函数 $y=\\sqrt{3x-1}$ 的导数。",
   "a": "\\frac3{2\\sqrt{3x-1}}",
   "steps": [
-   "把根式写为二分之一次幂。",
-   "外层导数为 $1/(2\\sqrt{3x-1})$，内层导数为 $3$。"
+   "$y'=\\frac12(3x-1)^{\\normalsize\\textstyle -\\frac12}\\cdot3$",
+   "$=\\frac3{2\\sqrt{3x-1}}$"
   ],
   "type": 2,
   "opts": null
@@ -841,8 +855,8 @@ const bank=[
   "q": "求函数 $y=e^{(2x+1)^4}$ 的导数。",
   "a": "8(2x+1)^3 e^{(2x+1)^4}",
   "steps": [
-   "指数函数求导后保留自身。",
-   "指数的导数为 $4(2x+1)^3\\cdot2$，将两者相乘。"
+   "$u=(2x+1)^4,\\quad u'=8(2x+1)^3$",
+   "$y'=e^u u'=8(2x+1)^3 e^{(2x+1)^4}$"
   ],
   "type": 2,
   "opts": null
@@ -857,8 +871,8 @@ const bank=[
   "q": "求函数 $y=\\ln\\cos x$ 的导数。",
   "a": "-\\tan x",
   "steps": [
-   "在 $\\cos x>0$ 的区间取对数导数。",
-   "由 $-\\sin x/\\cos x$ 化简为负正切。"
+   "$y'=\\frac{(\\cos x)'}{\\cos x}$",
+   "$=-\\frac{\\sin x}{\\cos x}=-\\tan x$"
   ],
   "type": 2,
   "opts": null
@@ -873,8 +887,8 @@ const bank=[
   "q": "求函数 $y=e^{\\sqrt{1-x^2}}$ 的导数。",
   "a": "-\\frac{xe^{\\sqrt{1-x^2}}}{\\sqrt{1-x^2}}",
   "steps": [
-   "根号内导数为 $-2x$，根式导数为 $-x/\\sqrt{1-x^2}$。",
-   "乘上原指数函数，要求 $-1<x<1$。"
+   "$u=\\sqrt{1-x^2},\\quad u'=\\frac{-2x}{2\\sqrt{1-x^2}}$",
+   "$y'=e^u u'=-\\frac{xe^{\\sqrt{1-x^2}}}{\\sqrt{1-x^2}}$"
   ],
   "type": 2,
   "opts": null
@@ -886,11 +900,11 @@ const bank=[
   "page": "1",
   "part": "一 · 第 7 题",
   "point": "乘积与链式法则",
-  "q": "求函数 $y=e^{-x/2}\\cos3x$ 的导数。",
-  "a": "-e^{-x/2}(\\tfrac12\\cos3x+3\\sin3x)",
+  "q": "求函数 $y=e^{\\normalsize\\textstyle -\\frac{x}{2}}\\cos3x$ 的导数。",
+  "a": "-e^{\\normalsize\\textstyle -\\frac{x}{2}}\\left(\\frac12\\cos3x+3\\sin3x\\right)",
   "steps": [
-   "两因子的导数分别为 $-e^{-x/2}/2$ 和 $-3\\sin3x$。",
-   "用乘积法则相加并提出公共因子。"
+   "$y'=-\\frac12e^{\\normalsize\\textstyle -\\frac x2}\\cos3x-3e^{\\normalsize\\textstyle -\\frac x2}\\sin3x$",
+   "$=-e^{\\normalsize\\textstyle -\\frac{x}{2}}\\left(\\frac12\\cos3x+3\\sin3x\\right)$"
   ],
   "type": 2,
   "opts": null
@@ -905,8 +919,8 @@ const bank=[
   "q": "求函数 $y=e^{-x}\\ln(2x+1)$ 的导数。",
   "a": "e^{-x}\\left(\\frac2{2x+1}-\\ln(2x+1)\\right)",
   "steps": [
-   "指数因子求导产生负号，对数因子求导产生 $2/(2x+1)$。",
-   "用乘积法则并提取 $e^{-x}$。"
+   "$y'=-e^{-x}\\ln(2x+1)+e^{-x}\\frac2{2x+1}$",
+   "$=e^{-x}\\left(\\frac2{2x+1}-\\ln(2x+1)\\right)$"
   ],
   "type": 2,
   "opts": null
@@ -921,8 +935,8 @@ const bank=[
   "q": "收入函数为 $R=10Qe^{-2Q}$，求收入对销量的变化率。",
   "a": "R'=10e^{-2Q}(1-2Q)",
   "steps": [
-   "对销量 $Q$ 求导，指数因子的导数是 $-2e^{-2Q}$。",
-   "展开为 $10e^{-2Q}-20Qe^{-2Q}$，合并同类因子。"
+   "$R'(Q)=10[e^{-2Q}+Q(-2)e^{-2Q}]$",
+   "$=10e^{-2Q}(1-2Q)$"
   ],
   "type": 2,
   "opts": null
@@ -937,8 +951,8 @@ const bank=[
   "q": "已知 $Q=100e^{-0.02p}$，求 $\\frac{dQ}{dp}$。",
   "a": "-2e^{-0.02p}",
   "steps": [
-   "指数对价格的导数为 $-0.02$。",
-   "原函数乘以该系数，负号表示需求随价格上升而下降。"
+   "$\\frac{dQ}{dp}=100e^{-0.02p}(-0.02)$",
+   "$=-2e^{-0.02p}$"
   ],
   "type": 2,
   "opts": null
@@ -951,10 +965,11 @@ const bank=[
   "part": "第 1 题",
   "point": "隐函数求导",
   "q": "求方程 $x^2+y^2-xy=0$ 所确定的隐函数的导数 $\\frac{dy}{dx}$。",
-  "a": "\\frac{y-2x}{2y-x}",
+  "a": "\\text{仅有孤立实点 }(0,0)\\text{，导数不存在}",
   "steps": [
-   "两边求导得 $2x+2yy'-y-xy'=0$。",
-   "整理为 $(2y-x)y'=y-2x$。原方程在实数域仅有原点，所得形式在该点无定义，不能据此给出实函数的导数。"
+   "$x^2-xy+y^2=\\left(x-\\frac y2\\right)^2+\\frac34y^2=0$",
+   "实数解只有 $(0,0)$，在原点附近不能由该方程确定实值函数 $y=f(x)$。",
+   "形式求导得 $2x+2yy'-y-xy'=0$，即 $(2y-x)y'=y-2x$。代入原点只得 $0=0$，不能求出导数。"
   ],
   "type": 2,
   "opts": null
@@ -969,8 +984,9 @@ const bank=[
   "q": "求方程 $y=\\cos x+\\ln y$ 所确定的隐函数的导数 $\\frac{dy}{dx}$。",
   "a": "\\frac{y\\sin x}{1-y}",
   "steps": [
-   "求导得 $y'=-\\sin x+y'/y$。",
-   "移项并乘 $y$ 得 $(y-1)y'=-y\\sin x$，在 $y\\ne1$ 时化简。"
+   "$y'=-\\sin x+\\frac{y'}y$",
+   "$(y-1)y'=-y\\sin x$",
+   "$\\therefore\\ y'=\\frac{y\\sin x}{1-y}\\quad(y\\ne1)$"
   ],
   "type": 2,
   "opts": null
@@ -985,8 +1001,9 @@ const bank=[
   "q": "求方程 $x^2-2xy+y^3+5x=0$ 所确定的隐函数的导数 $\\frac{dy}{dx}$。",
   "a": "\\frac{2y-2x-5}{3y^2-2x}",
   "steps": [
-   "求导得 $2x-2y-2xy'+3y^2y'+5=0$。",
-   "把含 $y'$ 的项移到一边，除以 $3y^2-2x$。"
+   "$2x-2(y+xy')+3y^2y'+5=0$",
+   "$(3y^2-2x)y'=2y-2x-5$",
+   "$\\therefore\\ y'=\\frac{2y-2x-5}{3y^2-2x}$"
   ],
   "type": 2,
   "opts": null
@@ -1001,8 +1018,9 @@ const bank=[
   "q": "求方程 $xy=e^{x+y}$ 所确定的隐函数的导数 $\\frac{dy}{dx}$。",
   "a": "\\frac{e^{x+y}-y}{x-e^{x+y}}",
   "steps": [
-   "左边用乘积法则得 $y+xy'$。",
-   "右边为 $e^{x+y}(1+y')$，收集 $y'$ 项并相除。"
+   "$y+xy'=e^{x+y}(1+y')$",
+   "$(x-e^{x+y})y'=e^{x+y}-y$",
+   "$\\therefore\\ y'=\\frac{e^{x+y}-y}{x-e^{x+y}}$"
   ],
   "type": 2,
   "opts": null
@@ -1015,10 +1033,11 @@ const bank=[
   "part": "第 5 题",
   "point": "对数型隐函数",
   "q": "求方程 $x+\\sin y=\\ln x-\\ln y$ 所确定的隐函数的导数 $\\frac{dy}{dx}$。",
-  "a": "\\frac{1/x-1}{\\cos y+1/y}",
+  "a": "\\frac{y(1-x)}{x(1+y\\cos y)}",
   "steps": [
-   "对等式求导得 $1+y'\\cos y=1/x-y'/y$。",
-   "含 $y'$ 的两项合并，再除以系数。"
+   "$1+y'\\cos y=\\frac1x-\\frac{y'}y$",
+   "$\\left(\\cos y+\\frac1y\\right)y'=\\frac1x-1$",
+   "$\\therefore\\ y'=\\frac{y(1-x)}{x(1+y\\cos y)}$"
   ],
   "type": 2,
   "opts": null
@@ -1033,8 +1052,8 @@ const bank=[
   "q": "求 $y=xe^x$ 的二阶导数。",
   "a": "y''=(x+2)e^x",
   "steps": [
-   "一次求导得 $(1+x)e^x$。",
-   "再次运用乘积法则得 $e^x+(1+x)e^x$。"
+   "$y'=e^x+xe^x=(1+x)e^x$",
+   "$y''=e^x+(1+x)e^x=(x+2)e^x$"
   ],
   "type": 2,
   "opts": null
@@ -1049,8 +1068,9 @@ const bank=[
   "q": "设 $y=\\ln(1+x^2)$，求 $y''$ 及 $y''(0)$。",
   "a": "y''=\\frac{2(1-x^2)}{(1+x^2)^2},\\quad y''(0)=2",
   "steps": [
-   "先求 $y'=2x/(1+x^2)$。",
-   "用商法则，分子为 $2(1+x^2)-4x^2$。化简后再代零。"
+   "$y'=\\frac{2x}{1+x^2}$",
+   "$y''=\\frac{2(1+x^2)-4x^2}{(1+x^2)^2}=\\frac{2(1-x^2)}{(1+x^2)^2}$",
+   "$y''(0)=2$"
   ],
   "type": 2,
   "opts": null
@@ -1065,8 +1085,8 @@ const bank=[
   "q": "设 $R=pe^{-p}$，求 $\\frac{d^2R}{dp^2}$。",
   "a": "(p-2)e^{-p}",
   "steps": [
-   "一次求导得 $(1-p)e^{-p}$。",
-   "再次求导得 $-e^{-p}-(1-p)e^{-p}$。"
+   "$R'=e^{-p}-pe^{-p}=(1-p)e^{-p}$",
+   "$R''=-e^{-p}-(1-p)e^{-p}=(p-2)e^{-p}$"
   ],
   "type": 2,
   "opts": null
@@ -1081,8 +1101,9 @@ const bank=[
   "q": "已知 $y=e^{-t}\\sin t$，求 $y''$ 及 $y''(0)$。",
   "a": "y''=-2e^{-t}\\cos t,\\quad y''(0)=-2",
   "steps": [
-   "先得 $y'=e^{-t}(\\cos t-\\sin t)$。",
-   "再求导时正弦项相消，令 $t=0$ 即得点值。"
+   "$y'=e^{-t}(\\cos t-\\sin t)$",
+   "$y''=e^{-t}[-\\cos t+\\sin t-\\sin t-\\cos t]$",
+   "$=-2e^{-t}\\cos t,\\quad y''(0)=-2$"
   ],
   "type": 2,
   "opts": null
@@ -1097,8 +1118,9 @@ const bank=[
   "q": "若 $f(x)=x^4-2x^3+x^2-6$，求四阶、五阶导数。",
   "a": "f^{(4)}=24,\\quad f^{(5)}=0",
   "steps": [
-   "四次求导以后仅最高次项贡献 $4!=24$。",
-   "常数再求导为零。"
+   "$f'(x)=4x^3-6x^2+2x$",
+   "$f''(x)=12x^2-12x+2,\\quad f'''(x)=24x-12$",
+   "$f^{(4)}(x)=24,\\quad f^{(5)}(x)=0$"
   ],
   "type": 2,
   "opts": null
@@ -1113,8 +1135,8 @@ const bank=[
   "q": "已知 $f^{(n-2)}(x)=x^2\\ln x$，求 $f^{(n)}(x)$。",
   "a": "2\\ln x+3",
   "steps": [
-   "只需在已知基础上再求两次导数。",
-   "先得 $2x\\ln x+x$，再得 $2\\ln x+2+1$。"
+   "$f^{(n-1)}(x)=(x^2\\ln x)'=2x\\ln x+x$",
+   "$f^{(n)}(x)=2\\ln x+2+1=2\\ln x+3$"
   ],
   "type": 2,
   "opts": null
@@ -1129,8 +1151,9 @@ const bank=[
   "q": "已知 $y=e^{f(x)}$，且 $f$ 二阶可导，求 $y''$。",
   "a": "e^{f(x)}[(f'(x))^2+f''(x)]",
   "steps": [
-   "由链式法则得 $y'=e^{f(x)}f'(x)$。",
-   "再次用乘积法则，分别对两个因子求导后合并。"
+   "$y'=e^{f(x)}f'(x)$",
+   "$y''=e^{f(x)}f'(x)f'(x)+e^{f(x)}f''(x)$",
+   "$=e^{f(x)}[(f'(x))^2+f''(x)]$"
   ],
   "type": 2,
   "opts": null
@@ -1145,8 +1168,8 @@ const bank=[
   "q": "求 $y=x^3\\ln x$ 的微分。",
   "a": "dy=x^2(3\\ln x+1)\\,dx",
   "steps": [
-   "先求 $y'=3x^2\\ln x+x^2$。",
-   "提取 $x^2$，再乘 $dx$。"
+   "$y'=3x^2\\ln x+x^3\\cdot\\frac1x$",
+   "$dy=x^2(3\\ln x+1)\\,dx$"
   ],
   "type": 2,
   "opts": null
@@ -1158,11 +1181,11 @@ const bank=[
   "page": "2",
   "part": "第 2 题",
   "point": "微分与商",
-  "q": "求 $y=e^x/x$ 的微分。",
+  "q": "求 $y=\\frac{e^x}x$ 的微分。",
   "a": "dy=\\frac{(x-1)e^x}{x^2}\\,dx",
   "steps": [
-   "商法则给出 $y'=(xe^x-e^x)/x^2$。",
-   "微分等于导数乘以 $dx$。"
+   "$y'=\\frac{xe^x-e^x}{x^2}$",
+   "$dy=\\frac{(x-1)e^x}{x^2}\\,dx$"
   ],
   "type": 2,
   "opts": null
@@ -1177,8 +1200,8 @@ const bank=[
   "q": "求 $y=\\ln(2x+1)$ 的微分。",
   "a": "dy=\\frac2{2x+1}\\,dx",
   "steps": [
-   "取真数的倒数并乘内层导数 $2$。",
-   "导数后补上 $dx$。"
+   "$y'=\\frac{(2x+1)'}{2x+1}=\\frac2{2x+1}$",
+   "$dy=\\frac2{2x+1}\\,dx$"
   ],
   "type": 2,
   "opts": null
@@ -1193,8 +1216,8 @@ const bank=[
   "q": "求 $y=\\sin\\sqrt{\\sin x}$ 的微分。",
   "a": "dy=\\frac{\\cos\\sqrt{\\sin x}\\cos x}{2\\sqrt{\\sin x}}\\,dx",
   "steps": [
-   "按正弦、平方根、正弦的次序逐层求导。",
-   "把三层导数相乘，再乘 $dx$。"
+   "$(\\sqrt{\\sin x})'=\\frac{\\cos x}{2\\sqrt{\\sin x}}$",
+   "$dy=\\cos\\sqrt{\\sin x}\\cdot\\frac{\\cos x}{2\\sqrt{\\sin x}}\\,dx$"
   ],
   "type": 2,
   "opts": null
@@ -1209,8 +1232,8 @@ const bank=[
   "q": "求 $y=x^2\\ln(3-x)$ 的微分。",
   "a": "dy=(2x\\ln(3-x)-\\frac{x^2}{3-x})\\,dx",
   "steps": [
-   "对 $x^2$ 求导得到 $2x$。",
-   "第二项中的对数求导有负号，两项相加后乘 $dx$。"
+   "$y'=2x\\ln(3-x)+x^2\\cdot\\frac{-1}{3-x}$",
+   "$dy=(2x\\ln(3-x)-\\frac{x^2}{3-x})\\,dx$"
   ],
   "type": 2,
   "opts": null
@@ -1225,8 +1248,8 @@ const bank=[
   "q": "设 $R=pe^{-3p}$，求 $dR$。",
   "a": "dR=(1-3p)e^{-3p}\\,dp",
   "steps": [
-   "用乘积法则得 $R'=e^{-3p}-3pe^{-3p}$。",
-   "此处自变量为 $p$，微分末尾是 $dp$。"
+   "$R'=e^{-3p}-3pe^{-3p}$",
+   "$dR=(1-3p)e^{-3p}\\,dp$"
   ],
   "type": 2,
   "opts": null
@@ -1238,11 +1261,11 @@ const bank=[
   "page": "1",
   "part": "第 1 题",
   "point": "洛必达法则",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 1}\\frac{x^6-1}{x^2-1}$。",
+  "q": "用洛必达法则求极限 $\\lim_{x\\to 1}\\frac{x^6-1}{x^2-1}$。",
   "a": "3",
   "steps": [
-   "代入得到 $0/0$，对分子分母分别求导。",
-   "化为 $6x^5/(2x)=3x^4$，代入 $1$。"
+   "$\\text{原式}\\overset{\\text{洛}}{=}\\lim_{x\\to1}\\frac{6x^5}{2x}$",
+   "$=\\lim_{x\\to1}3x^4=3$"
   ],
   "type": 2,
   "opts": null
@@ -1254,11 +1277,11 @@ const bank=[
   "page": "1",
   "part": "第 2 题",
   "point": "无穷比无穷",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to +\\infty}\\frac{x^2+1}{e^x}$。",
+  "q": "用洛必达法则求极限 $\\lim_{x\\to +\\infty}\\frac{x^2+1}{e^x}$。",
   "a": "0",
   "steps": [
-   "第一次使用洛必达法则得 $2x/e^x$，仍为无穷比无穷。",
-   "再次求导后得到 $2/e^x\\to0$。"
+   "$\\text{原式}\\overset{\\text{洛}}{=}\\lim_{x\\to+\\infty}\\frac{2x}{e^x}$",
+   "$\\overset{\\text{洛}}{=}\\lim_{x\\to+\\infty}\\frac2{e^x}=0$"
   ],
   "type": 2,
   "opts": null
@@ -1270,11 +1293,11 @@ const bank=[
   "page": "1",
   "part": "第 3 题",
   "point": "连续使用洛必达法则",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 1}\\frac{x^3-3x+2}{x^3-x^2-x+1}$。",
+  "q": "用洛必达法则求极限 $\\lim_{x\\to 1}\\frac{x^3-3x+2}{x^3-x^2-x+1}$。",
   "a": "\\frac32",
   "steps": [
-   "求导后得 $(3x^2-3)/(3x^2-2x-1)$，仍为 $0/0$。",
-   "第二次得到 $6x/(6x-2)$，代入得 $6/4$。"
+   "$\\text{原式}\\overset{\\text{洛}}{=}\\lim_{x\\to1}\\frac{3x^2-3}{3x^2-2x-1}$",
+   "$\\overset{\\text{洛}}{=}\\lim_{x\\to1}\\frac{6x}{6x-2}=\\frac64=\\frac32$"
   ],
   "type": 2,
   "opts": null
@@ -1286,11 +1309,11 @@ const bank=[
   "page": "1",
   "part": "第 4 题",
   "point": "对数极限",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 1}\\frac{\\ln x}{x-1}$。",
+  "q": "用洛必达法则求极限 $\\lim_{x\\to 1}\\frac{\\ln x}{x-1}$。",
   "a": "1",
   "steps": [
-   "在 $1$ 处是 $0/0$ 型。",
-   "分别求导得 $1/x$，再令 $x\\to1$。"
+   "分子和分母都趋于零，可用洛必达法则。",
+   "$\\text{原式}\\overset{\\text{洛}}{=}\\lim_{x\\to1}\\frac{1}{x}=1$"
   ],
   "type": 2,
   "opts": null
@@ -1302,11 +1325,11 @@ const bank=[
   "page": "1",
   "part": "第 5 题",
   "point": "复合对数极限",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 0}\\frac{\\ln(1+5x)}{2x}$。",
+  "q": "用洛必达法则求极限 $\\lim_{x\\to 0}\\frac{\\ln(1+5x)}{2x}$。",
   "a": "\\frac52",
   "steps": [
-   "分子求导要乘内层导数。",
-   "得到 $5/[2(1+5x)]$，代入零即可。"
+   "分子和分母都趋于零，可用洛必达法则。",
+   "$\\text{原式}\\overset{\\text{洛}}{=}\\lim_{x\\to0}\\frac{5}{2(1+5x)}=\\frac52$"
   ],
   "type": 2,
   "opts": null
@@ -1318,11 +1341,11 @@ const bank=[
   "page": "1",
   "part": "第 6 题",
   "point": "高阶无穷小之比",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 0}\\frac{e^x-x-1}{x^2}$。",
+  "q": "用洛必达法则求极限 $\\lim_{x\\to 0}\\frac{e^x-x-1}{x^2}$。",
   "a": "\\frac12",
   "steps": [
-   "第一次求导后为 $(e^x-1)/(2x)$，仍为 $0/0$。",
-   "第二次化成 $e^x/2$。"
+   "$\\text{原式}\\overset{\\text{洛}}{=}\\lim_{x\\to0}\\frac{e^x-1}{2x}$",
+   "$\\overset{\\text{洛}}{=}\\lim_{x\\to0}\\frac{e^x}2=\\frac12$"
   ],
   "type": 2,
   "opts": null
@@ -1334,11 +1357,11 @@ const bank=[
   "page": "1",
   "part": "第 7 题",
   "point": "连续使用洛必达法则",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 0}\\frac{e^x-e^{-x}-2x}{x^2}$。",
+  "q": "用洛必达法则求极限 $\\lim_{x\\to 0}\\frac{e^x-e^{-x}-2x}{x^2}$。",
   "a": "0",
   "steps": [
-   "第一次求导得 $(e^x+e^{-x}-2)/(2x)$。",
-   "第二次化为 $(e^x-e^{-x})/2$，代零得零。"
+   "$\\text{原式}\\overset{\\text{洛}}{=}\\lim_{x\\to0}\\frac{e^x+e^{-x}-2}{2x}$",
+   "$\\overset{\\text{洛}}{=}\\lim_{x\\to0}\\frac{e^x-e^{-x}}2=0$"
   ],
   "type": 2,
   "opts": null
@@ -1350,11 +1373,11 @@ const bank=[
   "page": "1",
   "part": "第 8 题",
   "point": "含参数的极限",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to a}\\frac{\\sin x-\\sin a}{x-a}$。",
+  "q": "用洛必达法则求极限 $\\lim_{x\\to a}\\frac{\\sin x-\\sin a}{x-a}$。",
   "a": "\\cos a",
   "steps": [
-   "把 $a$ 看作常数，原式为 $0/0$ 型。",
-   "上下分别求导得 $\\cos x$，再令 $x\\to a$。"
+   "$\\text{原式}\\overset{\\text{洛}}{=}\\lim_{x\\to a}\\frac{\\cos x}{1}$",
+   "$=\\cos a$"
   ],
   "type": 2,
   "opts": null
@@ -1366,11 +1389,11 @@ const bank=[
   "page": "2",
   "part": "第 9 题",
   "point": "指数与正弦极限",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 0}\\frac{e^x-e^{-x}}{\\sin x}$。",
+  "q": "用洛必达法则求极限 $\\lim_{x\\to 0}\\frac{e^x-e^{-x}}{\\sin x}$。",
   "a": "2",
   "steps": [
-   "分子求导得到 $e^x+e^{-x}$，注意双重负号。",
-   "分母求导为 $\\cos x$，代入零得 $2/1$。"
+   "$\\text{原式}\\overset{\\text{洛}}{=}\\lim_{x\\to0}\\frac{e^x+e^{-x}}{\\cos x}$",
+   "$=\\frac{1+1}{1}=2$"
   ],
   "type": 2,
   "opts": null
@@ -1382,11 +1405,12 @@ const bank=[
   "page": "2",
   "part": "第 10 题",
   "point": "无穷减无穷",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 0}\\left(\\frac1{e^x-1}-\\frac1x\\right)$。",
+  "q": "用洛必达法则求极限 $\\lim_{x\\to 0}\\left(\\frac1{e^x-1}-\\frac1x\\right)$。",
   "a": "-\\frac12",
   "steps": [
-   "先通分为 $(x-e^x+1)/(xe^x-x)$。",
-   "一次求导得 $(1-e^x)/(e^x+xe^x-1)$，再求导得 $-e^x/[(2+x)e^x]$。"
+   "$\\text{原式}=\\lim_{x\\to0}\\frac{x-e^x+1}{x(e^x-1)}$",
+   "$\\overset{\\text{洛}}{=}\\lim_{x\\to0}\\frac{1-e^x}{e^x-1+xe^x}$",
+   "$\\overset{\\text{洛}}{=}\\lim_{x\\to0}\\frac{-e^x}{(2+x)e^x}=-\\frac12$"
   ],
   "type": 2,
   "opts": null
@@ -1398,11 +1422,11 @@ const bank=[
   "page": "2",
   "part": "第 11 题",
   "point": "复合函数极限",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 0}\\frac{e^x+\\sin x-1}{\\ln(1+x)}$。",
+  "q": "用洛必达法则求极限 $\\lim_{x\\to 0}\\frac{e^x+\\sin x-1}{\\ln(1+x)}$。",
   "a": "2",
   "steps": [
-   "代入为 $0/0$，上下分别求导。",
-   "得到 $(e^x+\\cos x)(1+x)$，令 $x\\to0$。"
+   "$\\text{原式}\\overset{\\text{洛}}{=}\\lim_{x\\to0}\\frac{e^x+\\cos x}{\\frac1{1+x}}$",
+   "$=\\lim_{x\\to0}(1+x)(e^x+\\cos x)=2$"
   ],
   "type": 2,
   "opts": null
@@ -1417,9 +1441,10 @@ const bank=[
   "q": "求 $y=x^3-3x$ 的单调区间与极值。",
   "a": "y_{\\max,\\text{局部}}=2,\\quad y_{\\min,\\text{局部}}=-2",
   "steps": [
-   "求导得 $3(x-1)(x+1)$，驻点为 $-1,1$。",
-   "在 $(-\\infty,-1)$、$(1,+\\infty)$ 递增，在 $(-1,1)$ 递减。",
-   "代回原式，$x=-1$ 处取极大值，$x=1$ 处取极小值。"
+   "$y'=3x^2-3=3(x-1)(x+1)$",
+   "当 $x<-1$ 或 $x>1$ 时，$y'>0$，故在 $(-\\infty,-1)$ 和 $(1,+\\infty)$ 上递增。",
+   "当 $-1<x<1$ 时，$y'<0$，故在 $(-1,1)$ 上递减。",
+   "导数先由正变负，再由负变正，故极大值为 $y(-1)=2$，极小值为 $y(1)=-2$。"
   ],
   "type": 2,
   "opts": null
@@ -1434,8 +1459,9 @@ const bank=[
   "q": "求 $y=x-\\ln(1+x)$ 的单调区间与极值。",
   "a": "y_{\\min}=0,\\quad x=0",
   "steps": [
-   "定义域 $x>-1$，导数为 $x/(1+x)$。",
-   "在 $(-1,0)$ 递减，在 $(0,+\\infty)$ 递增。代入零得极小值，无极大值。"
+   "$x>-1,\\quad y'=1-\\frac1{1+x}=\\frac{x}{1+x}$",
+   "在 $(-1,0)$ 上 $y'<0$，函数递减。在 $(0,+\\infty)$ 上 $y'>0$，函数递增。",
+   "故 $y(0)=0$ 为极小值，无极大值。"
   ],
   "type": 2,
   "opts": null
@@ -1450,9 +1476,9 @@ const bank=[
   "q": "求 $y=3x^4-8x^3+6x^2+1$ 的单调区间与极值。",
   "a": "y_{\\min}=1,\\quad x=0",
   "steps": [
-   "导数为 $12x(x-1)^2$。",
-   "在 $(-\\infty,0)$ 递减，在 $(0,+\\infty)$ 递增。",
-   "零点处极小，$x=1$ 左右导数同号，没有极值。"
+   "$y'=12x^3-24x^2+12x=12x(x-1)^2$",
+   "在 $(-\\infty,0)$ 上导数为负，函数递减。在 $(0,+\\infty)$ 上导数非负且仅在 $1$ 处为零，函数严格递增。",
+   "故极小值为 $y(0)=1$。$x=1$ 两侧导数不变号，无极大值。"
   ],
   "type": 2,
   "opts": null
@@ -1464,12 +1490,13 @@ const bank=[
   "page": "1",
   "part": "第 4 题",
   "point": "不可导点的极值",
-  "q": "求 $y=x-\\frac32 x^{2/3}$ 的单调区间与极值。",
-  "a": "y_{\\text{极大}}=0,\\quad y_{\\text{极小}}=-1/2",
+  "q": "求 $y=x-\\frac32 x^{\\normalsize\\textstyle \\frac{2}{3}}$ 的单调区间与极值。",
+  "a": "y_{\\text{极大}}=0,\\quad y_{\\text{极小}}=-\\frac{1}{2}",
   "steps": [
-   "导数为 $1-x^{-1/3}$，在零点不存在，在 $1$ 处为零。",
-   "在 $(-\\infty,0)$ 和 $(1,+\\infty)$ 递增，在 $(0,1)$ 递减。",
-   "故 $0$ 处取极大值，$1$ 处取极小值。"
+   "$y'=1-\\frac1{\\sqrt[3]x}\\quad(x\\ne0)$",
+   "$x=0$ 处不可导，令 $y'=0$ 得 $x=1$。",
+   "在 $(-\\infty,0)$、$(1,+\\infty)$ 上 $y'>0$，函数递增。在 $(0,1)$ 上 $y'<0$，函数递减。",
+   "故极大值为 $y(0)=0$，极小值为 $y(1)=1-\\frac32=-\\frac12$。"
   ],
   "type": 2,
   "opts": null
@@ -1484,9 +1511,9 @@ const bank=[
   "q": "求曲线 $y=x^4-2x^3+1$ 的凹凸区间与拐点。",
   "a": "(0,1),\\ (1,0)",
   "steps": [
-   "二阶导数为 $12x(x-1)$。",
-   "在 $(-\\infty,0)$ 与 $(1,+\\infty)$ 为正，曲线向上弯。在 $(0,1)$ 为负，曲线向下弯。",
-   "零点与 $1$ 两侧均变号，代回求纵坐标。"
+   "$y'=4x^3-6x^2,\\quad y''=12x(x-1)$",
+   "在 $(-\\infty,0)$、$(1,+\\infty)$ 上 $y''>0$，曲线向上弯。在 $(0,1)$ 上 $y''<0$，曲线向下弯。",
+   "在 $0,1$ 两侧凹凸性均改变，代入得拐点 $(0,1)$ 和 $(1,0)$。"
   ],
   "type": 2,
   "opts": null
@@ -1501,8 +1528,9 @@ const bank=[
   "q": "求曲线 $y=xe^{-x}$ 的凹凸区间与拐点。",
   "a": "(2,2e^{-2})",
   "steps": [
-   "先求 $y'=(1-x)e^{-x}$，再得 $y''=(x-2)e^{-x}$。",
-   "在 $(-\\infty,2)$ 向下弯，在 $(2,+\\infty)$ 向上弯，故横坐标为 $2$。"
+   "$y'=(1-x)e^{-x},\\quad y''=(x-2)e^{-x}$",
+   "因 $e^{-x}>0$，在 $(-\\infty,2)$ 上 $y''<0$，向下弯。在 $(2,+\\infty)$ 上 $y''>0$，向上弯。",
+   "由 $y(2)=2e^{-2}$ 得拐点 $(2,2e^{-2})$。"
   ],
   "type": 2,
   "opts": null
@@ -1514,11 +1542,12 @@ const bank=[
   "page": "2",
   "part": "一 · 第 3 题",
   "point": "二阶导数不存在的拐点",
-  "q": "求曲线 $y=x^{5/3}$ 的凹凸区间与拐点。",
+  "q": "求曲线 $y=x^{\\normalsize\\textstyle \\frac{5}{3}}$ 的凹凸区间与拐点。",
   "a": "(0,0)",
   "steps": [
-   "在非零处 $y''=10/(9\\sqrt[3]x)$。",
-   "负半轴向下弯，正半轴向上弯。原函数在零点连续，凹凸性改变，故原点为拐点。"
+   "$y'=\\frac53x^{\\normalsize\\textstyle \\frac23},\\quad y''=\\frac{10}{9\\sqrt[3]x}\\quad(x\\ne0)$",
+   "在 $(-\\infty,0)$ 上 $y''<0$，向下弯。在 $(0,+\\infty)$ 上 $y''>0$，向上弯。",
+   "原函数在零点连续，凹凸性改变，故拐点为 $(0,0)$。"
   ],
   "type": 2,
   "opts": null
@@ -1533,9 +1562,10 @@ const bank=[
   "q": "若 $(1,3)$ 是曲线 $y=ax^3+bx^2$ 的拐点，求 $a,b$。",
   "a": "a=-\\frac32,\\quad b=\\frac92",
   "steps": [
-   "代入点坐标得 $a+b=3$，二阶导数为 $6ax+2b$。",
-   "令 $6a+2b=0$ 并联立求解。",
-   "此时二阶导数为 $9(1-x)$，在 $1$ 两侧确实变号。"
+   "$y'=3ax^2+2bx,\\quad y''=6ax+2b$",
+   "$\\begin{cases}y(1)=a+b=3\\\\y''(1)=6a+2b=0\\end{cases}$",
+   "$\\Rightarrow\\ a=-\\frac32,\\quad b=\\frac92$",
+   "此时 $y''=9(1-x)$ 在 $x=1$ 两侧变号，符合拐点条件。"
   ],
   "type": 2,
   "opts": null
@@ -1550,9 +1580,12 @@ const bank=[
   "q": "每周生产 $x$ 件电视机的总成本为 $C(x)=10000+200x-0.1x^2$。求边际成本函数、产量为 100 时的边际成本及再生产一件的实际成本增量，并解释两者关系。",
   "a": "C'=200-0.2x,\\quad C'(100)=180,\\quad \\Delta C=179.9",
   "steps": [
-   "对成本求导后代入 $100$，预计多生产一件约增加 180 元。",
-   "实际增量是 $C(101)-C(100)=200-0.1(101^2-100^2)$。",
-   "两者相差 0.1 元，边际成本给出实际增量的近似值。"
+   "$(1)\\quad C'(x)=200-0.2x$",
+   "$(2)\\quad C'(100)=200-20=180$",
+   "每周产量为 100 件时，增产一件的成本约为 180 元。",
+   "$(3)\\quad\\Delta C=C(101)-C(100)$",
+   "$=200-0.1(101^2-100^2)=179.9$",
+   "实际增加 179.9 元，比估计值少 0.1 元。故边际成本可近似表示增产一件的成本增量。"
   ],
   "type": 2,
   "opts": null
@@ -1567,8 +1600,9 @@ const bank=[
   "q": "总利润 $L(Q)=250Q-5Q^2$，求月产量为 20、25、35 吨时的边际利润并解释。",
   "a": "50,\\quad 0,\\quad -100",
   "steps": [
-   "边际利润 $L'(Q)=250-10Q$，单位为元每吨。",
-   "依次代入三个产量。继续小幅增产时，利润先增加，在 25 吨处瞬时变化率为零，到 35 吨处随增产而减少。"
+   "$L'(Q)=250-10Q$",
+   "$L'(20)=50,\\quad L'(25)=0,\\quad L'(35)=-100$",
+   "产量为 20 吨和 35 吨时，每增加一吨，利润分别约增加 50 元和减少 100 元。产量为 25 吨时边际利润为零，且 $L''=-10<0$，总利润达到最大。"
   ],
   "type": 2,
   "opts": null
@@ -1580,11 +1614,13 @@ const bank=[
   "page": "2",
   "part": "第 3 题",
   "point": "需求价格弹性",
-  "q": "设需求量 $Q=e^{-P/4}$，求 $P=3,4,5$ 时的需求价格弹性并解释。",
+  "q": "设需求量 $Q=e^{\\normalsize\\textstyle -\\frac{P}{4}}$，求 $P=3,4,5$ 时的需求价格弹性并解释。",
   "a": "-\\frac34,\\quad -1,\\quad -\\frac54",
   "steps": [
-   "由 $Q'=-Q/4$ 得带符号的需求弹性 $E=PQ'/Q=-P/4$。",
-   "对应价格上涨 1% 时，需求量约下降 0.75%、1%、1.25%。"
+   "$Q'(P)=-\\frac14 e^{\\normalsize\\textstyle -\\frac P4}=-\\frac14Q$",
+   "$E_Q=\\frac{P Q'(P)}{Q(P)}=-\\frac P4$",
+   "$E_Q(3)=-\\frac34,\\quad E_Q(4)=-1,\\quad E_Q(5)=-\\frac54$",
+   "三个价格下，价格各上涨 1%，需求量分别约下降 0.75%、1% 和 1.25%。"
   ],
   "type": 2,
   "opts": null
@@ -1596,12 +1632,17 @@ const bank=[
   "page": "2",
   "part": "第 4 题",
   "point": "需求与收益弹性",
-  "q": "已知 $Q(P)=75-P^2$，求 $P=4$ 时的需求弹性。价格上涨 1% 时，$P=4$ 和 $P=6$ 处的总收益分别约变化多少？",
+  "q": "已知 $Q(P)=75-P^2$，求 $P=4$ 时的需求弹性并解释其经济意义。价格上涨 1% 时，$P=4$ 和 $P=6$ 处的总收益分别约变化多少？",
   "a": "-\\frac{32}{59},\\quad +0.46\\%,\\quad -0.85\\%",
   "steps": [
-   "由 $E_Q=-2P^2/(75-P^2)$，得价格为 4 时需求约下降 0.54%。",
-   "收益 $R=PQ$，故 $E_R=1+E_Q$。",
-   "分别代入得 $27/59$ 与 $-33/39$，再各乘 1% 即得收益变化率。"
+   "$(1)\\quad E_Q=\\frac{PQ'}Q=-\\frac{2P^2}{75-P^2}$",
+   "$E_Q(4)=-\\frac{32}{59}\\approx-0.5424$",
+   "价格为 4 时，价格上涨 1%，需求量约下降 0.54%。",
+   "$R=PQ=75P-P^3,\\quad R'=75-3P^2$",
+   "$E_R=\\frac{PR'}R=\\frac{75-3P^2}{75-P^2}$",
+   "$(2)\\quad E_R(4)=\\frac{27}{59}\\approx0.4576$",
+   "$(3)\\quad E_R(6)=-\\frac{33}{39}\\approx-0.8462$",
+   "由 $\\frac{\\Delta R}{R}\\approx E_R\\frac{\\Delta P}{P}$，价格上涨 1% 时，两处总收益分别约上升 0.46% 和下降 0.85%。"
   ],
   "type": 2,
   "opts": null
@@ -1613,11 +1654,11 @@ const bank=[
   "page": "1",
   "part": "一 · 第 1 题",
   "point": "指数与幂的积分",
-  "q": "计算不定积分 $\\displaystyle\\int (3^x+x^3+3^3)\\,dx$。",
+  "q": "计算不定积分 $\\int (3^x+x^3+3^3)\\,dx$。",
   "a": "\\frac{3^x}{\\ln3}+\\frac{x^4}4+27x+C",
   "steps": [
-   "把三项分别积分，注意 $3^3=27$ 是常数。",
-   "指数函数除以底数的自然对数，幂函数升幂后除以新指数。"
+   "$\\text{原式}=\\int3^x\\,dx+\\int x^3\\,dx+27\\int dx$",
+   "$=\\frac{3^x}{\\ln3}+\\frac{x^4}4+27x+C$"
   ],
   "type": 2,
   "opts": null
@@ -1629,11 +1670,11 @@ const bank=[
   "page": "1",
   "part": "一 · 第 2 题",
   "point": "展开后积分",
-  "q": "计算不定积分 $\\displaystyle\\int (x+1)(x^2-3)\\,dx$。",
+  "q": "计算不定积分 $\\int (x+1)(x^2-3)\\,dx$。",
   "a": "\\frac{x^4}4+\\frac{x^3}3-\\frac32x^2-3x+C",
   "steps": [
-   "先展开成 $x^3+x^2-3x-3$。",
-   "对各项分别应用幂函数积分公式。"
+   "$\\text{原式}=\\int(x^3+x^2-3x-3)\\,dx$",
+   "$=\\frac{x^4}4+\\frac{x^3}3-\\frac32x^2-3x+C$"
   ],
   "type": 2,
   "opts": null
@@ -1645,11 +1686,11 @@ const bank=[
   "page": "1",
   "part": "一 · 第 3 题",
   "point": "有理式化简",
-  "q": "计算不定积分 $\\displaystyle\\int \\frac{(x+1)(x-2)}x\\,dx$。",
+  "q": "计算不定积分 $\\int \\frac{(x+1)(x-2)}x\\,dx$。",
   "a": "\\frac{x^2}2-x-2\\ln|x|+C",
   "steps": [
-   "先除以 $x$ 得 $x-1-2/x$。",
-   "最后一项用 $\\int dx/x=\\ln|x|+C$。"
+   "$\\text{原式}=\\int\\left(x-1-\\frac2x\\right)dx$",
+   "$=\\frac{x^2}2-x-2\\ln|x|+C$"
   ],
   "type": 2,
   "opts": null
@@ -1661,11 +1702,11 @@ const bank=[
   "page": "1",
   "part": "一 · 第 4 题",
   "point": "负幂积分",
-  "q": "计算不定积分 $\\displaystyle\\int \\frac{(x^2+1)^2}{x^2}\\,dx$。",
+  "q": "计算不定积分 $\\int \\frac{(x^2+1)^2}{x^2}\\,dx$。",
   "a": "\\frac{x^3}3+2x-\\frac1x+C",
   "steps": [
-   "展开后约分得 $x^2+2+x^{-2}$。",
-   "负二次幂积分后变成 $-x^{-1}$。"
+   "$\\text{原式}=\\int(x^2+2+x^{-2})\\,dx$",
+   "$=\\frac{x^3}3+2x-\\frac1x+C$"
   ],
   "type": 2,
   "opts": null
@@ -1677,11 +1718,11 @@ const bank=[
   "page": "1",
   "part": "一 · 第 5 题",
   "point": "同指数相乘",
-  "q": "计算不定积分 $\\displaystyle\\int 3^x5^x\\,dx$。",
+  "q": "计算不定积分 $\\int 3^x5^x\\,dx$。",
   "a": "\\frac{15^x}{\\ln15}+C",
   "steps": [
-   "同指数幂相乘可以合并底数，得到 $15^x$。",
-   "用 $\\int a^x dx=a^x/\\ln a+C$。"
+   "$\\text{原式}=\\int(3\\cdot5)^x\\,dx$",
+   "$=\\int15^x\\,dx=\\frac{15^x}{\\ln15}+C$"
   ],
   "type": 2,
   "opts": null
@@ -1693,11 +1734,11 @@ const bank=[
   "page": "1",
   "part": "一 · 第 6 题",
   "point": "三角函数积分",
-  "q": "计算不定积分 $\\displaystyle\\int (\\sin x+5\\cos x)\\,dx$。",
+  "q": "计算不定积分 $\\int (\\sin x+5\\cos x)\\,dx$。",
   "a": "-\\cos x+5\\sin x+C",
   "steps": [
-   "分别找正弦、余弦的原函数。",
-   "对结果求导，$(-\\cos x)'=\\sin x$，验证符号。"
+   "$\\text{原式}=\\int\\sin x\\,dx+5\\int\\cos x\\,dx$",
+   "$=-\\cos x+5\\sin x+C$"
   ],
   "type": 2,
   "opts": null
@@ -1710,10 +1751,11 @@ const bank=[
   "part": "二 · 第 1 题",
   "point": "由斜率求曲线",
   "q": "曲线的切线斜率为 $y'=x^2$，且过 $(3,8)$，求曲线方程。",
-  "a": "y=x^3/3-1",
+  "a": "y=\\frac{x^3}3-1",
   "steps": [
-   "对斜率积分得 $y=x^3/3+C$。",
-   "代入点坐标得 $8=9+C$，所以 $C=-1$。"
+   "$y=\\int x^2\\,dx=\\frac{x^3}3+C$",
+   "$8=\\frac{3^3}3+C\\Rightarrow C=-1$",
+   "$\\therefore\\ y=\\frac{x^3}3-1$"
   ],
   "type": 2,
   "opts": null
@@ -1728,8 +1770,9 @@ const bank=[
   "q": "曲线的切线斜率为 $8x^3+1$，且过 $(1,5)$，求曲线方程。",
   "a": "y=2x^4+x+2",
   "steps": [
-   "积分得 $y=2x^4+x+C$。",
-   "由 $5=2+1+C$ 解得 $C=2$。"
+   "$y=\\int(8x^3+1)\\,dx=2x^4+x+C$",
+   "$5=2+1+C\\Rightarrow C=2$",
+   "$\\therefore\\ y=2x^4+x+2$"
   ],
   "type": 2,
   "opts": null
@@ -1741,11 +1784,12 @@ const bank=[
   "page": "2",
   "part": "一 · 第 1 题",
   "point": "线性换元",
-  "q": "计算不定积分 $\\displaystyle\\int (1-2x)^{10}\\,dx$。",
+  "q": "计算不定积分 $\\int (1-2x)^{10}\\,dx$。",
   "a": "-\\frac{(1-2x)^{11}}{22}+C",
   "steps": [
-   "令 $u=1-2x$，则 $dx=-du/2$。",
-   "积分变成 $-\\frac12\\int u^{10}du$，升幂并回代。"
+   "$u=1-2x,\\quad du=-2\\,dx$",
+   "$\\text{原式}=-\\frac12\\int u^{10}\\,du=-\\frac{u^{11}}{22}+C$",
+   "$=-\\frac{(1-2x)^{11}}{22}+C$"
   ],
   "type": 2,
   "opts": null
@@ -1757,11 +1801,12 @@ const bank=[
   "page": "2",
   "part": "一 · 第 2 题",
   "point": "对数型积分",
-  "q": "计算不定积分 $\\displaystyle\\int \\frac1{9+4x}\\,dx$。",
+  "q": "计算不定积分 $\\int \\frac1{9+4x}\\,dx$。",
   "a": "\\frac14\\ln|9+4x|+C",
   "steps": [
-   "令 $u=9+4x$，则 $du=4dx$。",
-   "原式化为 $\\frac14\\int du/u$，注意绝对值。"
+   "$u=9+4x,\\quad du=4\\,dx$",
+   "$\\text{原式}=\\frac14\\int\\frac{du}u=\\frac14\\ln|u|+C$",
+   "$=\\frac14\\ln|9+4x|+C$"
   ],
   "type": 2,
   "opts": null
@@ -1773,11 +1818,11 @@ const bank=[
   "page": "2",
   "part": "一 · 第 3 题",
   "point": "指数函数换元",
-  "q": "计算不定积分 $\\displaystyle\\int e^{-3x+2}\\,dx$。",
+  "q": "计算不定积分 $\\int e^{-3x+2}\\,dx$。",
   "a": "-\\frac13e^{-3x+2}+C",
   "steps": [
-   "指数的微分为 $-3dx$。",
-   "在积分外补 $-1/3$，再对指数函数直接积分。"
+   "$u=-3x+2,\\quad du=-3\\,dx$",
+   "$\\text{原式}=-\\frac13\\int e^u\\,du=-\\frac13e^{-3x+2}+C$"
   ],
   "type": 2,
   "opts": null
@@ -1789,11 +1834,12 @@ const bank=[
   "page": "2",
   "part": "一 · 第 4 题",
   "point": "三角函数换元",
-  "q": "计算不定积分 $\\displaystyle\\int \\sin\\frac x2\\,dx$。",
+  "q": "计算不定积分 $\\int \\sin\\frac x2\\,dx$。",
   "a": "-2\\cos\\frac x2+C",
   "steps": [
-   "令 $u=x/2$，则 $dx=2du$。",
-   "用正弦的原函数 $-\\cos u$，再回代。"
+   "$u=\\frac x2,\\quad dx=2\\,du$",
+   "$\\text{原式}=2\\int\\sin u\\,du=-2\\cos u+C$",
+   "$=-2\\cos\\frac x2+C$"
   ],
   "type": 2,
   "opts": null
@@ -1805,11 +1851,12 @@ const bank=[
   "page": "2",
   "part": "一 · 第 5 题",
   "point": "幂函数凑微分",
-  "q": "计算不定积分 $\\displaystyle\\int x(3-5x^2)^{10}\\,dx$。",
+  "q": "计算不定积分 $\\int x(3-5x^2)^{10}\\,dx$。",
   "a": "-\\frac{(3-5x^2)^{11}}{110}+C",
   "steps": [
-   "取 $u=3-5x^2$，故 $x\\,dx=-du/10$。",
-   "对 $u^{10}$ 积分再乘 $-1/10$。"
+   "$u=3-5x^2,\\quad du=-10x\\,dx$",
+   "$\\text{原式}=-\\frac1{10}\\int u^{10}du=-\\frac{u^{11}}{110}+C$",
+   "$=-\\frac{(3-5x^2)^{11}}{110}+C$"
   ],
   "type": 2,
   "opts": null
@@ -1821,11 +1868,11 @@ const bank=[
   "page": "2",
   "part": "一 · 第 6 题",
   "point": "指数凑微分",
-  "q": "计算不定积分 $\\displaystyle\\int x^2e^{1-x^3}\\,dx$。",
+  "q": "计算不定积分 $\\int x^2e^{1-x^3}\\,dx$。",
   "a": "-\\frac13e^{1-x^3}+C",
   "steps": [
-   "取 $u=1-x^3$，则 $du=-3x^2dx$。",
-   "原式变成 $-\\frac13\\int e^u du$。"
+   "$u=1-x^3,\\quad du=-3x^2\\,dx$",
+   "$\\text{原式}=-\\frac13\\int e^u\\,du=-\\frac13e^{1-x^3}+C$"
   ],
   "type": 2,
   "opts": null
@@ -1837,11 +1884,12 @@ const bank=[
   "page": "2",
   "part": "一 · 第 7 题",
   "point": "分母凑微分",
-  "q": "计算不定积分 $\\displaystyle\\int \\frac{x^5}{3-2x^6}\\,dx$。",
+  "q": "计算不定积分 $\\int \\frac{x^5}{3-2x^6}\\,dx$。",
   "a": "-\\frac1{12}\\ln|3-2x^6|+C",
   "steps": [
-   "分母微分为 $-12x^5dx$。",
-   "补足系数后转化为对数积分。"
+   "$u=3-2x^6,\\quad du=-12x^5\\,dx$",
+   "$\\text{原式}=-\\frac1{12}\\int\\frac{du}u$",
+   "$=-\\frac1{12}\\ln|3-2x^6|+C$"
   ],
   "type": 2,
   "opts": null
@@ -1853,11 +1901,11 @@ const bank=[
   "page": "2",
   "part": "一 · 第 8 题",
   "point": "余弦凑微分",
-  "q": "计算不定积分 $\\displaystyle\\int x\\cos(x^2+4)\\,dx$。",
+  "q": "计算不定积分 $\\int x\\cos(x^2+4)\\,dx$。",
   "a": "\\frac12\\sin(x^2+4)+C",
   "steps": [
-   "令 $u=x^2+4$，有 $du=2x\\,dx$。",
-   "原式为 $\\frac12\\int\\cos u\\,du$。"
+   "$u=x^2+4,\\quad du=2x\\,dx$",
+   "$\\text{原式}=\\frac12\\int\\cos u\\,du=\\frac12\\sin(x^2+4)+C$"
   ],
   "type": 2,
   "opts": null
@@ -1869,11 +1917,11 @@ const bank=[
   "page": "2",
   "part": "一 · 第 9 题",
   "point": "倒数换元",
-  "q": "计算不定积分 $\\displaystyle\\int \\frac1{x^2}e^{1/x}\\,dx$。",
-  "a": "-e^{1/x}+C",
+  "q": "计算不定积分 $\\int \\frac1{x^2}e^{\\normalsize\\textstyle \\frac{1}{x}}\\,dx$。",
+  "a": "-e^{\\normalsize\\textstyle \\frac{1}{x}}+C",
   "steps": [
-   "令 $u=1/x$，得到 $du=-dx/x^2$。",
-   "负号提出，积分后回代。"
+   "$u=\\frac1x,\\quad du=-\\frac1{x^2}\\,dx$",
+   "$\\text{原式}=-\\int e^u\\,du=-e^{\\normalsize\\textstyle \\frac{1}{x}}+C$"
   ],
   "type": 2,
   "opts": null
@@ -1885,11 +1933,12 @@ const bank=[
   "page": "2",
   "part": "一 · 第 10 题",
   "point": "嵌套对数",
-  "q": "计算不定积分 $\\displaystyle\\int \\frac1{x(1-\\ln x)}\\,dx$。",
+  "q": "计算不定积分 $\\int \\frac1{x(1-\\ln x)}\\,dx$。",
   "a": "-\\ln|1-\\ln x|+C",
   "steps": [
-   "令 $u=1-\\ln x$，则 $du=-dx/x$。",
-   "积分变成 $-\\int du/u$，在定义区间内回代。"
+   "$u=1-\\ln x,\\quad du=-\\frac{dx}x$",
+   "$\\text{原式}=-\\int\\frac{du}u=-\\ln|u|+C$",
+   "$=-\\ln|1-\\ln x|+C$"
   ],
   "type": 2,
   "opts": null
@@ -1901,11 +1950,12 @@ const bank=[
   "page": "2",
   "part": "一 · 第 11 题",
   "point": "三角复合换元",
-  "q": "计算不定积分 $\\displaystyle\\int (2-3\\sin x)^4\\cos x\\,dx$。",
+  "q": "计算不定积分 $\\int (2-3\\sin x)^4\\cos x\\,dx$。",
   "a": "-\\frac1{15}(2-3\\sin x)^5+C",
   "steps": [
-   "令 $u=2-3\\sin x$，微分为 $-3\\cos x\\,dx$。",
-   "积分变成 $-\\frac13\\int u^4du$，再回代。"
+   "$u=2-3\\sin x,\\quad du=-3\\cos x\\,dx$",
+   "$\\text{原式}=-\\frac13\\int u^4\\,du=-\\frac{u^5}{15}+C$",
+   "$=-\\frac1{15}(2-3\\sin x)^5+C$"
   ],
   "type": 2,
   "opts": null
@@ -1917,11 +1967,12 @@ const bank=[
   "page": "2",
   "part": "一 · 第 12 题",
   "point": "指数复合换元",
-  "q": "计算不定积分 $\\displaystyle\\int e^{-x}(2+e^{-x})^5\\,dx$。",
+  "q": "计算不定积分 $\\int e^{-x}(2+e^{-x})^5\\,dx$。",
   "a": "-\\frac16(2+e^{-x})^6+C",
   "steps": [
-   "令 $u=2+e^{-x}$，则 $du=-e^{-x}dx$。",
-   "原式化成 $-\\int u^5du$。"
+   "$u=2+e^{-x},\\quad du=-e^{-x}dx$",
+   "$\\text{原式}=-\\int u^5\\,du=-\\frac{u^6}{6}+C$",
+   "$=-\\frac16(2+e^{-x})^6+C$"
   ],
   "type": 2,
   "opts": null
@@ -1936,8 +1987,9 @@ const bank=[
   "q": "边际利润 $L'(Q)=10e^{2Q+1}$，固定成本为 100，求利润函数。",
   "a": "L(Q)=5e^{2Q+1}-5e-100",
   "steps": [
-   "积分得 $L(Q)=5e^{2Q+1}+C$。",
-   "零销量时收入为零，利润为 $-100$，故 $C=-100-5e$。"
+   "$L(Q)=\\int 10e^{2Q+1}dQ=5e^{2Q+1}+C$",
+   "零销量时，$L(0)=-100$，故 $5e+C=-100$。",
+   "$\\therefore\\ L(Q)=5e^{2Q+1}-5e-100$"
   ],
   "type": 2,
   "opts": null
@@ -1952,8 +2004,10 @@ const bank=[
   "q": "边际成本 $MC(Q)=\\frac{150Q^2}{5Q^3+3}$，固定成本为 50，求总成本。",
   "a": "C(Q)=10\\ln\\frac{5Q^3+3}{3}+50",
   "steps": [
-   "分母微分为 $15Q^2dQ$，积分得 $10\\ln(5Q^3+3)+C_0$。",
-   "代入 $C(0)=50$ 确定常数，再利用对数减法合并。"
+   "$C(Q)=10\\int\\frac{d(5Q^3+3)}{5Q^3+3}$",
+   "$=10\\ln(5Q^3+3)+C_0$",
+   "$C(0)=50\\Rightarrow C_0=50-10\\ln3$",
+   "$\\therefore\\ C(Q)=10\\ln\\frac{5Q^3+3}{3}+50$"
   ],
   "type": 2,
   "opts": null
@@ -1965,11 +2019,13 @@ const bank=[
   "page": "1",
   "part": "第 1 题",
   "point": "根式换元",
-  "q": "计算不定积分 $\\displaystyle\\int x\\sqrt{x-1}\\,dx$。",
-  "a": "\\frac25(x-1)^{5/2}+\\frac23(x-1)^{3/2}+C",
+  "q": "计算不定积分 $\\int x\\sqrt{x-1}\\,dx$。",
+  "a": "\\frac25(x-1)^{\\normalsize\\textstyle \\frac{5}{2}}+\\frac23(x-1)^{\\normalsize\\textstyle \\frac{3}{2}}+C",
   "steps": [
-   "令 $t=\\sqrt{x-1}$，则 $x=t^2+1$，$dx=2t\\,dt$。",
-   "积分化为 $2\\int(t^4+t^2)dt$，逐项积分再还原。"
+   "$t=\\sqrt{x-1},\\quad x=t^2+1,\\quad dx=2t\\,dt$",
+   "$\\text{原式}=2\\int(t^4+t^2)\\,dt$",
+   "$=\\frac25t^5+\\frac23t^3+C$",
+   "$=\\frac25(x-1)^{\\normalsize\\textstyle \\frac{5}{2}}+\\frac23(x-1)^{\\normalsize\\textstyle \\frac{3}{2}}+C$"
   ],
   "type": 2,
   "opts": null
@@ -1981,11 +2037,13 @@ const bank=[
   "page": "1",
   "part": "第 2 题",
   "point": "根式换元",
-  "q": "计算不定积分 $\\displaystyle\\int \\frac1{\\sqrt x+1}\\,dx$。",
+  "q": "计算不定积分 $\\int \\frac1{\\sqrt x+1}\\,dx$。",
   "a": "2\\sqrt x-2\\ln(1+\\sqrt x)+C",
   "steps": [
-   "令 $t=\\sqrt x$，则 $dx=2t\\,dt$。",
-   "用 $2t/(t+1)=2-2/(t+1)$，积分后还原。"
+   "$t=\\sqrt x,\\quad x=t^2,\\quad dx=2t\\,dt$",
+   "$\\text{原式}=2\\int\\frac{t}{1+t}\\,dt$",
+   "$=2\\int\\left(1-\\frac1{1+t}\\right)dt$",
+   "$=2\\sqrt x-2\\ln(1+\\sqrt x)+C$"
   ],
   "type": 2,
   "opts": null
@@ -1997,11 +2055,14 @@ const bank=[
   "page": "1",
   "part": "第 3 题",
   "point": "根式与多项式除法",
-  "q": "计算不定积分 $\\displaystyle\\int \\frac{\\sqrt{x+2}}{1+\\sqrt{x+2}}\\,dx$。",
+  "q": "计算不定积分 $\\int \\frac{\\sqrt{x+2}}{1+\\sqrt{x+2}}\\,dx$。",
   "a": "x-2\\sqrt{x+2}+2\\ln(1+\\sqrt{x+2})+C",
   "steps": [
-   "令 $t=\\sqrt{x+2}$，则 $dx=2t\\,dt$。",
-   "因 $t^2/(1+t)=t-1+1/(1+t)$，积分得 $t^2-2t+2\\ln(1+t)$，常数并入 $C$。"
+   "$t=\\sqrt{x+2},\\quad x=t^2-2,\\quad dx=2t\\,dt$",
+   "$\\text{原式}=2\\int\\frac{t^2}{1+t}\\,dt$",
+   "$=2\\int\\left(t-1+\\frac1{1+t}\\right)dt$",
+   "$=t^2-2t+2\\ln(1+t)+C_1$",
+   "$=x-2\\sqrt{x+2}+2\\ln(1+\\sqrt{x+2})+C$"
   ],
   "type": 2,
   "opts": null
@@ -2013,11 +2074,13 @@ const bank=[
   "page": "1",
   "part": "第 4 题",
   "point": "立方根换元",
-  "q": "计算不定积分 $\\displaystyle\\int \\frac{x}{\\sqrt[3]{x+1}}\\,dx$。",
-  "a": "\\frac35(x+1)^{5/3}-\\frac32(x+1)^{2/3}+C",
+  "q": "计算不定积分 $\\int \\frac{x}{\\sqrt[3]{x+1}}\\,dx$。",
+  "a": "\\frac35(x+1)^{\\normalsize\\textstyle \\frac{5}{3}}-\\frac32(x+1)^{\\normalsize\\textstyle \\frac{2}{3}}+C",
   "steps": [
-   "令 $t=\\sqrt[3]{x+1}$，则 $x=t^3-1$。",
-   "乘 $dx=3t^2dt$ 后为 $3\\int(t^4-t)dt$。"
+   "$t=\\sqrt[3]{x+1},\\quad x=t^3-1,\\quad dx=3t^2\\,dt$",
+   "$\\text{原式}=3\\int(t^4-t)\\,dt$",
+   "$=\\frac35 t^5-\\frac32t^2+C$",
+   "$=\\frac35(x+1)^{\\normalsize\\textstyle \\frac{5}{3}}-\\frac32(x+1)^{\\normalsize\\textstyle \\frac{2}{3}}+C$"
   ],
   "type": 2,
   "opts": null
@@ -2029,11 +2092,11 @@ const bank=[
   "page": "2",
   "part": "第 1 题",
   "point": "分部积分",
-  "q": "计算不定积分 $\\displaystyle\\int xe^x\\,dx$。",
+  "q": "计算不定积分 $\\int xe^x\\,dx$。",
   "a": "(x-1)e^x+C",
   "steps": [
-   "取 $u=x$，$dv=e^xdx$，得到 $du=dx$，$v=e^x$。",
-   "用 $\\int u\\,dv=uv-\\int v\\,du$ 得 $xe^x-e^x$。"
+   "$\\text{原式}=\\int x\\,d(e^x)$",
+   "$=xe^x-\\int e^x\\,dx=(x-1)e^x+C$"
   ],
   "type": 2,
   "opts": null
@@ -2045,11 +2108,12 @@ const bank=[
   "page": "2",
   "part": "第 2 题",
   "point": "对数分部积分",
-  "q": "计算不定积分 $\\displaystyle\\int x\\ln x\\,dx$。",
+  "q": "计算不定积分 $\\int x\\ln x\\,dx$。",
   "a": "\\frac{x^2}2\\ln x-\\frac{x^2}4+C",
   "steps": [
-   "令 $u=\\ln x$，$dv=x\\,dx$。",
-   "得到 $\\frac{x^2}2\\ln x-\\frac12\\int x\\,dx$。"
+   "$\\text{原式}=\\int\\ln x\\,d\\left(\\frac{x^2}2\\right)$",
+   "$=\\frac{x^2}2\\ln x-\\frac12\\int x\\,dx$",
+   "$=\\frac{x^2}2\\ln x-\\frac{x^2}4+C$"
   ],
   "type": 2,
   "opts": null
@@ -2061,11 +2125,12 @@ const bank=[
   "page": "2",
   "part": "第 3 题",
   "point": "对数分部积分",
-  "q": "计算不定积分 $\\displaystyle\\int x^2\\ln x\\,dx$。",
+  "q": "计算不定积分 $\\int x^2\\ln x\\,dx$。",
   "a": "\\frac{x^3}3\\ln x-\\frac{x^3}9+C",
   "steps": [
-   "取 $u=\\ln x$，$v=x^3/3$。",
-   "减去的积分为 $\\frac13\\int x^2dx$。"
+   "$\\text{原式}=\\int\\ln x\\,d\\left(\\frac{x^3}3\\right)$",
+   "$=\\frac{x^3}3\\ln x-\\frac13\\int x^2\\,dx$",
+   "$=\\frac{x^3}3\\ln x-\\frac{x^3}9+C$"
   ],
   "type": 2,
   "opts": null
@@ -2077,11 +2142,12 @@ const bank=[
   "page": "2",
   "part": "第 4 题",
   "point": "三角分部积分",
-  "q": "计算不定积分 $\\displaystyle\\int x\\sin2x\\,dx$。",
+  "q": "计算不定积分 $\\int x\\sin2x\\,dx$。",
   "a": "-\\frac x2\\cos2x+\\frac14\\sin2x+C",
   "steps": [
-   "令 $u=x$，$dv=\\sin2x\\,dx$，故 $v=-\\cos2x/2$。",
-   "余项为 $\\frac12\\int\\cos2x\\,dx$，再补一个 $1/2$。"
+   "$\\text{原式}=-\\frac12\\int x\\,d(\\cos2x)$",
+   "$=-\\frac x2\\cos2x+\\frac12\\int\\cos2x\\,dx$",
+   "$=-\\frac x2\\cos2x+\\frac14\\sin2x+C$"
   ],
   "type": 2,
   "opts": null
@@ -2093,11 +2159,12 @@ const bank=[
   "page": "2",
   "part": "第 5 题",
   "point": "两次分部积分",
-  "q": "计算不定积分 $\\displaystyle\\int x^2\\cos x\\,dx$。",
+  "q": "计算不定积分 $\\int x^2\\cos x\\,dx$。",
   "a": "x^2\\sin x+2x\\cos x-2\\sin x+C",
   "steps": [
-   "第一次得到 $x^2\\sin x-2\\int x\\sin x\\,dx$。",
-   "第二次用 $\\int x\\sin x\\,dx=-x\\cos x+\\sin x+C$。"
+   "$\\text{原式}=x^2\\sin x-2\\int x\\sin x\\,dx$",
+   "$=x^2\\sin x+2x\\cos x-2\\int\\cos x\\,dx$",
+   "$=x^2\\sin x+2x\\cos x-2\\sin x+C$"
   ],
   "type": 2,
   "opts": null
@@ -2109,11 +2176,12 @@ const bank=[
   "page": "2",
   "part": "第 6 题",
   "point": "两次分部积分",
-  "q": "计算不定积分 $\\displaystyle\\int x^2e^x\\,dx$。",
+  "q": "计算不定积分 $\\int x^2e^x\\,dx$。",
   "a": "(x^2-2x+2)e^x+C",
   "steps": [
-   "让多项式逐次求导，指数逐次积分。",
-   "得到 $x^2e^x-2\\int xe^xdx$，后一个原函数为 $(x-1)e^x$。"
+   "$\\text{原式}=x^2e^x-2\\int xe^x\\,dx$",
+   "$=x^2e^x-2xe^x+2\\int e^x\\,dx$",
+   "$=(x^2-2x+2)e^x+C$"
   ],
   "type": 2,
   "opts": null
@@ -2125,11 +2193,12 @@ const bank=[
   "page": "1",
   "part": "第 1 题",
   "point": "变上限积分与洛必达",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 0}\\frac{\\int_0^x\\ln(1+2t)\\,dt}{x^2}$。",
+  "q": "求极限 $\\lim_{x\\to 0}\\frac{\\int_0^x\\ln(1+2t)\\,dt}{x^2}$。",
   "a": "1",
   "steps": [
-   "原式为 $0/0$ 型。分子按微积分基本定理求导，分母求导为 $2x$。",
-   "由 $\\ln(1+2x)\\sim2x$ 得极限为 1。"
+   "$\\frac{d}{dx}\\int_0^x\\ln(1+2t)\\,dt=\\ln(1+2x)$",
+   "$\\text{原式}\\overset{\\text{洛}}{=}\\lim_{x\\to0}\\frac{\\ln(1+2x)}{2x}$",
+   "$=1$"
   ],
   "type": 2,
   "opts": null
@@ -2141,11 +2210,11 @@ const bank=[
   "page": "1",
   "part": "第 2 题",
   "point": "牛顿–莱布尼茨公式",
-  "q": "计算定积分 $\\displaystyle\\int_{0}^{1} (x^2+2x)\\,dx$。",
+  "q": "计算定积分 $\\int_{0}^{1} (x^2+2x)\\,dx$。",
   "a": "\\frac43",
   "steps": [
-   "原函数为 $x^3/3+x^2$。",
-   "上限代入得 $1/3+1$，下限代入为零。"
+   "$\\text{原式}=\\left[\\frac{x^3}3+x^2\\right]_0^1$",
+   "$=\\frac13+1=\\frac43$"
   ],
   "type": 2,
   "opts": null
@@ -2160,8 +2229,8 @@ const bank=[
   "q": "若 $\\int_0^1(2x+k)\\,dx=2$，求 $k$。",
   "a": "k=1",
   "steps": [
-   "原函数为 $x^2+kx$。",
-   "上下限代入相减得 $1+k=2$。"
+   "$\\left[x^2+kx\\right]_0^1=2$",
+   "$1+k=2\\Rightarrow k=1$"
   ],
   "type": 2,
   "opts": null
@@ -2176,8 +2245,9 @@ const bank=[
   "q": "若 $\\int_1^a(2x+1)\\,dx=4$，求 $a$。",
   "a": "a=-3\\ \\text{或}\\ 2",
   "steps": [
-   "代入上下限得 $a^2+a-2=4$。",
-   "分解得 $(a+3)(a-2)=0$，上限也可小于下限。"
+   "$[x^2+x]_1^a=a^2+a-2=4$",
+   "$(a+3)(a-2)=0$",
+   "$\\therefore\\ a=-3\\ \\text{或}\\ 2$"
   ],
   "type": 2,
   "opts": null
@@ -2192,8 +2262,9 @@ const bank=[
   "q": "已知 $f(x)=\\begin{cases}2x&x<0\\\\3x^2+1&x\\ge0\\end{cases}$，求 $\\int_{-1}^2 f(x)\\,dx$。",
   "a": "9",
   "steps": [
-   "在零点拆开，左段积分为 $[x^2]_{-1}^0=-1$。",
-   "右段积分为 $[x^3+x]_0^2=10$，相加得 9。"
+   "$\\text{原式}=\\int_{-1}^0 2x\\,dx+\\int_0^2(3x^2+1)\\,dx$",
+   "$=[x^2]_{-1}^0+[x^3+x]_0^2$",
+   "$=-1+8+2=9$"
   ],
   "type": 2,
   "opts": null
@@ -2205,11 +2276,12 @@ const bank=[
   "page": "1",
   "part": "第 6 题",
   "point": "绝对值积分",
-  "q": "计算定积分 $\\displaystyle\\int_{0}^{4} |x-1|\\,dx$。",
+  "q": "计算定积分 $\\int_{0}^{4} |x-1|\\,dx$。",
   "a": "5",
   "steps": [
-   "在 $1$ 左侧用 $1-x$，右侧用 $x-1$。",
-   "两段三角形面积分别为 $1/2$ 和 $9/2$，相加。"
+   "$\\text{原式}=\\int_0^1(1-x)\\,dx+\\int_1^4(x-1)\\,dx$",
+   "$=\\left[x-\\frac{x^2}2\\right]_0^1+\\left[\\frac{(x-1)^2}2\\right]_1^4$",
+   "$=\\frac12+\\frac92=5$"
   ],
   "type": 2,
   "opts": null
@@ -2221,11 +2293,12 @@ const bank=[
   "page": "2",
   "part": "第 1 题",
   "point": "线性换元",
-  "q": "计算定积分 $\\displaystyle\\int_{0}^{1} \\frac1{3x+1}\\,dx$。",
+  "q": "计算定积分 $\\int_{0}^{1} \\frac1{3x+1}\\,dx$。",
   "a": "\\frac{\\ln4}3",
   "steps": [
-   "令 $u=3x+1$，上下限变为 $1,4$。",
-   "得到 $\\frac13[\\ln u]_1^4$。"
+   "$u=3x+1,\\quad du=3\\,dx$",
+   "$\\text{原式}=\\frac13\\int_1^4\\frac{du}u$",
+   "$=\\frac13[\\ln u]_1^4=\\frac{\\ln4}3$"
   ],
   "type": 2,
   "opts": null
@@ -2237,11 +2310,11 @@ const bank=[
   "page": "2",
   "part": "第 2 题",
   "point": "指数积分",
-  "q": "计算定积分 $\\displaystyle\\int_{-1}^{2} e^{-3x}\\,dx$。",
+  "q": "计算定积分 $\\int_{-1}^{2} e^{-3x}\\,dx$。",
   "a": "\\frac{e^3-e^{-6}}3",
   "steps": [
-   "原函数为 $-e^{-3x}/3$。",
-   "代入上限 $2$ 再减去下限 $-1$ 的值。"
+   "$\\text{原式}=\\left[-\\frac13 e^{-3x}\\right]_{-1}^2$",
+   "$=-\\frac13(e^{-6}-e^3)=\\frac{e^3-e^{-6}}3$"
   ],
   "type": 2,
   "opts": null
@@ -2253,11 +2326,11 @@ const bank=[
   "page": "2",
   "part": "第 3 题",
   "point": "三角函数积分",
-  "q": "计算定积分 $\\displaystyle\\int_{0}^{\\pi/6} \\sin(x+\\tfrac\\pi3)\\,dx$。",
+  "q": "计算定积分 $\\int_{0}^{\\normalsize\\textstyle \\frac{\\pi}{6}} \\sin\\left(x+\\frac\\pi3\\right)\\,dx$。",
   "a": "\\frac12",
   "steps": [
-   "原函数为 $-\\cos(x+\\pi/3)$。",
-   "得 $-\\cos(\\pi/2)+\\cos(\\pi/3)$。"
+   "$\\text{原式}=\\left[-\\cos\\left(x+\\frac\\pi3\\right)\\right]_0^{\\normalsize\\textstyle \\frac\\pi6}$",
+   "$=-\\cos\\frac\\pi2+\\cos\\frac\\pi3=\\frac12$"
   ],
   "type": 2,
   "opts": null
@@ -2269,11 +2342,12 @@ const bank=[
   "page": "2",
   "part": "第 4 题",
   "point": "换元与偶函数",
-  "q": "计算定积分 $\\displaystyle\\int_{0}^{1} (2x-1)^{10}\\,dx$。",
+  "q": "计算定积分 $\\int_{0}^{1} (2x-1)^{10}\\,dx$。",
   "a": "\\frac1{11}",
   "steps": [
-   "令 $u=2x-1$，原式为 $\\frac12\\int_{-1}^1u^{10}du$。",
-   "偶函数使系数抵消，得到 $\\int_0^1u^{10}du$。"
+   "$u=2x-1,\\quad du=2\\,dx$",
+   "$\\text{原式}=\\frac12\\int_{-1}^1u^{10}\\,du$",
+   "$=\\left[\\frac{u^{11}}{22}\\right]_{-1}^1=\\frac1{11}$"
   ],
   "type": 2,
   "opts": null
@@ -2285,11 +2359,12 @@ const bank=[
   "page": "2",
   "part": "第 5 题",
   "point": "幂函数凑微分",
-  "q": "计算定积分 $\\displaystyle\\int_{0}^{1} x(x^2+1)^4\\,dx$。",
+  "q": "计算定积分 $\\int_{0}^{1} x(x^2+1)^4\\,dx$。",
   "a": "\\frac{31}{10}",
   "steps": [
-   "取 $u=x^2+1$，上下限从 $0,1$ 变为 $1,2$。",
-   "计算 $[u^5/10]_1^2=(32-1)/10$。"
+   "$u=x^2+1,\\quad du=2x\\,dx$",
+   "$\\text{原式}=\\frac12\\int_1^2u^4\\,du$",
+   "$=\\left[\\frac{u^5}{10}\\right]_1^2=\\frac{32-1}{10}=\\frac{31}{10}$"
   ],
   "type": 2,
   "opts": null
@@ -2301,11 +2376,12 @@ const bank=[
   "page": "2",
   "part": "第 6 题",
   "point": "对数型定积分",
-  "q": "计算定积分 $\\displaystyle\\int_{0}^{1} \\frac{x}{x^2+1}\\,dx$。",
+  "q": "计算定积分 $\\int_{0}^{1} \\frac{x}{x^2+1}\\,dx$。",
   "a": "\\frac{\\ln2}2",
   "steps": [
-   "分母微分为 $2x\\,dx$。",
-   "原式为 $\\frac12[\\ln(x^2+1)]_0^1$。"
+   "$u=x^2+1,\\quad du=2x\\,dx$",
+   "$\\text{原式}=\\frac12\\int_1^2\\frac{du}{u}$",
+   "$=\\frac12[\\ln u]_1^2=\\frac{\\ln2}2$"
   ],
   "type": 2,
   "opts": null
@@ -2317,11 +2393,12 @@ const bank=[
   "page": "2",
   "part": "第 7 题",
   "point": "指数凑微分",
-  "q": "计算定积分 $\\displaystyle\\int_{1}^{2} xe^{-x^2+1}\\,dx$。",
+  "q": "计算定积分 $\\int_{1}^{2} xe^{-x^2+1}\\,dx$。",
   "a": "\\frac{1-e^{-3}}2",
   "steps": [
-   "令 $u=1-x^2$，有 $du=-2x\\,dx$。",
-   "上下限为 $0,-3$，故结果为 $-\\frac12[e^u]_0^{-3}$。"
+   "$u=1-x^2,\\quad du=-2x\\,dx$",
+   "$\\text{原式}=-\\frac12\\int_0^{-3} e^u\\,du$",
+   "$=-\\frac12[e^u]_0^{-3}=\\frac{1-e^{-3}}2$"
   ],
   "type": 2,
   "opts": null
@@ -2333,11 +2410,12 @@ const bank=[
   "page": "2",
   "part": "第 8 题",
   "point": "余弦换元",
-  "q": "求定积分 $\\int_0^{\\pi/2}\\sin\\phi\\cos^3\\phi\\,d\\phi$。",
+  "q": "求定积分 $\\int_0^{\\normalsize\\textstyle \\frac{\\pi}{2}}\\sin\\phi\\cos^3\\phi\\,d\\phi$。",
   "a": "\\frac14",
   "steps": [
-   "令 $u=\\cos\\phi$，有 $du=-\\sin\\phi\\,d\\phi$。",
-   "反转上下限消去负号，得到 $\\int_0^1u^3du$。"
+   "$u=\\cos\\phi,\\quad du=-\\sin\\phi\\,d\\phi$",
+   "$\\text{原式}=-\\int_1^0u^3\\,du$",
+   "$=\\left[\\frac{u^4}4\\right]_0^1=\\frac14$"
   ],
   "type": 2,
   "opts": null
@@ -2349,11 +2427,12 @@ const bank=[
   "page": "2",
   "part": "第 9 题",
   "point": "倒数换元",
-  "q": "计算定积分 $\\displaystyle\\int_{1}^{2} \\frac1{x^2}e^{1/x}\\,dx$。",
+  "q": "计算定积分 $\\int_{1}^{2} \\frac1{x^2}e^{\\normalsize\\textstyle \\frac{1}{x}}\\,dx$。",
   "a": "e-\\sqrt e",
   "steps": [
-   "令 $u=1/x$，上下限变为 $1,1/2$。",
-   "因 $du=-dx/x^2$，结果为 $-[e^u]_1^{1/2}$。"
+   "$u=\\frac1x,\\quad du=-\\frac{dx}{x^2}$",
+   "$\\text{原式}=-\\int_1^{\\normalsize\\textstyle \\frac12}e^u\\,du$",
+   "$=[e^u]_{\\normalsize\\textstyle \\frac12}^1=e-\\sqrt e$"
   ],
   "type": 2,
   "opts": null
@@ -2365,11 +2444,12 @@ const bank=[
   "page": "2",
   "part": "第 10 题",
   "point": "对数换元",
-  "q": "计算定积分 $\\displaystyle\\int_{1}^{e} \\frac1x(1+\\ln x)^3\\,dx$。",
+  "q": "计算定积分 $\\int_{1}^{e} \\frac1x(1+\\ln x)^3\\,dx$。",
   "a": "\\frac{15}4",
   "steps": [
-   "令 $u=1+\\ln x$，有 $du=dx/x$。",
-   "计算 $[u^4/4]_1^2=(16-1)/4$。"
+   "$u=1+\\ln x,\\quad du=\\frac{dx}x$",
+   "$\\text{原式}=\\int_1^2 u^3\\,du=\\left[\\frac{u^4}4\\right]_1^2$",
+   "$=\\frac{16-1}4=\\frac{15}4$"
   ],
   "type": 2,
   "opts": null
@@ -2381,11 +2461,12 @@ const bank=[
   "page": "2",
   "part": "第 11 题",
   "point": "对数型定积分",
-  "q": "计算定积分 $\\displaystyle\\int_{0}^{1} \\frac{e^x}{e^x+1}\\,dx$。",
+  "q": "计算定积分 $\\int_{0}^{1} \\frac{e^x}{e^x+1}\\,dx$。",
   "a": "\\ln\\frac{e+1}2",
   "steps": [
-   "分子是分母的导数，故原函数为 $\\ln(e^x+1)$。",
-   "代入上下限，得到 $\\ln(e+1)-\\ln2$。"
+   "$u=e^x+1,\\quad du=e^x\\,dx$",
+   "$\\text{原式}=\\int_2^{e+1}\\frac{du}u$",
+   "$=\\ln(e+1)-\\ln2=\\ln\\frac{e+1}2$"
   ],
   "type": 2,
   "opts": null
@@ -2397,11 +2478,13 @@ const bank=[
   "page": "2",
   "part": "第 12 题",
   "point": "奇偶性和几何意义",
-  "q": "计算定积分 $\\displaystyle\\int_{-1}^{1} [x^2+x^3\\cos(x^4)-\\sqrt{1-x^2}]\\,dx$。",
+  "q": "计算定积分 $\\int_{-1}^{1} [x^2+x^3\\cos(x^4)-\\sqrt{1-x^2}]\\,dx$。",
   "a": "\\frac23-\\frac\\pi2",
   "steps": [
-   "中间一项为奇函数，在对称区间上积分为零。",
-   "第一项积分为 $2/3$，末项对应单位圆上半圆面积，须减去 $\\pi/2$。"
+   "$x^3\\cos(x^4)$ 为奇函数，在 $[-1,1]$ 上的积分为零。",
+   "$y=\\sqrt{1-x^2}$ 的图形为半径为 1 的上半圆。",
+   "$\\text{原式}=2\\int_0^1 x^2\\,dx-\\frac{\\pi}2$",
+   "$=\\left[\\frac{2x^3}3\\right]_0^1-\\frac\\pi2=\\frac23-\\frac\\pi2$"
   ],
   "type": 2,
   "opts": null
@@ -2413,11 +2496,13 @@ const bank=[
   "page": "1",
   "part": "第 1 题",
   "point": "根式换元",
-  "q": "计算定积分 $\\displaystyle\\int_{0}^{4} x\\sqrt{2x+1}\\,dx$。",
+  "q": "计算定积分 $\\int_{0}^{4} x\\sqrt{2x+1}\\,dx$。",
   "a": "\\frac{298}{15}",
   "steps": [
-   "令 $t=\\sqrt{2x+1}$，则 $x=(t^2-1)/2$，$dx=t\\,dt$。",
-   "换限得 $\\frac12\\int_1^3(t^4-t^2)dt$，代入 $[t^5/10-t^3/6]_1^3$。"
+   "$t=\\sqrt{2x+1},\\quad x=\\frac{t^2-1}2,\\quad dx=t\\,dt$",
+   "$\\text{原式}=\\frac12\\int_1^3(t^4-t^2)\\,dt$",
+   "$=\\left[\\frac{t^5}{10}-\\frac{t^3}6\\right]_1^3$",
+   "$=\\frac{243-1}{10}-\\frac{27-1}6=\\frac{298}{15}$"
   ],
   "type": 2,
   "opts": null
@@ -2429,11 +2514,13 @@ const bank=[
   "page": "1",
   "part": "第 2 题",
   "point": "根式换元",
-  "q": "计算定积分 $\\displaystyle\\int_{0}^{4} \\frac{x}{\\sqrt{2x+1}}\\,dx$。",
+  "q": "计算定积分 $\\int_{0}^{4} \\frac{x}{\\sqrt{2x+1}}\\,dx$。",
   "a": "\\frac{10}3",
   "steps": [
-   "设 $t=\\sqrt{2x+1}$，则 $dx=t\\,dt$ 抵消分母。",
-   "计算 $\\frac12[t^3/3-t]_1^3$。"
+   "$t=\\sqrt{2x+1},\\quad x=\\frac{t^2-1}2,\\quad dx=t\\,dt$",
+   "$\\text{原式}=\\frac12\\int_1^3(t^2-1)\\,dt$",
+   "$=\\frac12\\left[\\frac{t^3}3-t\\right]_1^3$",
+   "$=\\frac12\\left(\\frac{26}3-2\\right)=\\frac{10}3$"
   ],
   "type": 2,
   "opts": null
@@ -2445,11 +2532,12 @@ const bank=[
   "page": "1",
   "part": "第 3 题",
   "point": "平方根换元",
-  "q": "计算定积分 $\\displaystyle\\int_{1}^{4} \\frac{e^{\\sqrt x}}{\\sqrt x}\\,dx$。",
+  "q": "计算定积分 $\\int_{1}^{4} \\frac{e^{\\sqrt x}}{\\sqrt x}\\,dx$。",
   "a": "2(e^2-e)",
   "steps": [
-   "令 $t=\\sqrt x$，则 $dx=2t\\,dt$。",
-   "积分化为 $2\\int_1^2 e^tdt$。"
+   "$t=\\sqrt x,\\quad x=t^2,\\quad dx=2t\\,dt$",
+   "$\\text{原式}=\\int_1^2\\frac{e^t}t\\cdot2t\\,dt$",
+   "$=2[e^t]_1^2=2(e^2-e)$"
   ],
   "type": 2,
   "opts": null
@@ -2461,11 +2549,13 @@ const bank=[
   "page": "1",
   "part": "第 4 题",
   "point": "根式与有理式",
-  "q": "计算定积分 $\\displaystyle\\int_{0}^{4} \\frac1{1+\\sqrt x}\\,dx$。",
+  "q": "计算定积分 $\\int_{0}^{4} \\frac1{1+\\sqrt x}\\,dx$。",
   "a": "4-2\\ln3",
   "steps": [
-   "令 $t=\\sqrt x$，原式变成 $\\int_0^2 2t/(1+t)\\,dt$。",
-   "拆成 $2-2/(1+t)$，代入上下限。"
+   "$t=\\sqrt x,\\quad dx=2t\\,dt$",
+   "$\\text{原式}=\\int_0^2\\frac{2t}{1+t}\\,dt$",
+   "$=2\\int_0^2\\left(1-\\frac1{1+t}\\right)dt$",
+   "$=2[t-\\ln(1+t)]_0^2=4-2\\ln3$"
   ],
   "type": 2,
   "opts": null
@@ -2477,11 +2567,11 @@ const bank=[
   "page": "2",
   "part": "一 · 第 1 题",
   "point": "分部积分",
-  "q": "计算定积分 $\\displaystyle\\int_{0}^{1} xe^x\\,dx$。",
+  "q": "计算定积分 $\\int_{0}^{1} xe^x\\,dx$。",
   "a": "1",
   "steps": [
-   "令 $u=x$，$dv=e^x dx$。",
-   "计算 $[xe^x]_0^1-[e^x]_0^1=e-(e-1)$。"
+   "$\\text{原式}=[xe^x]_0^1-\\int_0^1 e^x\\,dx$",
+   "$=e-(e-1)=1$"
   ],
   "type": 2,
   "opts": null
@@ -2493,11 +2583,12 @@ const bank=[
   "page": "2",
   "part": "一 · 第 2 题",
   "point": "对数分部积分",
-  "q": "计算定积分 $\\displaystyle\\int_{1}^{e} x^2\\ln x\\,dx$。",
+  "q": "计算定积分 $\\int_{1}^{e} x^2\\ln x\\,dx$。",
   "a": "\\frac{2e^3+1}9",
   "steps": [
-   "让对数求导，幂函数积分得 $x^3/3$。",
-   "计算 $[x^3\\ln x/3]_1^e-[x^3/9]_1^e$，注意下限项。"
+   "$\\text{原式}=\\left[\\frac{x^3}3\\ln x\\right]_1^e-\\frac13\\int_1^e x^2\\,dx$",
+   "$=\\frac{e^3}3-\\left[\\frac{x^3}9\\right]_1^e$",
+   "$=\\frac{e^3}3-\\frac{e^3-1}9=\\frac{2e^3+1}9$"
   ],
   "type": 2,
   "opts": null
@@ -2509,11 +2600,11 @@ const bank=[
   "page": "2",
   "part": "一 · 第 3 题",
   "point": "三角分部积分",
-  "q": "计算定积分 $\\displaystyle\\int_{0}^{\\pi/2} x\\cos x\\,dx$。",
+  "q": "计算定积分 $\\int_{0}^{\\normalsize\\textstyle \\frac{\\pi}{2}} x\\cos x\\,dx$。",
   "a": "\\frac\\pi2-1",
   "steps": [
-   "令 $u=x$，$dv=\\cos x\\,dx$。",
-   "得到 $[x\\sin x+\\cos x]_0^{\\pi/2}$。"
+   "$\\text{原式}=[x\\sin x]_0^{\\normalsize\\textstyle \\frac\\pi2}-\\int_0^{\\normalsize\\textstyle \\frac\\pi2}\\sin x\\,dx$",
+   "$=\\frac\\pi2+[\\cos x]_0^{\\normalsize\\textstyle \\frac\\pi2}=\\frac\\pi2-1$"
   ],
   "type": 2,
   "opts": null
@@ -2525,11 +2616,13 @@ const bank=[
   "page": "2",
   "part": "一 · 第 4 题",
   "point": "换元与分部积分",
-  "q": "计算定积分 $\\displaystyle\\int_{0}^{1} e^{\\sqrt x}\\,dx$。",
+  "q": "计算定积分 $\\int_{0}^{1} e^{\\sqrt x}\\,dx$。",
   "a": "2",
   "steps": [
-   "令 $t=\\sqrt x$，得 $2\\int_0^1te^tdt$。",
-   "分部积分后为 $2[(t-1)e^t]_0^1$。"
+   "$t=\\sqrt x,\\quad dx=2t\\,dt$",
+   "$\\text{原式}=2\\int_0^1 t e^t\\,dt$",
+   "$=2\\left([te^t]_0^1-\\int_0^1e^t\\,dt\\right)$",
+   "$=2[e-(e-1)]=2$"
   ],
   "type": 2,
   "opts": null
@@ -2544,8 +2637,10 @@ const bank=[
   "q": "已知 $\\sqrt{1+x^2}$ 是 $f(x)$ 的一个原函数，求 $\\int_0^{\\sqrt3}xf'(x)\\,dx$。",
   "a": "\\frac12",
   "steps": [
-   "求导得 $f(x)=x/\\sqrt{1+x^2}$。",
-   "分部积分得到 $[xf(x)-\\sqrt{1+x^2}]_0^{\\sqrt3}=3/2-2+1$。"
+   "$f(x)=(\\sqrt{1+x^2})'=\\frac x{\\sqrt{1+x^2}}$",
+   "$\\text{原式}=[xf(x)]_0^{\\sqrt3}-\\int_0^{\\sqrt3}f(x)\\,dx$",
+   "$=\\left[\\frac{x^2}{\\sqrt{1+x^2}}-\\sqrt{1+x^2}\\right]_0^{\\sqrt3}$",
+   "$=\\frac32-2+1=\\frac12$"
   ],
   "type": 2,
   "opts": null
@@ -2560,9 +2655,10 @@ const bank=[
   "q": "已知 $f(0)=1,f(2)=3,f'(2)=5$，求 $\\int_0^1xf''(2x)\\,dx$（按题意假设所需区间上二阶导数连续）。",
   "a": "2",
   "steps": [
-   "令 $dv=f''(2x)dx$，则 $v=f'(2x)/2$。",
-   "分部积分得 $f'(2)/2-[f(2)-f(0)]/4=5/2-2/4$。",
-   "原册只写 $[0,1]$，但 $2x$ 取遍 $[0,2]$，这里按后一区间计算。"
+   "$d[f'(2x)]=2f''(2x)\\,dx$",
+   "$\\text{原式}=\\left[\\frac x2f'(2x)\\right]_0^1-\\frac12\\int_0^1 f'(2x)\\,dx$",
+   "$=\\frac12f'(2)-\\frac14[f(2)-f(0)]$",
+   "$=\\frac52-\\frac14(3-1)=2$"
   ],
   "type": 2,
   "opts": null
@@ -2577,8 +2673,10 @@ const bank=[
   "q": "函数 $y=\\frac{x-1}{\\ln x}-\\sqrt{16-x^2}$ 的定义域为（用区间表示）",
   "a": "(0,1)\\cup(1,4]",
   "steps": [
-   "对数有意义且分母非零，要求 $x>0$ 且 $x\\ne1$。",
-   "根号要求 $-4\\le x\\le4$，取交集，注意保留 4。"
+   "$\\ln x\\ne0,\\quad x>0\\Rightarrow x>0,\\ x\\ne1$",
+   "$16-x^2\\ge0\\Rightarrow -4\\le x\\le4$",
+   "$D=\\big((0,+\\infty)\\setminus\\{1\\}\\big)\\cap[-4,4]$",
+   "$=(0,1)\\cup(1,4]$"
   ],
   "type": 1,
   "opts": null,
@@ -2594,8 +2692,8 @@ const bank=[
   "q": "把 $y=[\\ln(1-3x)]^5$ 分解为三个简单函数。",
   "a": "v=1-3x,\\ u=\\ln v,\\ y=u^5",
   "steps": [
-   "先找最内层线性式，再对它取对数。",
-   "最后取五次幂，顺次代入即可还原。"
+   "$v=1-3x,\\quad u=\\ln v$",
+   "$y=u^5$"
   ],
   "type": 1,
   "opts": null
@@ -2610,8 +2708,9 @@ const bank=[
   "q": "依次填出 $e^x$ 在 $x\\to+\\infty,-\\infty,\\infty$ 时的极限（最后一空考虑两个方向）。",
   "a": "+\\infty,\\ 0,\\ \\text{不存在}",
   "steps": [
-   "正向指数增长，负向指数衰减。",
-   "两个方向结果不同，双向极限不存在。"
+   "$\\lim_{x\\to+\\infty}e^x=+\\infty$",
+   "$\\lim_{x\\to-\\infty}e^x=\\lim_{x\\to-\\infty}\\frac1{e^{-x}}=0$",
+   "正负两个方向的极限不同，故双向极限不存在。"
   ],
   "type": 1,
   "opts": null
@@ -2626,8 +2725,8 @@ const bank=[
   "q": "依次求 $\\lim_{x\\to0}e^x$ 与 $\\lim_{x\\to+\\infty}e^{-x}$。",
   "a": "1,\\ 0",
   "steps": [
-   "第一式直接代入得 $e^0=1$。",
-   "第二式为 $1/e^x$，分母趋于正无穷。"
+   "$\\lim_{x\\to0} e^x=e^0=1$",
+   "$\\lim_{x\\to+\\infty}e^{-x}=\\lim_{x\\to+\\infty}\\frac1{e^x}=0$"
   ],
   "type": 1,
   "opts": null,
@@ -2643,8 +2742,10 @@ const bank=[
   "q": "依次求 $\\lim_{x\\to0}\\sin x$ 与 $\\lim_{x\\to0}\\cos\\frac1x$。",
   "a": "0,\\ \\text{不存在}",
   "steps": [
-   "正弦在零点连续。",
-   "第二式沿 $1/x=2n\\pi$ 与 $(2n+1)\\pi$ 分别取到 1 和负 1，不收敛。"
+   "$\\lim_{x\\to0}\\sin x=\\sin0=0$",
+   "$x_n=\\frac1{2n\\pi}\\to0,\\quad\\cos\\frac1{x_n}=1$",
+   "$t_n=\\frac1{(2n+1)\\pi}\\to0,\\quad\\cos\\frac1{t_n}=-1$",
+   "沿两列自变量得到不同的极限，故第二个极限不存在。"
   ],
   "type": 1,
   "opts": null,
@@ -2660,8 +2761,10 @@ const bank=[
   "q": "依次求 $\\lim_{x\\to3}\\frac{x-3}{x^2-9}$ 与 $\\lim_{x\\to3}\\frac{\\sqrt{1+x}-2}{x-3}$。",
   "a": "\\frac16,\\ \\frac14",
   "steps": [
-   "第一式约去 $x-3$，得到 $1/(x+3)$。",
-   "第二式乘共轭式，化为 $1/(\\sqrt{1+x}+2)$。"
+   "$(1)\\quad \\lim_{x\\to3}\\frac{x-3}{(x-3)(x+3)}$",
+   "$=\\lim_{x\\to3}\\frac1{x+3}=\\frac16$",
+   "$(2)\\quad \\lim_{x\\to3}\\frac{(1+x)-4}{(x-3)(\\sqrt{1+x}+2)}$",
+   "$=\\lim_{x\\to3}\\frac1{\\sqrt{1+x}+2}=\\frac14$"
   ],
   "type": 1,
   "opts": null,
@@ -2677,8 +2780,9 @@ const bank=[
   "q": "依次求 $\\lim_{x\\to0}\\frac{\\sin x}{x}$ 与 $\\lim_{x\\to\\infty}x^2\\sin\\frac1{x^2}$。",
   "a": "1,\\ 1",
   "steps": [
-   "第一式为基本极限。",
-   "第二式令 $u=1/x^2$，即转化为同一极限。"
+   "$(1)\\quad\\lim_{x\\to0}\\frac{\\sin x}x=1$",
+   "$(2)\\quad t=\\frac1{x^2}\\to0^+$",
+   "$\\lim_{x\\to\\infty}x^2\\sin\\frac1{x^2}=\\lim_{t\\to0^+}\\frac{\\sin t}t=1$"
   ],
   "type": 1,
   "opts": null,
@@ -2691,11 +2795,15 @@ const bank=[
   "page": "1",
   "part": "一 · 第 8 题",
   "point": "幂极限",
-  "q": "求 $\\lim_{x\\to\\infty}(1-1/x)^x$ 和 $\\lim_{x\\to0}(1-2x)^{1/x}$。若 $\\lim_{x\\to\\infty}(1-k/x)^x=e^3$，再求 $k$。",
+  "q": "求 $\\lim_{x\\to\\infty}\\left(1-\\frac{1}{x}\\right)^x$ 和 $\\lim_{x\\to0}(1-2x)^{\\normalsize\\textstyle \\frac{1}{x}}$。若 $\\lim_{x\\to\\infty}\\left(1-\\frac{k}{x}\\right)^x=e^3$，再求 $k$。",
   "a": "e^{-1},\\ e^{-2},\\ -3",
   "steps": [
-   "底数趋于 1，增量乘指数依次为 $-1,-2,-k$。",
-   "第三式要求 $-k=3$，故 $k=-3$。"
+   "用 $\\ln(1+u)\\sim u$（$u\\to0$）求各幂式的对数极限。",
+   "$\\lim_{x\\to\\infty}x\\ln\\left(1-\\frac1x\\right)=-1$",
+   "$\\lim_{x\\to0}\\frac{\\ln(1-2x)}x=-2$",
+   "因此前两式分别为 $e^{-1},e^{-2}$。",
+   "$\\lim_{x\\to\\infty}x\\ln\\left(1-\\frac{k}{x}\\right)=-k=3$",
+   "$\\therefore\\ k=-3$"
   ],
   "type": 1,
   "opts": null,
@@ -2711,8 +2819,11 @@ const bank=[
   "q": "依次求 $x\\to\\infty$ 时 $\\frac{3x^2+2x-1}{4x^2-5x+9}$、$\\frac{3x^4+2x-1}{4x^2-5x+9}$、$\\frac{3x^2+2x-1}{4x^3-5x+9}$ 的极限，以及第一式在 $x\\to0$ 时的极限。",
   "a": "\\frac34,\\ +\\infty,\\ 0,\\ -\\frac19",
   "steps": [
-   "比较最高次数，同次取首项系数比，第二式像 $3x^2/4$，第三式像 $3/(4x)$。",
-   "最后一空分母非零，直接代入。"
+   "当 $x\\to\\infty$ 时，分别取分子、分母的最高次项。",
+   "$(1)\\quad \\lim_{x\\to\\infty}\\frac{3x^2}{4x^2}=\\frac34$",
+   "$(2)\\quad \\lim_{x\\to\\infty}\\frac34x^2=+\\infty$",
+   "$(3)\\quad \\lim_{x\\to\\infty}\\frac3{4x}=0$",
+   "$(4)\\quad \\lim_{x\\to0}\\frac{3x^2+2x-1}{4x^2-5x+9}=\\frac{0+0-1}{0-0+9}=-\\frac19$"
   ],
   "type": 1,
   "opts": null,
@@ -2728,8 +2839,9 @@ const bank=[
   "q": "函数 $f(x)=\\frac{x^2-1}{x^2-3x+2}$ 有几个间断点？其中可去间断点在哪里？",
   "a": "2\\text{ 个，可去间断点为 }x=1",
   "steps": [
-   "原分母为 $(x-1)(x-2)$。",
-   "约去 $x-1$ 后，原函数在 1 处仍未定义，是可去间断点。2 处是无穷间断点。"
+   "$f(x)=\\frac{(x-1)(x+1)}{(x-1)(x-2)}=\\frac{x+1}{x-2}\\quad(x\\ne1,2)$",
+   "$\\lim_{x\\to1}f(x)=-2,\\quad\\lim_{x\\to2}|f(x)|=+\\infty$",
+   "两个间断点分别为 $x=1$ 和 $x=2$，只有 $x=1$ 是可去间断点。"
   ],
   "type": 1,
   "opts": null,
@@ -2745,14 +2857,14 @@ const bank=[
   "q": "下列极限中，哪一个存在？（$\\infty$ 表示双向无穷）",
   "a": "A",
   "steps": [
-   "A 约分后为 $1+1/x\\to1$。",
+   "A 约分后为 $1+\\frac{1}{x}\\to1$。",
    "B 的分母趋零且变号，C 的左右极限不同，D 在正负无穷处分别趋于 $1,-1$。"
   ],
   "type": 0,
   "opts": [
    "$\\lim_{x\\to\\infty}\\frac{x^2(x+1)}{x^3}$",
    "$\\lim_{x\\to0}\\frac1{2^x-1}$",
-   "$\\lim_{x\\to0}e^{1/x}$",
+   "$\\lim_{x\\to0}e^{\\normalsize\\textstyle \\frac{1}{x}}$",
    "$\\lim_{x\\to\\infty}\\frac{\\sqrt{x^2+1}}x$"
   ]
  },
@@ -2767,14 +2879,14 @@ const bank=[
   "a": "A",
   "steps": [
    "$e^x$ 在正负无穷处的行为不同。",
-   "B、D 中指数趋零，极限为 1。C 化成 $1-1/x$，极限也为 1。"
+   "B、D 中指数趋零，极限为 1。C 化成 $1-\\frac{1}{x}$，极限也为 1。"
   ],
   "type": 0,
   "opts": [
    "$\\lim_{x\\to\\infty}e^x$ 不存在",
-   "$\\lim_{x\\to\\infty}e^{1/x}=0$",
+   "$\\lim_{x\\to\\infty}e^{\\normalsize\\textstyle \\frac{1}{x}}=0$",
    "$\\lim_{x\\to\\infty}\\frac{x-1}{x}=0$",
-   "$\\lim_{x\\to+\\infty}e^{-1/x}=0$"
+   "$\\lim_{x\\to+\\infty}e^{\\normalsize\\textstyle -\\frac{1}{x}}=0$"
   ]
  },
  {
@@ -2808,15 +2920,15 @@ const bank=[
   "q": "下列极限正确的是",
   "a": "B",
   "steps": [
-   "$(1+1/x)^x$ 是第二个重要极限的标准形式。",
+   "$\\left(1+\\frac{1}{x}\\right)^x$ 是第二个重要极限的标准形式。",
    "C 用洛必达法则得 0，D 趋向 $e$。"
   ],
   "type": 0,
   "opts": [
-   "$\\lim_{x\\to\\infty}(1+1/x)^x=1$",
-   "$\\lim_{x\\to\\infty}(1+1/x)^x=e$",
+   "$\\lim_{x\\to\\infty}\\left(1+\\frac{1}{x}\\right)^x=1$",
+   "$\\lim_{x\\to\\infty}\\left(1+\\frac{1}{x}\\right)^x=e$",
    "$\\lim_{x\\to+\\infty}\\frac{\\ln x}x=1$",
-   "$\\lim_{x\\to0}(1+x)^{1/x}=1$"
+   "$\\lim_{x\\to0}(1+x)^{\\normalsize\\textstyle \\frac{1}{x}}=1$"
   ]
  },
  {
@@ -2826,11 +2938,11 @@ const bank=[
   "page": "2",
   "part": "二 · 第 5 题",
   "point": "幂极限求参数",
-  "q": "若 $\\lim_{x\\to0}(1-x/k)^{1/x}=e^2$，则 $k$ 等于",
+  "q": "若 $\\lim_{x\\to0}\\left(1-\\frac{x}{k}\\right)^{\\normalsize\\textstyle \\frac{1}{x}}=e^2$，则 $k$ 等于",
   "a": "A",
   "steps": [
-   "底数增量与指数相乘为 $-1/k$。",
-   "比较指数得 $-1/k=2$，所以 $k=-1/2$。"
+   "底数增量与指数相乘为 $-\\frac{1}{k}$。",
+   "比较指数得 $-\\frac{1}{k}=2$，所以 $k=-\\frac{1}{2}$。"
   ],
   "type": 0,
   "opts": [
@@ -2847,7 +2959,7 @@ const bank=[
   "page": "2",
   "part": "二 · 第 6 题",
   "point": "对数函数的间断点",
-  "q": "函数 $y=1/\\ln|x-4|$ 的间断点有几个？",
+  "q": "函数 $y=\\frac1{\\ln|x-4|}$ 的间断点有几个？",
   "a": "C",
   "steps": [
    "真数为零给出 $x=4$。",
@@ -2868,11 +2980,12 @@ const bank=[
   "page": "2",
   "part": "三 · 第 1 题",
   "point": "幂极限",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 0}(1+\\frac{4x}3)^{2/x+1}$。",
-  "a": "e^{8/3}",
+  "q": "求极限 $\\lim_{x\\to 0}\\left(1+\\frac{4x}3\\right)^{\\normalsize\\textstyle \\frac{2}{x}+1}$。",
+  "a": "e^{\\normalsize\\textstyle \\frac{8}{3}}",
   "steps": [
-   "底数趋于 1，计算 $(4x/3)(2/x+1)$。",
-   "乘积极限为 $8/3$，取指数即得。"
+   "设 $y$ 为极限号内的式子。$\\ln y=\\left(\\frac2x+1\\right)\\ln\\left(1+\\frac{4x}3\\right)$",
+   "$\\sim\\left(\\frac2x+1\\right)\\frac{4x}3\\to\\frac83$",
+   "$\\therefore\\ \\lim_{x\\to0}y=e^{\\normalsize\\textstyle \\frac83}$"
   ],
   "type": 2,
   "opts": null
@@ -2884,11 +2997,12 @@ const bank=[
   "page": "2",
   "part": "三 · 第 2 题",
   "point": "幂极限",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to \\infty}(1-\\frac5{2x})^{x/3}$。",
-  "a": "e^{-5/6}",
+  "q": "求极限 $\\lim_{x\\to \\infty}\\left(1-\\frac5{2x}\\right)^{\\normalsize\\textstyle \\frac{x}{3}}$。",
+  "a": "e^{\\normalsize\\textstyle -\\frac{5}{6}}",
   "steps": [
-   "令增量 $u=-5/(2x)$。",
-   "$u$ 与指数的乘积是 $-5/6$，应用第二个重要极限。"
+   "设 $y$ 为极限号内的式子。$\\ln y=\\frac x3\\ln\\left(1-\\frac5{2x}\\right)$",
+   "$\\sim\\frac x3\\left(-\\frac5{2x}\\right)=-\\frac56$",
+   "$\\therefore\\ \\lim_{x\\to\\infty}y=e^{\\normalsize\\textstyle -\\frac56}$"
   ],
   "type": 2,
   "opts": null
@@ -2900,11 +3014,12 @@ const bank=[
   "page": "2",
   "part": "三 · 第 3 题",
   "point": "分式幂极限",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to \\infty}\\left(\\frac{2x+3}{2x-3}\\right)^x$。",
+  "q": "求极限 $\\lim_{x\\to \\infty}\\left(\\frac{2x+3}{2x-3}\\right)^x$。",
   "a": "e^3",
   "steps": [
-   "底数改写为 $1+6/(2x-3)$。",
-   "计算 $6x/(2x-3)\\to3$ 后取指数。"
+   "设 $y$ 为极限号内的式子。$\\ln y=x\\ln\\left(1+\\frac6{2x-3}\\right)$",
+   "$\\sim\\frac{6x}{2x-3}\\to3$",
+   "$\\therefore\\ \\lim_{x\\to\\infty}y=e^3$"
   ],
   "type": 2,
   "opts": null
@@ -2916,11 +3031,11 @@ const bank=[
   "page": "2",
   "part": "三 · 第 4 题",
   "point": "等价无穷小",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 0}\\frac{\\ln(1-2x)}{e^{3x}-1}$。",
+  "q": "求极限 $\\lim_{x\\to 0}\\frac{\\ln(1-2x)}{e^{3x}-1}$。",
   "a": "-\\frac23",
   "steps": [
-   "分子等价于 $-2x$，分母等价于 $3x$。",
-   "两者相除后约去 $x$，负号保留。"
+   "$\\ln(1-2x)\\sim-2x,\\quad e^{3x}-1\\sim3x$",
+   "$\\text{原式}=\\lim_{x\\to0}\\frac{-2x}{3x}=-\\frac23$"
   ],
   "type": 2,
   "opts": null
@@ -2932,11 +3047,12 @@ const bank=[
   "page": "2",
   "part": "第四大题",
   "point": "分段函数的连续性",
-  "q": "设 $f(x)=\\begin{cases}x\\sin x+b&x<0\\\\a+1&x=0\\\\2\\ln(1+x)/x&x>0\\end{cases}$，求零点左右极限及连续条件。",
+  "q": "设 $f(x)=\\begin{cases}x\\sin x+b&x<0\\\\a+1&x=0\\\\\\dfrac{2\\ln(1+x)}x&x>0\\end{cases}$，求零点左右极限及连续条件。",
   "a": "f(0^-)=b,\\ f(0^+)=2;\\ a=1,\\ b=2",
   "steps": [
-   "左侧 $x\\sin x\\to0$，右侧 $\\ln(1+x)\\sim x$。",
-   "两侧极限均等于函数值，故 $b=2=a+1$。"
+   "$f(0^-)=\\lim_{x\\to0^-}(x\\sin x+b)=b$",
+   "$f(0^+)=2\\lim_{x\\to0^+}\\frac{\\ln(1+x)}x=2$",
+   "连续当且仅当 $b=a+1=2$，故 $a=1,\\ b=2$。"
   ],
   "type": 2,
   "opts": null
@@ -2951,8 +3067,11 @@ const bank=[
   "q": "已知相应导数存在，依次求 $\\lim_{h\\to0}\\frac{f(x_0-3h)-f(x_0)}h$、$\\lim_{x\\to0}\\frac{f(x)}x$（$f(0)=0$）与 $\\lim_{h\\to0}\\frac{f(x_0+h)-f(x_0-h)}h$。",
   "a": "-3f'(x_0),\\ f'(0),\\ 2f'(x_0)",
   "steps": [
-   "第一空增量是 $-3h$，第二空补上 $-f(0)$。",
-   "第三空在分子中加减 $f(x_0)$，拆成两个差商，相加即得。"
+   "$(1)\\quad-3\\lim_{h\\to0}\\frac{f(x_0-3h)-f(x_0)}{-3h}=-3f'(x_0)$",
+   "$(2)\\quad\\lim_{x\\to0}\\frac{f(x)-f(0)}{x-0}=f'(0)$",
+   "$(3)\\quad \\lim_{h\\to0}\\frac{f(x_0+h)-f(x_0)}h$",
+   "$+\\lim_{h\\to0}\\frac{f(x_0-h)-f(x_0)}{-h}$",
+   "$=f'(x_0)+f'(x_0)=2f'(x_0)$"
   ],
   "type": 1,
   "opts": null
@@ -2964,11 +3083,11 @@ const bank=[
   "page": "1",
   "part": "一 · 第 2 题",
   "point": "幂与指数求导",
-  "q": "依次求 $3x^2-1/x^2+5$、$x^9+9^x+\\ln9$ 的导数。",
-  "a": "6x+2/x^3,\\quad9x^8+9^x\\ln9",
+  "q": "依次求 $3x^2-\\frac1{x^2}+5$、$x^9+9^x+\\ln9$ 的导数。",
+  "a": "6x+\\frac2{x^3},\\quad9x^8+9^x\\ln9",
   "steps": [
-   "第一式将负幂项写为 $-x^{-2}$。",
-   "第二式区分幂函数和指数函数，常数导数为零。"
+   "$(1)\\quad y'=6x-(-2)x^{-3}=6x+\\frac2{x^3}$",
+   "$(2)\\quad y^\\prime=(x^9)^\\prime+(9^x)^\\prime+(\\ln9)^\\prime=9x^8+9^x\\ln9$"
   ],
   "type": 1,
   "opts": null
@@ -2980,11 +3099,12 @@ const bank=[
   "page": "1",
   "part": "一 · 第 3 题",
   "point": "乘积与商求导",
-  "q": "依次求 $x\\ln x$ 和 $(1+\\cos x)/\\sin x$ 的导数。",
+  "q": "依次求 $x\\ln x$ 和 $\\frac{1+\\cos x}{\\sin x}$ 的导数。",
   "a": "\\ln x+1,\\quad \\frac1{\\cos x-1}",
   "steps": [
-   "第一式展开为 $\\ln x+x/x$。",
-   "第二式分子为 $-\\sin^2x-(1+\\cos x)\\cos x$，再用平方关系约分，定义域保持不变。"
+   "$(1)\\quad y'=\\ln x+x\\cdot\\frac1x=\\ln x+1$",
+   "$(2)\\quad y'=\\frac{-\\sin^2x-(1+\\cos x)\\cos x}{\\sin^2x}$",
+   "$=\\frac{-(1+\\cos x)}{(1-\\cos x)(1+\\cos x)}=\\frac1{\\cos x-1}$"
   ],
   "type": 1,
   "opts": null
@@ -2999,8 +3119,9 @@ const bank=[
   "q": "依次求 $e^{-x^2+2x-1}$ 和 $\\sqrt{3x-1}$ 的导数。",
   "a": "2(1-x)e^{-x^2+2x-1},\\quad \\frac3{2\\sqrt{3x-1}}",
   "steps": [
-   "指数求导后乘 $-2x+2$。",
-   "平方根的外层导数为 $1/(2\\sqrt u)$，再乘 3。"
+   "$(1)\\quad y'=e^{-x^2+2x-1}(-2x+2)$",
+   "$=2(1-x)e^{-x^2+2x-1}$",
+   "$(2)\\quad y'=\\frac{(3x-1)'}{2\\sqrt{3x-1}}=\\frac3{2\\sqrt{3x-1}}$"
   ],
   "type": 1,
   "opts": null
@@ -3015,8 +3136,9 @@ const bank=[
   "q": "依次求 $\\ln(2-x)$ 与 $\\cos(x^2+5)$ 的导数。",
   "a": "-\\frac1{2-x},\\quad-2x\\sin(x^2+5)",
   "steps": [
-   "第一式真数导数为 $-1$。",
-   "第二式对余弦求导得负正弦，再乘内层导数 $2x$。"
+   "$(1)\\quad y'=\\frac{(2-x)'}{2-x}=-\\frac1{2-x}$",
+   "$(2)\\quad y'=-\\sin(x^2+5)\\,(x^2+5)'$",
+   "$=-2x\\sin(x^2+5)$"
   ],
   "type": 1,
   "opts": null
@@ -3029,10 +3151,10 @@ const bank=[
   "part": "一 · 第 6 题",
   "point": "二阶导数",
   "q": "设 $y=2x^2+\\ln x$，求 $y''$ 及 $y''(1)$。",
-  "a": "4-1/x^2,\\quad3",
+  "a": "4-\\frac1{x^2},\\quad3",
   "steps": [
-   "第一次求导得到 $4x+1/x$。",
-   "再求导后代入 1 得 $4-1=3$。"
+   "$y'=4x+\\frac1x,\\quad y''=4-\\frac1{x^2}$",
+   "$y''(1)=4-1=3$"
   ],
   "type": 1,
   "opts": null,
@@ -3048,8 +3170,8 @@ const bank=[
   "q": "设 $f(x)=a^x$，$a>0$，求 $f^{(n)}(x)$。",
   "a": "a^x(\\ln a)^n",
   "steps": [
-   "第一次求导得到 $a^x\\ln a$。",
-   "每次求导都会再多乘一个常数 $\\ln a$。"
+   "$f'=a^x\\ln a,\\quad f''=a^x(\\ln a)^2$",
+   "每求导一次多乘一个常数 $\\ln a$，故 $f^{(n)}(x)=a^x(\\ln a)^n$。"
   ],
   "type": 1,
   "opts": null
@@ -3064,8 +3186,8 @@ const bank=[
   "q": "设 $y=8x^7-5x^4+3x-1$，求 $y^{(8)}$。",
   "a": "0",
   "steps": [
-   "最高次为 7，七次求导后变为常数。",
-   "再求一次导数即为零。"
+   "$y^{(7)}=8\\cdot7!$",
+   "$y^{(8)}=(8\\cdot7!)'=0$"
   ],
   "type": 1,
   "opts": null,
@@ -3078,11 +3200,12 @@ const bank=[
   "page": "1",
   "part": "一 · 第 9 题",
   "point": "微分",
-  "q": "设 $y=1/x+2\\sqrt x$，求 $dy$ 以及 $x=1$ 时的微分。",
-  "a": "(-1/x^2+1/\\sqrt x)\\,dx,\\quad0",
+  "q": "设 $y=\\frac{1}{x}+2\\sqrt x$，求 $dy$ 以及 $x=1$ 时的微分。",
+  "a": "\\left(-\\frac1{x^2}+\\frac1{\\sqrt{x}}\\right)\\,dx,\\quad0",
   "steps": [
-   "对两项分别求导，导数乘以 $dx$。",
-   "在 1 处两项抵消，微分为零。"
+   "$y'=-x^{-2}+2\\cdot\\frac12x^{\\normalsize\\textstyle -\\frac12}$",
+   "$dy=\\left(-\\frac1{x^2}+\\frac1{\\sqrt x}\\right)dx$",
+   "$dy\\big|_{x=1}=(-1+1)dx=0$"
   ],
   "type": 1,
   "opts": null
@@ -3097,8 +3220,8 @@ const bank=[
   "q": "曲线 $y=x+e^x$ 在 $(0,1)$ 处的切线斜率和切线方程分别为",
   "a": "2,\\quad y=2x+1",
   "steps": [
-   "求导得 $1+e^x$，代入零得 2。",
-   "点斜式 $y-1=2(x-0)$。"
+   "$y'=1+e^x,\\quad k=y'(0)=2$",
+   "$y-1=2(x-0)\\Rightarrow y=2x+1$"
   ],
   "type": 1,
   "opts": null,
@@ -3282,8 +3405,8 @@ const bank=[
   "q": "曲线 $y=\\ln x$ 在与 $x=e$ 的交点处的切线是",
   "a": "A",
   "steps": [
-   "交点为 $(e,1)$，斜率为 $1/e$。",
-   "由 $y-1=(x-e)/e$ 整理得 $x-ey=0$。"
+   "交点为 $(e,1)$，斜率为 $\\frac{1}{e}$。",
+   "由 $y-1=\\frac{x-e}e$ 整理得 $x-ey=0$。"
   ],
   "type": 0,
   "opts": [
@@ -3321,11 +3444,12 @@ const bank=[
   "page": "2",
   "part": "三 · 第 1 题",
   "point": "导数与点值",
-  "q": "设 $y=4x^6-2/x+7\\ln x+21$，求 $y'$ 和 $y'(1)$。",
-  "a": "y'=24x^5+2/x^2+7/x,\\quad y'(1)=33",
+  "q": "设 $y=4x^6-\\frac{2}{x}+7\\ln x+21$，求 $y'$ 和 $y'(1)$。",
+  "a": "y'=24x^5+\\frac2{x^2}+\\frac{7}{x},\\quad y'(1)=33",
   "steps": [
-   "按幂函数和对数求导，常数项消失。",
-   "代入得 $24+2+7=33$。"
+   "$y'=24x^5-2(-x^{-2})+\\frac7x$",
+   "$=24x^5+\\frac2{x^2}+\\frac7x$",
+   "$y'(1)=24+2+7=33$"
   ],
   "type": 2,
   "opts": null
@@ -3340,8 +3464,8 @@ const bank=[
   "q": "求函数 $y=3e^{-3x}\\cos2x$ 的导数。",
   "a": "-3e^{-3x}(3\\cos2x+2\\sin2x)",
   "steps": [
-   "指数因子导数带出 $-3$，余弦因子导数为 $-2\\sin2x$。",
-   "应用乘积法则，提出公共因子。"
+   "$y'=3[-3e^{-3x}\\cos2x-2e^{-3x}\\sin2x]$",
+   "$=-3e^{-3x}(3\\cos2x+2\\sin2x)$"
   ],
   "type": 2,
   "opts": null
@@ -3356,8 +3480,10 @@ const bank=[
   "q": "设 $y=(1+x^2)\\ln(1+x^2)$，求 $y''$。",
   "a": "2\\ln(1+x^2)+2+\\frac{4x^2}{1+x^2}",
   "steps": [
-   "一次求导得到 $2x\\ln(1+x^2)+2x$。",
-   "再次对第一项用乘积法则，第二项贡献 2。"
+   "$y'=2x\\ln(1+x^2)+(1+x^2)\\frac{2x}{1+x^2}$",
+   "$=2x\\ln(1+x^2)+2x$",
+   "$y''=2\\ln(1+x^2)+2x\\frac{2x}{1+x^2}+2$",
+   "$=2\\ln(1+x^2)+2+\\frac{4x^2}{1+x^2}$"
   ],
   "type": 2,
   "opts": null
@@ -3372,8 +3498,9 @@ const bank=[
   "q": "求方程 $y=1-xe^y$ 所确定的隐函数的导数 $\\frac{dy}{dx}$。",
   "a": "-\\frac{e^y}{1+xe^y}",
   "steps": [
-   "两边求导得 $y'=-e^y-xe^yy'$。",
-   "把导数项移到左边并提取 $y'$，再除以系数。"
+   "$y'=-e^y-xe^yy'$",
+   "$(1+xe^y)y'=-e^y$",
+   "$\\therefore\\ y'=-\\frac{e^y}{1+xe^y}$"
   ],
   "type": 2,
   "opts": null
@@ -3388,8 +3515,9 @@ const bank=[
   "q": "求曲线 $x^2+xy+y^2=4$ 在 $(2,-2)$ 处的切线方程。",
   "a": "y=x-4",
   "steps": [
-   "求导得 $(x+2y)y'=-(2x+y)$，代入该点得斜率 1。",
-   "用点斜式 $y+2=x-2$ 整理。"
+   "$2x+y+xy'+2yy'=0$",
+   "$y'=-\\frac{2x+y}{x+2y},\\quad k=-\\frac{4-2}{2-4}=1$",
+   "$y+2=x-2\\Rightarrow y=x-4$"
   ],
   "type": 2,
   "opts": null
@@ -3404,8 +3532,9 @@ const bank=[
   "q": "在区间内可导，若 $f'<0$、$f'>0$，函数分别怎样变化？",
   "a": "\\text{单调递减，单调递增}",
   "steps": [
-   "由中值定理，函数增量等于区间长度乘某点导数。",
-   "导数为负则函数值下降，为正则上升。"
+   "任取 $a<x_1<x_2<b$。由拉格朗日中值定理，存在 $\\xi\\in(x_1,x_2)$ 使",
+   "$f(x_2)-f(x_1)=f'(\\xi)(x_2-x_1)$",
+   "当 $f'<0$ 时上式为负，故单调递减。当 $f'>0$ 时上式为正，故单调递增。"
   ],
   "type": 1,
   "opts": null,
@@ -3421,8 +3550,8 @@ const bank=[
   "q": "连续函数在 $(a,b),(b,c),(c,d)$ 上依次递增、递减、递增。依次写出极大值点、极大值、极小值点、极小值。",
   "a": "b,\\ f(b),\\ c,\\ f(c)",
   "steps": [
-   "在 $b$ 处由增变减，在 $c$ 处由减变增。",
-   "极值点填自变量，极值填对应函数值。"
+   "在 $b$ 处由递增转为递减，极大值点为 $b$，极大值为 $f(b)$。",
+   "在 $c$ 处由递减转为递增，极小值点为 $c$，极小值为 $f(c)$。"
   ],
   "type": 1,
   "opts": null,
@@ -3438,8 +3567,8 @@ const bank=[
   "q": "二阶可导函数在区间内满足 $f''<0$ 或 $f''>0$ 时，分别判断凹凸性（按教材约定）。",
   "a": "\\text{凸，凹}",
   "steps": [
-   "二阶导数为负时斜率递减，曲线向下弯。",
-   "为正时斜率递增，曲线向上弯。"
+   "$f''<0$ 时，$f'$ 递减，曲线向下弯，按教材记为凸。",
+   "$f''>0$ 时，$f'$ 递增，曲线向上弯，按教材记为凹。"
   ],
   "type": 1,
   "opts": null,
@@ -3453,10 +3582,13 @@ const bank=[
   "part": "一 · 第 4 题",
   "point": "平均成本和边际成本",
   "q": "钻头总成本为 $C(Q)=1000+25Q-0.1Q^2$（百元）。写出平均成本、边际成本函数及两者在产量 10 时的值，解释含义。",
-  "a": "\\bar C=1000/Q+25-0.1Q,\\quad C'=25-0.2Q",
+  "a": "\\bar C(Q)=\\frac{1000}Q+25-0.1Q,\\quad\\bar C(10)=124,\\quad C^\\prime(Q)=25-0.2Q,\\quad C^\\prime(10)=23",
   "steps": [
-   "总成本除以产量得到平均成本。产量为 10 时，每个平均成本为 124 百元。",
-   "对总成本求导得边际成本。产量为 10 时，再多生产一个，总成本约增加 23 百元。平均成本描述每件分摊额。"
+   "$\\bar C(Q)=\\frac{C(Q)}Q=\\frac{1000}Q+25-0.1Q$",
+   "$\\bar C(10)=100+25-1=124$",
+   "生产 10 个时，每个钻头平均成本为 124 百元。",
+   "$C'(Q)=25-0.2Q,\\quad C'(10)=25-2=23$",
+   "产量为 10 个时，再生产一个钻头的总成本增量约为 23 百元。"
   ],
   "type": 1,
   "opts": null
@@ -3469,10 +3601,13 @@ const bank=[
   "part": "一 · 第 5 题",
   "point": "价格弹性",
   "q": "需求函数 $Q=1000-20p$。求弹性函数和 $p=10$ 时的弹性，判断弹性高低及提高收益的调价方向。",
-  "a": "E=\\frac p{p-50},\\quad E(10)=-0.25",
+  "a": "E=\\frac p{p-50},\\quad E(10)=-0.25,\\quad\\text{低弹性，宜提价}",
   "steps": [
-   "以 $pQ'/Q$ 计算。价格升 1% 时，需求约降 0.25%。",
-   "绝对值小于 1，属于低弹性。在该价格附近，小幅提价可增加总收益。"
+   "$E(p)=\\frac{pQ'(p)}{Q(p)}=\\frac{-20p}{1000-20p}=\\frac p{p-50}$",
+   "$E(10)=\\frac{10}{10-50}=-0.25$",
+   "价格上涨 1%，需求量约下降 0.25%。$|E(10)|<1$，为低弹性。",
+   "$R'(10)=Q(10)[1+E(10)]=800(1-0.25)=600>0$",
+   "故在此价格附近，适当提价可增加总收益。"
   ],
   "type": 1,
   "opts": null
@@ -3676,7 +3811,7 @@ const bank=[
   "q": "需求函数为 $Q=100e^{-0.003p}$，价格从 100 元升到 101 元，需求量约怎样变化？",
   "a": "B",
   "steps": [
-   "相对变化量近似为 $(Q'/Q)\\Delta p$。",
+   "相对变化量近似为 $(\\frac{Q'}Q)\\Delta p$。",
    "代入增量 1 得 $-0.003=-0.3\\%$。"
   ],
   "type": 0,
@@ -3694,11 +3829,11 @@ const bank=[
   "page": "2",
   "part": "三 · 第 1 题",
   "point": "差商极限",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to a}\\frac{\\sin x-\\sin a}{x-a}$。",
+  "q": "求极限 $\\lim_{x\\to a}\\frac{\\sin x-\\sin a}{x-a}$。",
   "a": "\\cos a",
   "steps": [
-   "原式是正弦函数在 $a$ 处的差商极限。",
-   "按导数定义得到该点余弦值。"
+   "令 $h=x-a$，原式为 $\\lim_{h\\to0}\\frac{\\sin(a+h)-\\sin a}{h}$。",
+   "$\\text{原式}=(\\sin x)^\\prime\\big|_{x=a}=\\cos a$"
   ],
   "type": 2,
   "opts": null
@@ -3710,11 +3845,12 @@ const bank=[
   "page": "2",
   "part": "三 · 第 2 题",
   "point": "通分与洛必达",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 0}\\left(\\frac1{1-e^x}+\\frac1x\\right)$。",
+  "q": "求极限 $\\lim_{x\\to 0}\\left(\\frac1{1-e^x}+\\frac1x\\right)$。",
   "a": "\\frac12",
   "steps": [
-   "通分为 $(x+1-e^x)/[x(1-e^x)]$。",
-   "两次洛必达后得到 $(-e^x)/[-(2+x)e^x]$，令 $x\\to0$。"
+   "$\\text{原式}=\\lim_{x\\to0}\\frac{x+1-e^x}{x(1-e^x)}$",
+   "$\\overset{\\text{洛}}{=}\\lim_{x\\to0}\\frac{1-e^x}{1-e^x-xe^x}$",
+   "$\\overset{\\text{洛}}{=}\\lim_{x\\to0}\\frac{-e^x}{-(2+x)e^x}=\\frac12$"
   ],
   "type": 2,
   "opts": null
@@ -3726,11 +3862,11 @@ const bank=[
   "page": "2",
   "part": "三 · 第 3 题",
   "point": "等价无穷小",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to 0}\\frac{1-\\cos x}{x\\sin x}$。",
+  "q": "求极限 $\\lim_{x\\to 0}\\frac{1-\\cos x}{x\\sin x}$。",
   "a": "\\frac12",
   "steps": [
-   "分子等价于 $x^2/2$。",
-   "分母等价于 $x^2$，取比即可。"
+   "$1-\\cos x\\sim\\frac{x^2}2,\\quad x\\sin x\\sim x^2$",
+   "$\\text{原式}=\\lim_{x\\to0}\\frac{\\frac12x^2}{x^2}=\\frac12$"
   ],
   "type": 2,
   "opts": null
@@ -3742,11 +3878,12 @@ const bank=[
   "page": "3",
   "part": "三 · 第 4 题",
   "point": "三角函数换元极限",
-  "q": "求极限 $\\displaystyle\\lim_{x\\to \\pi/2}\\frac{\\ln\\sin x}{(\\pi-2x)^2}$。",
+  "q": "求极限 $\\lim_{x\\to \\normalsize\\textstyle\\frac{\\pi}{2}}\\frac{\\ln\\sin x}{(\\pi-2x)^2}$。",
   "a": "-\\frac18",
   "steps": [
-   "令 $h=x-\\pi/2$，分母成为 $4h^2$。",
-   "分子 $\\ln\\cos h\\sim\\cos h-1\\sim-h^2/2$，相除得结果。"
+   "$h=x-\\frac\\pi2,\\quad \\sin x=\\cos h,\\quad \\pi-2x=-2h$",
+   "$\\ln\\cos h\\sim\\cos h-1\\sim-\\frac{h^2}2$",
+   "$\\text{原式}=\\lim_{h\\to0}\\frac{-h^2}{8h^2}=-\\frac18$"
   ],
   "type": 2,
   "opts": null
@@ -3759,10 +3896,11 @@ const bank=[
   "part": "四 · 第 1 题",
   "point": "单调性与极值",
   "q": "求 $y=xe^{-x}$ 的单调区间与极值。",
-  "a": "y_{\\max}=1/e,\\quad x=1",
+  "a": "y_{\\max}=\\frac{1}{e},\\quad x=1",
   "steps": [
-   "求导得 $(1-x)e^{-x}$。",
-   "在 $(-\\infty,1)$ 上递增，在 $(1,+\\infty)$ 上递减。代入 1 得极大值，无极小值。"
+   "$y'=e^{-x}-xe^{-x}=(1-x)e^{-x}$",
+   "当 $x<1$ 时，$y'>0$，故在 $(-\\infty,1)$ 递增。当 $x>1$ 时，$y'<0$，故在 $(1,+\\infty)$ 递减。",
+   "所以 $y(1)=\\frac1e$ 是极大值，无极小值。"
   ],
   "type": 2,
   "opts": null
@@ -3774,11 +3912,11 @@ const bank=[
   "page": "3",
   "part": "四 · 第 2 题",
   "point": "曲线弯曲方向",
-  "q": "求曲线 $y=\\frac32x^{2/3}-x$ 的凹凸区间与拐点。",
+  "q": "求曲线 $y=\\frac32x^{\\normalsize\\textstyle \\frac{2}{3}}-x$ 的凹凸区间与拐点。",
   "a": "\\text{无拐点}",
   "steps": [
-   "非零处二阶导数为 $-1/(3x^{4/3})$。",
-   "在 $(-\\infty,0)$ 和 $(0,+\\infty)$ 均向下弯，零点两侧凹凸性未变。"
+   "$y'=x^{\\normalsize\\textstyle -\\frac13}-1,\\quad y''=-\\frac1{3x^{\\normalsize\\textstyle \\frac43}}\\quad(x\\ne0)$",
+   "在 $(-\\infty,0)$ 和 $(0,+\\infty)$ 上 $y''<0$，曲线均向下弯。零点两侧凹凸性不变，故无拐点。"
   ],
   "type": 2,
   "opts": null
@@ -3793,8 +3931,12 @@ const bank=[
   "q": "利润 $L(Q)=500Q-5Q^2-100$。求产量 20、50、60 时的总利润和边际利润，并据此确定生产策略。",
   "a": "(7900,300),\\ (12400,0),\\ (11900,-100)",
   "steps": [
-   "边际利润为 $500-10Q$，分别代入两个函数，括号内依次为总利润和边际利润。",
-   "低于 50 时增产能增加利润，高于 50 时应减产。$L''=-10$，故 50 为利润最大点。"
+   "$L(Q)=12400-5(Q-50)^2$",
+   "$L'(Q)=500-10Q$",
+   "$L(20)=7900,\\quad L'(20)=300$",
+   "$L(50)=12400,\\quad L'(50)=0$",
+   "$L(60)=11900,\\quad L'(60)=-100$",
+   "产量为 20 时增产有利，为 60 时减产有利。产量为 50 时边际利润为零，总利润最大，为 12400，故宜按 50 生产。"
   ],
   "type": 2,
   "opts": null
@@ -3806,11 +3948,14 @@ const bank=[
   "page": "4",
   "part": "四 · 第 4 题",
   "point": "需求弹性与定价",
-  "q": "需求函数 $Q=100e^{-0.75p}$，求价格弹性及 $p=1,4/3,4$ 时的数值，解释调价方向。",
+  "q": "需求函数 $Q=100e^{-0.75p}$，求价格弹性及 $p=1,\\frac{4}{3},4$ 时的数值，解释调价方向。",
   "a": "E=-0.75p;\\quad-0.75,\\ -1,\\ -3",
   "steps": [
-   "由 $E=pQ'/Q$ 代入。价格上涨 1%，需求分别约下降 0.75%、1%、3%。",
-   "为提高收益，第一种情况宜提价，第三种宜降价。中间价格处收益导数从正转负，宜保持。"
+   "$Q'=-0.75Q,\\quad E(p)=\\frac{pQ'}Q=-0.75p$",
+   "$E(1)=-0.75,\\quad E\\left(\\frac43\\right)=-1,\\quad E(4)=-3$",
+   "价格各上涨 1%，相应需求量约下降 0.75%、1%、3%。",
+   "$R'(p)=Q+pQ'=Q(1-0.75p)$",
+   "当 $p=1$ 时宜提价，$p=4$ 时宜降价。$p=\\frac43$ 时收益导数由正变负，收益最大，宜保持原价。"
   ],
   "type": 2,
   "opts": null
@@ -3825,9 +3970,12 @@ const bank=[
   "q": "需求函数为 $Q=e^{-2p}$，价格非负。写出收入函数，分析单调性、极值、凹凸性与拐点。",
   "a": "R=pe^{-2p},\\ R_{\\max}=\\frac1{2e},\\quad (1,e^{-2})",
   "steps": [
-   "由 $R'=(1-2p)e^{-2p}$ 可知，在 $(0,1/2)$ 递增，在 $(1/2,+\\infty)$ 递减。",
-   "在 $p=1/2$ 处收入最大，端点 $p=0$ 时收入为零。",
-   "$R''=4(p-1)e^{-2p}$，在 $(0,1)$ 向下弯，$(1,+\\infty)$ 向上弯，故 $p=1$ 为拐点横坐标。"
+   "$R(p)=pQ=pe^{-2p},\\quad p\\ge0$",
+   "$R'(p)=(1-2p)e^{-2p}$",
+   "在 $(0,\\frac12)$ 递增，在 $(\\frac12,+\\infty)$ 递减，故 $R(\\frac12)=\\frac1{2e}$ 为最大值。端点 $R(0)=0$ 为最小值。",
+   "$R''(p)=-2e^{-2p}-2(1-2p)e^{-2p}$",
+   "$=4(p-1)e^{-2p}$",
+   "在 $(0,1)$ 向下弯，在 $(1,+\\infty)$ 向上弯。$R(1)=e^{-2}$，故拐点为 $(1,e^{-2})$。"
   ],
   "type": 2,
   "opts": null
@@ -3840,10 +3988,11 @@ const bank=[
   "part": "一 · 第 1 题",
   "point": "原函数的定义",
   "q": "若 $F'=f$，则 $F$ 是 $f$ 的什么函数？任意两个这样的函数有什么关系？带任意常数的原函数叫什么，如何记？",
-  "a": "\\text{原函数，差为常数，不定积分，}\\int f(x)\\,dx",
+  "a": "\\text{原函数},\\quad\\text{相差常数},\\quad\\text{不定积分},\\quad\\int f(x)\\,dx",
   "steps": [
-   "在同一区间，两原函数的差的导数为零，故差为常数。",
-   "把所有原函数写成 $F(x)+C$ 即得不定积分。"
+   "由 $F'(x)=f(x)$，知 $F(x)$ 为 $f(x)$ 的一个原函数。",
+   "若 $\\Phi'(x)=f(x)$，则 $(F-\\Phi)'=0$，所以在该区间上 $F-\\Phi=C$。",
+   "全体原函数组成不定积分，记为 $\\int f(x)\\,dx=F(x)+C$。"
   ],
   "type": 1,
   "opts": null
@@ -3858,8 +4007,9 @@ const bank=[
   "q": "若 $x^5$ 是 $f(x)$ 的一个原函数，依次写出 $f(x),f'(x),\\int f(x)\\,dx$。",
   "a": "5x^4,\\ 20x^3,\\ x^5+C",
   "steps": [
-   "先后求一阶、二阶导数。",
-   "不定积分是全体原函数，要加任意常数。"
+   "$f(x)=(x^5)'=5x^4$",
+   "$f'(x)=(5x^4)'=20x^3$",
+   "$\\int f(x)\\,dx=\\int5x^4\\,dx=x^5+C$"
   ],
   "type": 1,
   "opts": null,
@@ -3875,8 +4025,8 @@ const bank=[
   "q": "已知 $\\int f(x)\\,dx=x^2e^{-x}+C$，求 $f(x)$。",
   "a": "(2x-x^2)e^{-x}",
   "steps": [
-   "对等式两边求导。",
-   "用乘积法则得 $2xe^{-x}-x^2e^{-x}$。"
+   "$f(x)=(x^2e^{-x}+C)'$",
+   "$=2xe^{-x}-x^2e^{-x}=(2x-x^2)e^{-x}$"
   ],
   "type": 1,
   "opts": null
@@ -3888,11 +4038,11 @@ const bank=[
   "page": "1",
   "part": "一 · 第 4 题",
   "point": "积分与求导互逆",
-  "q": "若 $f(x)=\\sin x/x$，则 $(\\int f(x)\\,dx)'$ 等于",
+  "q": "若 $f(x)=\\frac{\\sin x}x$，则 $(\\int f(x)\\,dx)'$ 等于",
   "a": "\\frac{\\sin x}x",
   "steps": [
-   "不定积分为 $F(x)+C$。",
-   "求导得 $f(x)$，此处在 $x\\ne0$ 的定义区间使用。"
+   "令 $F'(x)=f(x)$，则 $\\int f(x)\\,dx=F(x)+C$。",
+   "$(F(x)+C)'=f(x)=\\frac{\\sin x}x\\quad(x\\ne0)$"
   ],
   "type": 1,
   "opts": null,
@@ -3908,8 +4058,9 @@ const bank=[
   "q": "曲线的切线斜率是横坐标的倒数，且过 $(e^2,3)$，求曲线方程。",
   "a": "y=\\ln x+1",
   "steps": [
-   "曲线位于经过给定点的正半轴区间，积分 $1/x$ 得 $\\ln x+C$。",
-   "由 $3=2+C$ 求得常数。"
+   "$y'=\\frac1x,\\quad y=\\ln |x|+C$",
+   "$3=\\ln(e^2)+C=2+C\\Rightarrow C=1$",
+   "经过给定点的分支满足 $x>0$，故 $y=\\ln x+1$。"
   ],
   "type": 1,
   "opts": null,
@@ -3925,8 +4076,9 @@ const bank=[
   "q": "固定成本为 100 元，边际成本 $C'(x)=5$，求 $C(x)$。",
   "a": "5x+100",
   "steps": [
-   "积分得 $5x+C_0$。",
-   "以 $C(0)=100$ 确定常数。"
+   "$C(x)=\\int5\\,dx=5x+C_0$",
+   "$C(0)=100\\Rightarrow C_0=100$",
+   "$\\therefore\\ C(x)=5x+100$"
   ],
   "type": 1,
   "opts": null,
@@ -3942,8 +4094,8 @@ const bank=[
   "q": "边际收益 $R'(x)=8-0.02x$，求总收益函数。",
   "a": "8x-0.01x^2",
   "steps": [
-   "逐项积分得 $8x-0.01x^2+C$。",
-   "零销量时收益为零，故 $C=0$。"
+   "$R(x)=\\int(8-0.02x)\\,dx=8x-0.01x^2+C$",
+   "零销量时 $R(0)=0$，故 $C=0$，即 $R(x)=8x-0.01x^2$。"
   ],
   "type": 1,
   "opts": null,
@@ -3959,8 +4111,8 @@ const bank=[
   "q": "边际收益是总收益的什么？反过来，总收益是边际收益的什么？",
   "a": "\\text{导数，原函数}",
   "steps": [
-   "边际收益 $MR(Q)=R'(Q)$。",
-   "反向积分得到总收益，具体常数由初值给出。"
+   "由 $MR(Q)=R'(Q)$，边际收益是总收益对销量的导数。",
+   "反过来，$\\int MR(Q)\\,dQ=R(Q)+C$，总收益是边际收益的一个原函数。"
   ],
   "type": 1,
   "opts": null,
@@ -3974,10 +4126,12 @@ const bank=[
   "part": "一 · 第 9 题",
   "point": "凑微分系数",
   "q": "写出 $dx$ 对 $d(ax)$、$dx$ 对 $d(ax+b)$、$x\\,dx$ 对 $d(1-x^2)$、$x^2dx$ 对 $d(1+x^3)$ 的比例系数，$a\\ne0$。",
-  "a": "1/a,\\ 1/a,\\ -1/2,\\ 1/3",
+  "a": "\\frac{1}{a},\\ \\frac{1}{a},\\ -\\frac{1}{2},\\ \\frac{1}{3}",
   "steps": [
-   "两线性式微分均为 $a\\,dx$。",
-   "后两项微分为 $-2x\\,dx$ 和 $3x^2dx$，取系数倒数。"
+   "$d(ax)=d(ax+b)=a\\,dx$",
+   "$\\Rightarrow dx=\\frac1a\\,d(ax)=\\frac1a\\,d(ax+b)$",
+   "$d(1-x^2)=-2x\\,dx\\Rightarrow x\\,dx=-\\frac12\\,d(1-x^2)$",
+   "$d(1+x^3)=3x^2\\,dx\\Rightarrow x^2\\,dx=\\frac13\\,d(1+x^3)$"
   ],
   "type": 1,
   "opts": null,
@@ -3990,11 +4144,12 @@ const bank=[
   "page": "1",
   "part": "一 · 第 10 题",
   "point": "凑微分系数",
-  "q": "依次填系数。$dx/x=\\square\\,d(3-5\\ln x)$，$dx/x^2=\\square\\,d(1/x)$，$dx/\\sqrt x=\\square\\,d(\\sqrt x)$。",
-  "a": "-1/5,\\ -1,\\ 2",
+  "q": "依次填系数。$\\frac{dx}x=\\square\\,d(3-5\\ln x)$，$\\frac{dx}{x^2}=\\square\\,d(\\frac{1}{x})$，$\\frac{dx}{\\sqrt{x}}=\\square\\,d(\\sqrt x)$。",
+  "a": "-\\frac{1}{5},\\ -1,\\ 2",
   "steps": [
-   "右端三个微分分别为 $-5dx/x,-dx/x^2,dx/(2\\sqrt x)$。",
-   "比较系数后取倒数。"
+   "$d(3-5\\ln x)=-5\\frac{dx}x\\Rightarrow\\frac{dx}x=-\\frac15\\,d(3-5\\ln x)$",
+   "$d\\left(\\frac1x\\right)=-\\frac{dx}{x^2}\\Rightarrow\\frac{dx}{x^2}=-d\\left(\\frac1x\\right)$",
+   "$d(\\sqrt x)=\\frac{dx}{2\\sqrt x}\\Rightarrow\\frac{dx}{\\sqrt x}=2\\,d(\\sqrt x)$"
   ],
   "type": 1,
   "opts": null,
@@ -4008,10 +4163,11 @@ const bank=[
   "part": "一 · 第 11 题",
   "point": "凑微分系数",
   "q": "依次填系数。$e^{-x}dx=\\square\\,d(e^{-x})$，$\\sin3x\\,dx=\\square\\,d(\\cos3x)$，$\\cos2x\\,dx=\\square\\,d(\\sin2x)$。",
-  "a": "-1,\\ -1/3,\\ 1/2",
+  "a": "-1,\\ -\\frac{1}{3},\\ \\frac{1}{2}",
   "steps": [
-   "右侧三个内层导数为 $-1,3,2$，余弦求导还产生负号。",
-   "分别取总系数的倒数。"
+   "$d(e^{-x})=-e^{-x}dx\\Rightarrow e^{-x}dx=-d(e^{-x})$",
+   "$d(\\cos3x)=-3\\sin3x\\,dx\\Rightarrow\\sin3x\\,dx=-\\frac13d(\\cos3x)$",
+   "$d(\\sin2x)=2\\cos2x\\,dx\\Rightarrow\\cos2x\\,dx=\\frac12d(\\sin2x)$"
   ],
   "type": 1,
   "opts": null,
@@ -4024,11 +4180,11 @@ const bank=[
   "page": "1",
   "part": "一 · 第 12 题",
   "point": "凑微分",
-  "q": "计算 $\\int f^2(x)\\,df(x)$（按题意使用换元公式）。",
+  "q": "设 $f(x)$ 为连续函数，计算 $\\int f^2(x)\\,df(x)$。",
   "a": "\\frac13f^3(x)+C",
   "steps": [
-   "写成 $u=f(x)$ 后为 $\\int u^2du$。",
-   "升幂除以 3，再回代。"
+   "$u=f(x),\\quad du=df(x)$",
+   "$\\text{原式}=\\int u^2\\,du=\\frac{u^3}3+C=\\frac{f^3(x)}3+C$"
   ],
   "type": 1,
   "opts": null
@@ -4043,8 +4199,9 @@ const bank=[
   "q": "若 $\\int f(u)\\,du=u^2+C$，求 $\\int f(ax+b)\\,dx$，其中 $a\\ne0$。",
   "a": "\\frac{(ax+b)^2}a+C",
   "steps": [
-   "令 $u=ax+b$，则 $dx=du/a$。",
-   "代入已知积分，积分常数仍可记为 $C$。"
+   "$u=ax+b,\\quad du=a\\,dx$",
+   "$\\text{原式}=\\frac1a\\int f(u)\\,du=\\frac{u^2}a+C$",
+   "$=\\frac{(ax+b)^2}a+C$"
   ],
   "type": 1,
   "opts": null
@@ -4081,7 +4238,7 @@ const bank=[
   "a": "C",
   "steps": [
    "对已知原函数求导。",
-   "外层系数 $1/2$ 与内层导数 2 抵消。"
+   "外层系数 $\\frac{1}{2}$ 与内层导数 2 抵消。"
   ],
   "type": 0,
   "opts": [
@@ -4144,7 +4301,7 @@ const bank=[
   "a": "D",
   "steps": [
    "令 $u=\\cos x$，则积分为 $\\int(u^{-2}-1)du$。",
-   "逐项积分得 $-1/u-u+C$。"
+   "逐项积分得 $-\\frac{1}{u}-u+C$。"
   ],
   "type": 0,
   "opts": [
@@ -4165,7 +4322,7 @@ const bank=[
   "a": "D",
   "steps": [
    "对微分直接积分，得到原来的函数加常数。",
-   "前两项均漏掉了系数 $1/2$，第三项误认了积分变量。"
+   "前两项均漏掉了系数 $\\frac{1}{2}$，第三项误认了积分变量。"
   ],
   "type": 0,
   "opts": [
@@ -4185,7 +4342,7 @@ const bank=[
   "q": "求 $\\int \\frac{f'(\\ln x)}x\\,dx$。",
   "a": "B",
   "steps": [
-   "令 $u=\\ln x$，则 $du=dx/x$。",
+   "令 $u=\\ln x$，则 $du=\\frac{dx}x$。",
    "积分为 $\\int f'(u)du=f(u)+C$，再回代。"
   ],
   "type": 0,
@@ -4224,11 +4381,11 @@ const bank=[
   "page": "3",
   "part": "三 · 第 1(1) 题",
   "point": "线性换元",
-  "q": "计算不定积分 $\\displaystyle\\int (\\frac1{1-x}+\\frac1{(1+x)^2})\\,dx$。",
+  "q": "用第一换元积分法计算不定积分 $\\int \\left(\\frac1{1-x}+\\frac1{(1+x)^2}\\right)\\,dx$。",
   "a": "-\\ln|1-x|-\\frac1{1+x}+C",
   "steps": [
-   "第一项令 $u=1-x$，微分带负号。",
-   "第二项是负二次幂，升幂后除以负一。"
+   "$\\text{原式}=-\\int\\frac{d(1-x)}{1-x}+\\int(1+x)^{-2}d(1+x)$",
+   "$=-\\ln|1-x|-\\frac1{1+x}+C$"
   ],
   "type": 2,
   "opts": null
@@ -4240,11 +4397,12 @@ const bank=[
   "page": "3",
   "part": "三 · 第 1(2) 题",
   "point": "根式凑微分",
-  "q": "计算不定积分 $\\displaystyle\\int x\\sqrt{x^2+1}\\,dx$。",
-  "a": "\\frac13(x^2+1)^{3/2}+C",
+  "q": "用第一换元积分法计算不定积分 $\\int x\\sqrt{x^2+1}\\,dx$。",
+  "a": "\\frac13(x^2+1)^{\\normalsize\\textstyle \\frac{3}{2}}+C",
   "steps": [
-   "令 $u=x^2+1$，有 $du=2x\\,dx$。",
-   "原式为 $\\frac12\\int u^{1/2}du$，积分后回代。"
+   "$u=x^2+1,\\quad du=2x\\,dx$",
+   "$\\text{原式}=\\frac12\\int u^{\\normalsize\\textstyle \\frac12}du=\\frac13u^{\\normalsize\\textstyle \\frac32}+C$",
+   "$=\\frac13(x^2+1)^{\\normalsize\\textstyle \\frac{3}{2}}+C$"
   ],
   "type": 2,
   "opts": null
@@ -4256,11 +4414,12 @@ const bank=[
   "page": "3",
   "part": "三 · 第 1(3) 题",
   "point": "对数换元",
-  "q": "计算不定积分 $\\displaystyle\\int \\frac{1+\\ln x}x\\,dx$。",
+  "q": "用第一换元积分法计算不定积分 $\\int \\frac{1+\\ln x}x\\,dx$。",
   "a": "\\frac12(1+\\ln x)^2+C",
   "steps": [
-   "令 $u=1+\\ln x$，有 $du=dx/x$。",
-   "直接对 $u$ 积分得 $u^2/2+C$。"
+   "$u=1+\\ln x,\\quad du=\\frac{dx}x$",
+   "$\\text{原式}=\\int u\\,du=\\frac12u^2+C$",
+   "$=\\frac12(1+\\ln x)^2+C$"
   ],
   "type": 2,
   "opts": null
@@ -4272,11 +4431,12 @@ const bank=[
   "page": "3",
   "part": "三 · 第 1(4) 题",
   "point": "三角换元",
-  "q": "计算不定积分 $\\displaystyle\\int \\sin x\\cos^3x\\,dx$。",
+  "q": "用第一换元积分法计算不定积分 $\\int \\sin x\\cos^3x\\,dx$。",
   "a": "-\\frac14\\cos^4x+C",
   "steps": [
-   "令 $u=\\cos x$，有 $du=-\\sin x\\,dx$。",
-   "原式变为 $-\\int u^3du$。"
+   "$u=\\cos x,\\quad du=-\\sin x\\,dx$",
+   "$\\text{原式}=-\\int u^3\\,du=-\\frac14u^4+C$",
+   "$=-\\frac14\\cos^4x+C$"
   ],
   "type": 2,
   "opts": null
@@ -4288,11 +4448,12 @@ const bank=[
   "page": "3",
   "part": "三 · 第 1(5) 题",
   "point": "部分分式",
-  "q": "计算不定积分 $\\displaystyle\\int \\frac1{9-4x^2}\\,dx$。",
+  "q": "用第一换元积分法计算不定积分 $\\int \\frac1{9-4x^2}\\,dx$。",
   "a": "\\frac1{12}\\ln\\left|\\frac{3+2x}{3-2x}\\right|+C",
   "steps": [
-   "拆成 $\\frac16[1/(3-2x)+1/(3+2x)]$。",
-   "分别积分，两对数相减，注意内层导数分别为负二和二。"
+   "$\\frac1{9-4x^2}=\\frac16\\left(\\frac1{3-2x}+\\frac1{3+2x}\\right)$",
+   "$\\text{原式}=\\frac1{12}\\big(\\ln|3+2x|-\\ln|3-2x|\\big)+C$",
+   "$=\\frac1{12}\\ln\\left|\\frac{3+2x}{3-2x}\\right|+C$"
   ],
   "type": 2,
   "opts": null
@@ -4304,11 +4465,11 @@ const bank=[
   "page": "3",
   "part": "三 · 第 1(6) 题",
   "point": "指数换元",
-  "q": "计算不定积分 $\\displaystyle\\int \\frac1{1+e^{-x}}\\,dx$。",
+  "q": "用第一换元积分法计算不定积分 $\\int \\frac1{1+e^{-x}}\\,dx$。",
   "a": "\\ln(1+e^x)+C",
   "steps": [
-   "分子分母同乘 $e^x$。",
-   "化为 $e^x/(1+e^x)$，分子是分母的导数。"
+   "$\\text{原式}=\\int\\frac{e^x}{1+e^x}\\,dx$",
+   "$=\\int\\frac{d(1+e^x)}{1+e^x}=\\ln(1+e^x)+C$"
   ],
   "type": 2,
   "opts": null
@@ -4320,11 +4481,14 @@ const bank=[
   "page": "3",
   "part": "三 · 第 2 题",
   "point": "第二换元法",
-  "q": "计算不定积分 $\\displaystyle\\int \\frac1{1+\\sqrt x}\\,dx$。",
+  "q": "用第二换元积分法计算不定积分 $\\int \\frac1{1+\\sqrt x}\\,dx$。",
   "a": "2\\sqrt x-2\\ln(1+\\sqrt x)+C",
   "steps": [
-   "令 $t=\\sqrt x$，则 $dx=2t\\,dt$。",
-   "拆成 $2-2/(1+t)$，积分后还原。"
+   "$t=\\sqrt x,\\quad x=t^2,\\quad dx=2t\\,dt$",
+   "$\\text{原式}=2\\int\\frac t{1+t}\\,dt$",
+   "$=2\\int\\left(1-\\frac1{1+t}\\right)dt$",
+   "$=2t-2\\ln(1+t)+C$",
+   "$=2\\sqrt x-2\\ln(1+\\sqrt x)+C$"
   ],
   "type": 2,
   "opts": null
@@ -4336,11 +4500,12 @@ const bank=[
   "page": "3",
   "part": "三 · 第 3(1) 题",
   "point": "分部积分",
-  "q": "计算不定积分 $\\displaystyle\\int x^3\\ln x\\,dx$。",
+  "q": "用分部积分法计算不定积分 $\\int x^3\\ln x\\,dx$。",
   "a": "\\frac{x^4}4\\ln x-\\frac{x^4}{16}+C",
   "steps": [
-   "取 $u=\\ln x$，$dv=x^3dx$。",
-   "减去的积分为 $\\frac14\\int x^3dx$。"
+   "$\\text{原式}=\\int\\ln x\\,d\\left(\\frac{x^4}4\\right)$",
+   "$=\\frac{x^4}4\\ln x-\\frac14\\int x^3\\,dx$",
+   "$=\\frac{x^4}4\\ln x-\\frac{x^4}{16}+C$"
   ],
   "type": 2,
   "opts": null
@@ -4352,11 +4517,12 @@ const bank=[
   "page": "3",
   "part": "三 · 第 3(2) 题",
   "point": "分部积分",
-  "q": "计算不定积分 $\\displaystyle\\int x\\cos x\\,dx$。",
+  "q": "用分部积分法计算不定积分 $\\int x\\cos x\\,dx$。",
   "a": "x\\sin x+\\cos x+C",
   "steps": [
-   "令 $u=x$，$dv=\\cos x\\,dx$。",
-   "得到 $x\\sin x-\\int\\sin x\\,dx$，第二项变为正余弦。"
+   "$\\text{原式}=\\int x\\,d(\\sin x)$",
+   "$=x\\sin x-\\int\\sin x\\,dx$",
+   "$=x\\sin x+\\cos x+C$"
   ],
   "type": 2,
   "opts": null
@@ -4368,11 +4534,12 @@ const bank=[
   "page": "3",
   "part": "三 · 第 3(3) 题",
   "point": "分部积分",
-  "q": "计算不定积分 $\\displaystyle\\int xe^{-x}\\,dx$。",
+  "q": "用分部积分法计算不定积分 $\\int xe^{-x}\\,dx$。",
   "a": "-(x+1)e^{-x}+C",
   "steps": [
-   "取 $u=x$，$v=-e^{-x}$。",
-   "得到 $-xe^{-x}+\\int e^{-x}dx$，合并后提取负号。"
+   "$\\text{原式}=-\\int x\\,d(e^{-x})$",
+   "$=-xe^{-x}+\\int e^{-x}\\,dx$",
+   "$=-(x+1)e^{-x}+C$"
   ],
   "type": 2,
   "opts": null
@@ -4384,11 +4551,13 @@ const bank=[
   "page": "4",
   "part": "四 · 第 1 题",
   "point": "已知原函数的分部积分",
-  "q": "若 $\\ln x/x$ 是 $f(x)$ 的一个原函数，求 $\\int xf(x)\\,dx$。",
+  "q": "若 $\\frac{\\ln x}x$ 是 $f(x)$ 的一个原函数，求 $\\int xf(x)\\,dx$。",
   "a": "\\ln x-\\frac12\\ln^2x+C",
   "steps": [
-   "取 $u=x$，$dv=f(x)dx$，故 $v=\\ln x/x$。",
-   "得到 $\\ln x-\\int(\\ln x)/x\\,dx$，换元完成。"
+   "$f(x)\\,dx=d\\left(\\frac{\\ln x}x\\right)$",
+   "$\\text{原式}=x\\cdot\\frac{\\ln x}x-\\int\\frac{\\ln x}x\\,dx$",
+   "$=\\ln x-\\int\\ln x\\,d(\\ln x)$",
+   "$=\\ln x-\\frac12\\ln^2x+C$"
   ],
   "type": 2,
   "opts": null
@@ -4400,11 +4569,13 @@ const bank=[
   "page": "4",
   "part": "五 · 第 1 题",
   "point": "成本函数",
-  "q": "边际成本 $MC(Q)=150Q^2/(5Q^3+3)$，固定成本为 50，求总成本。",
+  "q": "边际成本 $MC(Q)=\\frac{150Q^2}{5Q^3+3}$，固定成本为 50，求总成本。",
   "a": "C(Q)=50+10\\ln\\frac{5Q^3+3}3",
   "steps": [
-   "积分得 $10\\ln(5Q^3+3)+C_0$。",
-   "代入 $Q=0$ 得 $C_0=50-10\\ln3$。"
+   "$C(Q)=10\\int\\frac{d(5Q^3+3)}{5Q^3+3}$",
+   "$=10\\ln(5Q^3+3)+C_0$",
+   "$C(0)=50\\Rightarrow C_0=50-10\\ln3$",
+   "$\\therefore\\ C(Q)=50+10\\ln\\frac{5Q^3+3}3$"
   ],
   "type": 2,
   "opts": null
@@ -4416,11 +4587,13 @@ const bank=[
   "page": "4",
   "part": "五 · 第 2 题",
   "point": "供给函数",
-  "q": "边际供给 $MQ(p)=30/(3p+e^3-3e^2)$，价格超过 $e^2$ 才供货，求供给函数。",
-  "a": "Q=10\\ln\\frac{3p+e^3-3e^2}{e^3}\\quad(p>e^2)",
+  "q": "边际供给 $MQ(p)=\\frac{30}{3p+e^3-3e^2}$，价格超过 $e^2$ 才供货，求供给函数。",
+  "a": "Q(p)=\\begin{cases}0&p\\le e^2\\\\10\\ln\\dfrac{3p+e^3-3e^2}{e^3}&p>e^2\\end{cases}",
   "steps": [
-   "对边际供给积分得 $10\\ln(3p+e^3-3e^2)+C$。",
-   "以临界价格处供给为零确定 $C=-30$。当 $p\\le e^2$ 时供给为零。"
+   "当 $p\\le e^2$ 时，$Q(p)=0$。当 $p>e^2$ 时，由 $Q(e^2)=0$ 得",
+   "$Q(p)=\\int_{e^2}^p\\frac{30}{3t+e^3-3e^2}\\,dt$",
+   "$=10[\\ln(3t+e^3-3e^2)]_{e^2}^p$",
+   "$=10\\ln\\frac{3p+e^3-3e^2}{e^3}$"
   ],
   "type": 2,
   "opts": null
@@ -4435,8 +4608,8 @@ const bank=[
   "q": "依次求 $\\int_a^a f(x)\\,dx$ 和 $\\int_a^b dx$。",
   "a": "0,\\ b-a",
   "steps": [
-   "相同上下限对应零区间，积分为零。",
-   "第二式的被积函数为 1，原函数是 $x$。"
+   "由积分上下限相同，$\\int_a^a f(x)\\,dx=0$。",
+   "$\\int_a^b dx=[x]_a^b=b-a$"
   ],
   "type": 1,
   "opts": null,
@@ -4452,8 +4625,8 @@ const bank=[
   "q": "若 $f$ 连续，求 $\\int_a^b f(x)dx+\\int_b^a f(t)dt$。",
   "a": "0",
   "steps": [
-   "积分变量可以更名，不影响结果。",
-   "第二项上下限与第一项相反，两者相消。"
+   "$\\int_b^a f(t)\\,dt=-\\int_a^b f(t)\\,dt$",
+   "$\\text{原式}=\\int_a^bf(x)\\,dx-\\int_a^bf(x)\\,dx=0$"
   ],
   "type": 1,
   "opts": null,
@@ -4466,11 +4639,13 @@ const bank=[
   "page": "1",
   "part": "一 · 第 3 题",
   "point": "定积分的几何意义",
-  "q": "依次求 $\\int_{-a}^a\\sqrt{a^2-x^2}dx$（$a>0$）、$\\int_0^3\\sqrt{9-x^2}dx$、$\\int_{-\\pi}^\\pi\\sin x\\,dx$。最后填出 $\\int_{-\\pi/2}^{\\pi/2}\\cos x\\,dx$ 是 $\\int_0^{\\pi/2}\\cos x\\,dx$ 的几倍。",
+  "q": "依次求 $\\int_{-a}^a\\sqrt{a^2-x^2}dx$（$a>0$）、$\\int_0^3\\sqrt{9-x^2}dx$、$\\int_{-\\pi}^\\pi\\sin x\\,dx$。最后填出 $\\int_{\\normalsize\\textstyle -\\frac{\\pi}{2}}^{\\normalsize\\textstyle \\frac{\\pi}{2}}\\cos x\\,dx$ 是 $\\int_0^{\\normalsize\\textstyle \\frac{\\pi}{2}}\\cos x\\,dx$ 的几倍。",
   "a": "\\frac{\\pi a^2}2,\\ \\frac{9\\pi}4,\\ 0,\\ 2",
   "steps": [
-   "前两项分别是半径 $a$ 的半圆与半径 3 的四分之一圆面积。",
-   "正弦为奇函数，余弦为偶函数，利用对称区间的积分性质。"
+   "第一项为半径 $a$ 的上半圆面积，得 $\\frac12\\pi a^2$。",
+   "第二项为半径 $3$ 的四分之一圆面积，得 $\\frac14\\pi\\cdot3^2=\\frac{9\\pi}4$。",
+   "正弦为奇函数，故 $\\int_{-\\pi}^{\\pi}\\sin x\\,dx=0$。",
+   "余弦为偶函数，故 $\\int_{\\normalsize\\textstyle -\\frac\\pi2}^{\\normalsize\\textstyle \\frac\\pi2}\\cos x\\,dx=2\\int_0^{\\normalsize\\textstyle \\frac\\pi2}\\cos x\\,dx$，倍数为 $2$。"
   ],
   "type": 1,
   "opts": null,
@@ -4486,8 +4661,8 @@ const bank=[
   "q": "在 $[0,1]$ 上，依次比较 $x$ 与 $x^8$ 的积分、$e^x$ 与 $e^{x^2}$ 的积分，填入两个比较符号。",
   "a": ">,\\ >",
   "steps": [
-   "在开区间 $(0,1)$ 中，$x>x^8$ 且 $x>x^2$。",
-   "指数函数递增，故第二组也满足严格大于。"
+   "当 $0<x<1$ 时，$x>x^8$，故 $\\int_0^1x\\,dx>\\int_0^1x^8\\,dx$。",
+   "又因 $x>x^2$ 且指数函数递增，故 $\\int_0^1e^x\\,dx>\\int_0^1e^{x^2}\\,dx$。"
   ],
   "type": 1,
   "opts": null,
@@ -4500,11 +4675,14 @@ const bank=[
   "page": "1",
   "part": "一 · 第 5 题",
   "point": "变上限求导",
-  "q": "依次对以下四项求 $x$ 的导数。$\\int_a^x f(t)dt$，$\\int_a^b f(x)dx$，$\\int_0^{\\pi/2}\\sin(x^2)dx$，$\\int_0^x\\sin(t^2)dt$。",
+  "q": "依次对以下四项求 $x$ 的导数。$\\int_a^x f(t)dt$，$\\int_a^b f(x)dx$，$\\int_0^{\\normalsize\\textstyle \\frac{\\pi}{2}}\\sin(x^2)dx$，$\\int_0^x\\sin(t^2)dt$。",
   "a": "f(x),\\ 0,\\ 0,\\ \\sin(x^2)",
   "steps": [
-   "第一项和最后一项上限为 $x$，按基本定理代入上限。",
-   "中间两项是常数，积分变量只是占位符。"
+   "$(1)\\quad\\frac{d}{dx}\\int_a^xf(t)\\,dt=f(x)$",
+   "第（2）、（3）项上下限均为常数，积分变量改记为 $t$ 后，积分值与 $x$ 无关。",
+   "$(2)\\quad\\frac{d}{dx}\\int_a^b f(t)\\,dt=0$",
+   "$(3)\\quad\\frac{d}{dx}\\int_0^{\\normalsize\\textstyle \\frac\\pi2}\\sin(t^2)\\,dt=0$",
+   "$(4)\\quad\\frac{d}{dx}\\int_0^x\\sin(t^2)\\,dt=\\sin(x^2)$"
   ],
   "type": 1,
   "opts": null,
@@ -4520,8 +4698,10 @@ const bank=[
   "q": "依次求 $\\int_{-\\pi}^\\pi x^4\\sin x\\,dx$、$\\int_{-5}^5\\frac{x^3\\sin^2x}{x^4+2x^2+1}dx$、$\\int_{-2}^2(x+\\sqrt{4-x^2})^2dx$。",
   "a": "0,\\ 0,\\ 16",
   "steps": [
-   "前两式均为奇函数在对称区间上的积分。",
-   "第三式展开为 $4+2x\\sqrt{4-x^2}$，奇函数部分积分为零，常数部分给出 $4\\times4$。"
+   "第（1）项是偶函数 $x^4$ 与奇函数 $\\sin x$ 的乘积，故在对称区间上积分为 $0$。",
+   "第（2）项分子为奇函数，分母为非零偶函数，商为奇函数，故积分为 $0$。",
+   "$(3)\\quad(x+\\sqrt{4-x^2})^2=4+2x\\sqrt{4-x^2}$",
+   "$\\int_{-2}^2(4+2x\\sqrt{4-x^2})\\,dx=4\\cdot4+0=16$"
   ],
   "type": 1,
   "opts": null,
@@ -4537,8 +4717,9 @@ const bank=[
   "q": "设 $f$ 在 $[-a,a]$ 连续，求 $\\int_{-a}^a x^2[f(x)-f(-x)]dx$。",
   "a": "0",
   "steps": [
-   "将 $x$ 替换成 $-x$，方括号变号。",
-   "乘以偶函数 $x^2$ 后仍为奇函数，对称积分为零。"
+   "$g(x)=x^2[f(x)-f(-x)]$",
+   "$g(-x)=x^2[f(-x)-f(x)]=-g(x)$",
+   "故 $g$ 是奇函数，$\\int_{-a}^ag(x)\\,dx=0$。"
   ],
   "type": 1,
   "opts": null,
@@ -4554,8 +4735,9 @@ const bank=[
   "q": "若 $f(x)=\\begin{cases}x^2&0\\le x\\le1\\\\2-x&1<x\\le2\\end{cases}$，求 $\\int_0^2f(x)dx$。",
   "a": "\\frac56",
   "steps": [
-   "在 $x=1$ 处拆开，第一段积分为 $1/3$。",
-   "第二段是底高均为 1 的三角形，面积 $1/2$，相加。"
+   "$\\text{原式}=\\int_0^1 x^2dx+\\int_1^2(2-x)\\,dx$",
+   "$=\\left[\\frac{x^3}3\\right]_0^1+\\left[2x-\\frac{x^2}2\\right]_1^2$",
+   "$=\\frac13+\\frac12=\\frac56$"
   ],
   "type": 1,
   "opts": null,
@@ -4571,8 +4753,8 @@ const bank=[
   "q": "已知固定成本为 100 元，边际成本 $C'(x)=5$，求总成本。",
   "a": "C(x)=5x+100",
   "steps": [
-   "总成本等于固定成本加可变成本。",
-   "可变成本为 $\\int_0^x5dt=5x$。"
+   "$C(x)=C(0)+\\int_0^x C'(t)\\,dt$",
+   "$=100+\\int_0^x5\\,dt=100+5x$"
   ],
   "type": 1,
   "opts": null,
@@ -4588,8 +4770,8 @@ const bank=[
   "q": "边际收益为 $R'(x)=8-0.02x$，求总收益。",
   "a": "R(x)=8x-0.01x^2",
   "steps": [
-   "零销量的总收益为零。",
-   "计算 $\\int_0^x(8-0.02t)dt$ 即得。"
+   "$R(0)=0,\\quad R(x)=\\int_0^x(8-0.02t)\\,dt$",
+   "$=[8t-0.01t^2]_0^x=8x-0.01x^2$"
   ],
   "type": 1,
   "opts": null,
@@ -4623,7 +4805,7 @@ const bank=[
   "page": "1",
   "part": "二 · 第 2 题",
   "point": "绝对值拆分",
-  "q": "$\\int_{1/2}^2|\\ln x|dx$ 可以写成哪一项？",
+  "q": "$\\int_{\\normalsize\\textstyle \\frac{1}{2}}^2|\\ln x|dx$ 可以写成哪一项？",
   "a": "C",
   "steps": [
    "当 $x<1$ 时对数为负，在 $(1,2]$ 为正。",
@@ -4631,10 +4813,10 @@ const bank=[
   ],
   "type": 0,
   "opts": [
-   "$\\int_{1/2}^1\\ln x\\,dx-\\int_1^2\\ln x\\,dx$",
-   "$\\int_{1/2}^1\\ln x\\,dx+\\int_1^2\\ln x\\,dx$",
-   "$-\\int_{1/2}^1\\ln x\\,dx+\\int_1^2\\ln x\\,dx$",
-   "$-\\int_{1/2}^1\\ln x\\,dx-\\int_1^2\\ln x\\,dx$"
+   "$\\int_{\\normalsize\\textstyle \\frac{1}{2}}^1\\ln x\\,dx-\\int_1^2\\ln x\\,dx$",
+   "$\\int_{\\normalsize\\textstyle \\frac{1}{2}}^1\\ln x\\,dx+\\int_1^2\\ln x\\,dx$",
+   "$-\\int_{\\normalsize\\textstyle \\frac{1}{2}}^1\\ln x\\,dx+\\int_1^2\\ln x\\,dx$",
+   "$-\\int_{\\normalsize\\textstyle \\frac{1}{2}}^1\\ln x\\,dx-\\int_1^2\\ln x\\,dx$"
   ]
  },
  {
@@ -4689,7 +4871,7 @@ const bank=[
   "q": "计算 $\\int_a^b f'(2x)dx$。",
   "a": "C",
   "steps": [
-   "令 $u=2x$，微分带来 $1/2$。",
+   "令 $u=2x$，微分带来 $\\frac{1}{2}$。",
    "上下限分别变成 $2a,2b$，代入原函数。"
   ],
   "type": 0,
@@ -4718,7 +4900,7 @@ const bank=[
    "$\\int_a^b f(x)dx$ 是常数",
    "$\\int_a^b xf(t)dt$ 是 $x$ 的函数",
    "$\\int_a^x f(t)dt$ 是 $x$ 的函数",
-   "$\\int_0^{1/x} xf(tx)dt$ 是 $x,t$ 的函数"
+   "$\\int_0^{\\normalsize\\textstyle \\frac{b}{x}} xf(tx)dt$ 是 $x,t$ 的函数"
   ]
  },
  {
@@ -4749,11 +4931,11 @@ const bank=[
   "page": "2",
   "part": "三 · 第 1 题",
   "point": "利用奇偶性",
-  "q": "计算定积分 $\\displaystyle\\int_{-1}^{1} (x^3-3x^2)\\,dx$。",
+  "q": "计算定积分 $\\int_{-1}^{1} (x^3-3x^2)\\,dx$。",
   "a": "-2",
   "steps": [
-   "奇函数 $x^3$ 的积分为零。",
-   "余下 $-6\\int_0^1 x^2dx=-2$。"
+   "在对称区间上，$x^3$ 为奇函数，$x^2$ 为偶函数。",
+   "$\\text{原式}=0-6\\int_0^1x^2\\,dx=-6\\left[\\frac{x^3}3\\right]_0^1=-2$"
   ],
   "type": 2,
   "opts": null
@@ -4765,11 +4947,11 @@ const bank=[
   "page": "2",
   "part": "三 · 第 2 题",
   "point": "绝对值与周期",
-  "q": "计算定积分 $\\displaystyle\\int_{0}^{2\\pi} |\\sin x|\\,dx$。",
+  "q": "计算定积分 $\\int_{0}^{2\\pi} |\\sin x|\\,dx$。",
   "a": "4",
   "steps": [
-   "在两个半周期上绝对值面积相同。",
-   "计算 $2\\int_0^\\pi\\sin x\\,dx=2[-\\cos x]_0^\\pi$。"
+   "$\\text{原式}=\\int_0^\\pi\\sin x\\,dx-\\int_\\pi^{2\\pi}\\sin x\\,dx$",
+   "$=2\\int_0^\\pi\\sin x\\,dx=2[-\\cos x]_0^\\pi=4$"
   ],
   "type": 2,
   "opts": null
@@ -4781,11 +4963,12 @@ const bank=[
   "page": "2",
   "part": "三 · 第 3 题",
   "point": "分段与换元",
-  "q": "计算定积分 $\\displaystyle\\int_{-2}^{2} \\frac{x+|x|}{2+x^2}\\,dx$。",
+  "q": "计算定积分 $\\int_{-2}^{2} \\frac{x+|x|}{2+x^2}\\,dx$。",
   "a": "\\ln3",
   "steps": [
-   "负半轴分子为零，正半轴分子为 $2x$。",
-   "计算 $[\\ln(2+x^2)]_0^2=\\ln6-\\ln2$。"
+   "$x+|x|=\\begin{cases}0&x<0\\\\2x&x\\ge0\\end{cases}$",
+   "$\\text{原式}=\\int_0^2\\frac{2x}{2+x^2}\\,dx$",
+   "$=[\\ln(2+x^2)]_0^2=\\ln6-\\ln2=\\ln3$"
   ],
   "type": 2,
   "opts": null
@@ -4797,11 +4980,12 @@ const bank=[
   "page": "2",
   "part": "三 · 第 4 题",
   "point": "线性换元",
-  "q": "计算定积分 $\\displaystyle\\int_{-2}^{3} (x-1)^3\\,dx$。",
+  "q": "计算定积分 $\\int_{-2}^{3} (x-1)^3\\,dx$。",
   "a": "-\\frac{65}4",
   "steps": [
-   "令 $u=x-1$，上下限为 $-3,2$。",
-   "求 $[u^4/4]_{-3}^2=(16-81)/4$。"
+   "$u=x-1,\\quad du=dx$",
+   "$\\text{原式}=\\int_{-3}^2 u^3\\,du=\\left[\\frac{u^4}4\\right]_{-3}^2$",
+   "$=\\frac{16-81}4=-\\frac{65}4$"
   ],
   "type": 2,
   "opts": null
@@ -4813,11 +4997,12 @@ const bank=[
   "page": "2",
   "part": "三 · 第 5 题",
   "point": "指数换元",
-  "q": "计算定积分 $\\displaystyle\\int_{0}^{\\ln2} e^x(1+e^x)^2\\,dx$。",
+  "q": "计算定积分 $\\int_{0}^{\\ln2} e^x(1+e^x)^2\\,dx$。",
   "a": "\\frac{19}3",
   "steps": [
-   "令 $u=1+e^x$，则 $du=e^xdx$。",
-   "上下限为 $2,3$，计算 $(27-8)/3$。"
+   "$u=1+e^x,\\quad du=e^x\\,dx$",
+   "$\\text{原式}=\\int_2^3 u^2\\,du=\\left[\\frac{u^3}3\\right]_2^3$",
+   "$=\\frac{27-8}3=\\frac{19}3$"
   ],
   "type": 2,
   "opts": null
@@ -4829,11 +5014,12 @@ const bank=[
   "page": "2",
   "part": "三 · 第 6 题",
   "point": "根式换元",
-  "q": "计算定积分 $\\displaystyle\\int_{2}^{5} \\frac{x}{\\sqrt{x-1}}\\,dx$。",
+  "q": "计算定积分 $\\int_{2}^{5} \\frac{x}{\\sqrt{x-1}}\\,dx$。",
   "a": "\\frac{20}3",
   "steps": [
-   "令 $t=\\sqrt{x-1}$，则 $x=t^2+1$，$dx=2t\\,dt$。",
-   "计算 $2\\int_1^2(t^2+1)dt=2(7/3+1)$。"
+   "$t=\\sqrt{x-1},\\quad x=t^2+1,\\quad dx=2t\\,dt$",
+   "$\\text{原式}=2\\int_1^2(t^2+1)\\,dt$",
+   "$=2\\left[\\frac{t^3}3+t\\right]_1^2=2\\left(\\frac73+1\\right)=\\frac{20}3$"
   ],
   "type": 2,
   "opts": null
@@ -4845,11 +5031,11 @@ const bank=[
   "page": "2",
   "part": "三 · 第 7 题",
   "point": "分部积分",
-  "q": "计算定积分 $\\displaystyle\\int_{1}^{e} \\ln x\\,dx$。",
+  "q": "计算定积分 $\\int_{1}^{e} \\ln x\\,dx$。",
   "a": "1",
   "steps": [
-   "取 $u=\\ln x$，$dv=dx$。",
-   "得 $[x\\ln x-x]_1^e=0-(-1)$。"
+   "$\\text{原式}=[x\\ln x]_1^e-\\int_1^e x\\cdot\\frac1x\\,dx$",
+   "$=e-(e-1)=1$"
   ],
   "type": 2,
   "opts": null
@@ -4861,11 +5047,12 @@ const bank=[
   "page": "2",
   "part": "三 · 第 8 题",
   "point": "分部积分",
-  "q": "计算定积分 $\\displaystyle\\int_{0}^{1} xe^{-x}\\,dx$。",
+  "q": "计算定积分 $\\int_{0}^{1} xe^{-x}\\,dx$。",
   "a": "1-\\frac2e",
   "steps": [
-   "取 $u=x$，$v=-e^{-x}$。",
-   "原式为 $[-(x+1)e^{-x}]_0^1$。"
+   "$\\text{原式}=[-xe^{-x}]_0^1+\\int_0^1 e^{-x}\\,dx$",
+   "$=-\\frac1e+[-e^{-x}]_0^1$",
+   "$=-\\frac1e+1-\\frac1e=1-\\frac2e$"
   ],
   "type": 2,
   "opts": null
